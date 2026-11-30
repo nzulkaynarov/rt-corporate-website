@@ -1,20 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { buildPayload, normalizePhone, outcomeFromResponse, parseContact, validateLead, type LeadInput } from '../src/utils/lead';
+import { buildPayload, normalizePhone, outcomeFromResponse, successView, validateLead, type LeadInput } from '../src/utils/lead';
 import { readVisit, recordVisit, visitFrom, VISIT_KEY } from '../src/utils/visit';
 
-const filled: LeadInput = { name: 'Алишер', company: 'Завод', contact: '+998 90 118-90-00', text: 'Нужны датчики', consent: true, role: '', website: '' };
-
-describe('parseContact', () => {
-  it('detects e-mail and phone', () => {
-    expect(parseContact('name@company.uz')).toEqual({ email: 'name@company.uz' });
-    expect(parseContact('+998 (90) 118-90-00')).toEqual({ phone: '+998901189000' });
-  });
-  it('rejects empty, short and malformed values', () => {
-    expect(parseContact('').error).toBe('contact');
-    expect(parseContact('12-34').error).toBe('phone');
-    expect(parseContact('name@').error).toBe('email');
-  });
-});
+const filled: LeadInput = { name: 'Алишер', company: 'Завод', email: 'a.karimov@example.uz', phone: '+998 90 118-90-00', text: 'Нужны датчики', replyTo: 'email', consent: true, role: '', website: '' };
 
 // Same table as the CRM (apps/crm/backend/tests/unit/domain/test_lead_sources.py): both sides must agree.
 describe('normalizePhone', () => {
@@ -49,7 +37,7 @@ describe('normalizePhone', () => {
     'abc',
   ])('rejects %s', (raw) => {
     expect(normalizePhone(raw)).toBeNull();
-    expect(parseContact(raw).error).toBe('phone');
+    expect(validateLead({ ...filled, phone: raw }).phone).toBe('phone');
   });
 });
 
@@ -57,13 +45,25 @@ describe('validateLead', () => {
   it('passes a complete form', () => {
     expect(validateLead(filled)).toEqual({});
   });
-  it('requires name, contact, text and consent', () => {
-    expect(validateLead({ ...filled, name: ' ', contact: '', text: '', consent: false })).toEqual({
+  it('requires name, e-mail, text and consent', () => {
+    expect(validateLead({ ...filled, name: ' ', email: ' ', text: '', consent: false })).toEqual({
       name: 'required',
-      contact: 'contact',
+      email: 'emailRequired',
       text: 'required',
       consent: 'consent',
     });
+  });
+  it('does not send without an e-mail, even with a phone', () => {
+    expect(validateLead({ ...filled, email: '' })).toEqual({ email: 'emailRequired' });
+  });
+  it('checks the e-mail format', () => {
+    expect(validateLead({ ...filled, email: 'name@' })).toEqual({ email: 'email' });
+    expect(validateLead({ ...filled, email: 'name@company' })).toEqual({ email: 'email' });
+  });
+  it('the phone is optional, but checked when filled in', () => {
+    expect(validateLead({ ...filled, phone: '' })).toEqual({});
+    expect(validateLead({ ...filled, phone: '   ' })).toEqual({});
+    expect(validateLead({ ...filled, phone: '12-34' })).toEqual({ phone: 'phone' });
   });
   it('does not require the company', () => {
     expect(validateLead({ ...filled, company: '' })).toEqual({});
@@ -75,14 +75,26 @@ describe('buildPayload', () => {
     expect(buildPayload(filled, 'ru', 'tok')).toEqual({
       name: 'Алишер',
       company: 'Завод',
+      email: 'a.karimov@example.uz',
       phone: '+998901189000',
       text: 'Нужны датчики',
       language: 'ru',
       form_token: 'tok',
       consent: true,
       website: '',
+      reply_to: 'email',
       form: 'site',
     });
+  });
+  it('always sends the e-mail and the reply channel', () => {
+    const p = buildPayload({ ...filled, email: '  a@b.uz ', replyTo: 'telegram' }, 'uz', 't');
+    expect(p.email).toBe('a@b.uz');
+    expect(p.reply_to).toBe('telegram');
+  });
+  it('sends the phone only when it is filled in and recognised', () => {
+    expect(buildPayload({ ...filled, phone: '' }, 'ru', 't')).not.toHaveProperty('phone');
+    expect(buildPayload({ ...filled, phone: '12-34' }, 'ru', 't')).not.toHaveProperty('phone');
+    expect(buildPayload({ ...filled, phone: '90 123 45 67' }, 'ru', 't').phone).toBe('+998901234567');
   });
   it('adds the role and where the visit came from (CRM source fields)', () => {
     const visit = { landing: '/news/partner-grabba/', referrer: 'https://www.google.com', utm: { utm_source: 'telegram' }, lang: 'uz' };
@@ -101,10 +113,9 @@ describe('buildPayload', () => {
     expect(p).not.toHaveProperty('utm');
   });
   it('omits empty optional fields and passes the honeypot through', () => {
-    const p = buildPayload({ ...filled, company: '', contact: 'a@b.uz', website: 'spam' }, 'en', 't');
+    const p = buildPayload({ ...filled, company: '', phone: '', website: 'spam' }, 'en', 't');
     expect(p).not.toHaveProperty('company');
     expect(p).not.toHaveProperty('phone');
-    expect(p.email).toBe('a@b.uz');
     expect(p.website).toBe('spam');
   });
   it('trims text to the CRM limit', () => {
@@ -126,11 +137,35 @@ describe('outcomeFromResponse', () => {
     expect(outcomeFromResponse(202, { lead_id: null })).toEqual({ outcome: 'success' });
   });
   it('shows a refused input at its field, not as a general failure', () => {
-    expect(outcomeFromResponse(422, { details: { reason: 'invalid_phone', field: 'phone' } })).toEqual({ outcome: 'field', field: 'contact', error: 'phone' });
-    expect(outcomeFromResponse(422, { details: { reason: 'invalid_email' } })).toEqual({ outcome: 'field', field: 'contact', error: 'email' });
-    expect(outcomeFromResponse(422, { details: { reason: 'contact_required' } })).toEqual({ outcome: 'field', field: 'contact', error: 'contact' });
+    expect(outcomeFromResponse(422, { details: { reason: 'invalid_phone', field: 'phone' } })).toEqual({ outcome: 'field', field: 'phone', error: 'phone' });
+    expect(outcomeFromResponse(422, { details: { reason: 'invalid_email' } })).toEqual({ outcome: 'field', field: 'email', error: 'email' });
+    expect(outcomeFromResponse(422, { details: { reason: 'email_required' } })).toEqual({ outcome: 'field', field: 'email', error: 'emailRequired' });
+    // The CRM before its update still says «phone or e-mail required»: shown at the e-mail field.
+    expect(outcomeFromResponse(422, { details: { reason: 'contact_required' } })).toEqual({ outcome: 'field', field: 'email', error: 'emailRequired' });
+    expect(outcomeFromResponse(422, { details: { field: 'email' } })).toEqual({ outcome: 'field', field: 'email', error: 'email' });
     expect(outcomeFromResponse(422, { details: { reason: 'consent_required' } })).toEqual({ outcome: 'field', field: 'consent', error: 'consent' });
     expect(outcomeFromResponse(422, { details: { field: 'name' } })).toEqual({ outcome: 'field', field: 'name', error: 'required' });
+  });
+});
+
+describe('reply channel (screen after sending)', () => {
+  const link = 'https://t.me/railtech_bot?start=lead_abc123';
+  it('keeps the one-time Telegram link the CRM returns', () => {
+    expect(outcomeFromResponse(202, { lead_id: 42, request_number: 'L-0042', telegram_url: link })).toEqual({ outcome: 'success', requestNumber: 'L-0042', telegramUrl: link });
+  });
+  it('survives a missing, empty or foreign link', () => {
+    for (const telegram_url of [null, undefined, '', 'javascript:alert(1)', 'http://t.me/x', 'https://evil.example/t.me/x', 42]) {
+      expect(outcomeFromResponse(202, { lead_id: 1, telegram_url })).toEqual({ outcome: 'success' });
+    }
+  });
+  it('«На почту»: the e-mail text, no button', () => {
+    expect(successView('email', link)).toEqual({ text: 'form.success.textEmail' });
+  });
+  it('«В Telegram» with the link: the Telegram text and the button to that link', () => {
+    expect(successView('telegram', link)).toEqual({ text: 'form.success.textTelegram', telegramUrl: link });
+  });
+  it('«В Telegram» without the link: the e-mail screen, no error', () => {
+    expect(successView('telegram', undefined)).toEqual({ text: 'form.success.textEmail' });
   });
 });
 

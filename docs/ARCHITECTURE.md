@@ -153,8 +153,14 @@ Telegram ─► t.me/<бот>?start=web  (бот CRM, источник «сай�
 - Адреса берутся из `company.json`: `leadEndpoint` (по умолчанию `https://crm.railtech.uz/api/v1/leads/web`),
   `cabinet.url` (вход `/login` и приглашение `/new-client` строятся от него в `src/utils/company.ts`), `telegramBot`.
 - Контракт приёма (платформа, `packages/contracts/openapi/crm.yaml`): `GET …/token` → `{token, expires_at, min_fill_seconds}`;
-  `POST …` JSON `{name, company?, phone?, email?, text, language, form_token, consent: true, website: "", form, page?, referrer?, utm?, landing_language?}` → `202 {lead_id, request_number, first_response_minutes}` (сайт показывает `request_number`, срок не публикует);
-  ошибки `422 validation_failed` (`details.reason`: `invalid_phone`, `invalid_email`, `contact_required`, `consent_required`, `form_token_*`, `form_too_fast`; для ошибки схемы — `details.field`), `429 rate_limited`.
+  `POST …` JSON `{name, company?, email, phone?, text, language, form_token, consent: true, website: "", reply_to, form, page?, referrer?, utm?, landing_language?}` → `202 {lead_id, request_number, first_response_minutes, telegram_url?}` (сайт показывает `request_number`, срок не публикует);
+  ошибки `422 validation_failed` (`details.reason`: `email_required`, `invalid_phone`, `invalid_email`, `contact_required` — старый сервер, показывается у e-mail, `consent_required`, `form_token_*`, `form_too_fast`; для ошибки схемы — `details.field`), `429 rate_limited`.
+  **Канал ответа (ТЗ платформы 2026-11-30).** E-mail обязателен, телефон по желанию (уходит, только если распознан).
+  Посетитель выбирает «Куда прислать ответ»: `reply_to` = `email` (по умолчанию) или `telegram`. На `telegram` CRM
+  возвращает `telegram_url` — одноразовую ссылку в бота, привязанную к заявке; экран после отправки показывает
+  «Открыть Telegram» (новая вкладка). Ссылку выдаёт только CRM: сайт не собирает её из имени бота, принимает только
+  `https://t.me/…`, держит в памяти страницы и не пишет в адрес, журналы и хранилище. Нет ссылки (`null`, спам-фильтр,
+  старый сервер) — экран «ответим на {email}», без ошибки. Логика: `successView` в `src/utils/lead.ts`.
   Отказ по полю форма показывает у поля (`outcomeFromResponse` в `src/utils/lead.ts`), общее «не удалось отправить» — только для сети и 5xx.
   Телефон проверяется так же, как в CRM (`normalizePhone`): Узбекистан — `+998` и ровно 9 цифр, локальное «8 90 …» отклоняется,
   другие страны — код и 8–15 цифр; «00» — международный префикс, только если за ним не меньше 10 цифр («00 90 123 45 67»
@@ -167,7 +173,7 @@ Telegram ─► t.me/<бот>?start=web  (бот CRM, источник «сай�
   как `page`, `referrer`, `utm`, `landing_language`. `form` = `site` или `site-customer` / `site-partner` — роль,
   выбранная в форме; со страниц услуг она приходит заранее (`/contacts/?role=…#request`). Описано в политике
   конфиденциальности и на странице «Cookies».
-- Тексты формы не обещают срок ответа и приглашение в Кабинет: «Менеджер ответит в рабочее время» (аудит текстов 2026-11-24).
+- Тексты формы не обещают срок ответа и приглашение в Кабинет: «Ответим на {email} в рабочее время» (аудит текстов 2026-11-24, канал ответа 2026-11-30).
 - Регистрации в Кабинете «с улицы» нет — только по приглашению менеджера. Поэтому на сайте нет кнопки «Зарегистрироваться».
 - Сайт не ставит cookie и не подключает аналитику; данные заявки уходят только в CRM RailTech.
 

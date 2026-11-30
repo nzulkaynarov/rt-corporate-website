@@ -6,7 +6,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { makeT, type Lang } from '../../i18n';
 import formUi from '../../data/cms/ui/form.json';
-import { buildPayload, outcomeFromResponse, validateLead, type FieldErrors, type LeadInput, type LeadRole, type SubmitOutcome } from '../../utils/lead';
+import { FIELD_ORDER, buildPayload, outcomeFromResponse, successView, validateLead, type FieldErrors, type FieldName, type LeadInput, type LeadRole, type ReplyChannel, type SubmitOutcome } from '../../utils/lead';
 import { readVisit } from '../../utils/visit';
 
 const t = makeT([formUi]);
@@ -26,7 +26,7 @@ interface Props {
 
 type Status = 'idle' | 'sending' | Exclude<SubmitOutcome, 'field'>;
 
-const EMPTY: LeadInput = { name: '', company: '', contact: '', text: '', consent: false, role: '', website: '' };
+const EMPTY: LeadInput = { name: '', company: '', email: '', phone: '', text: '', replyTo: 'email', consent: false, role: '', website: '' };
 
 /** ?role=customer|partner in the link (service pages pass it) preselects the role. */
 function roleFromUrl(): LeadRole {
@@ -53,6 +53,8 @@ export default function LeadForm(props: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>('idle');
   const [requestNumber, setRequestNumber] = useState('');
+  /** What the screen after sending shows: the address the reply goes to and, for Telegram, the one-time bot link. */
+  const [sent, setSent] = useState<{ email: string; replyTo: ReplyChannel; telegramUrl?: string } | null>(null);
   const token = useRef<{ token: string; minFill: number; at: number } | null>(null);
 
   async function loadToken() {
@@ -74,10 +76,11 @@ export default function LeadForm(props: Props) {
 
   const id = (name: string) => `${idPrefix}-${name}`;
   const setRole = (role: LeadRole) => () => setValues((v) => ({ ...v, role }));
+  const setReplyTo = (replyTo: ReplyChannel) => () => setValues((v) => ({ ...v, replyTo }));
   const set = (name: keyof LeadInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = name === 'consent' ? (e.target as HTMLInputElement).checked : e.target.value;
     setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name as keyof FieldErrors]) setErrors((er) => ({ ...er, [name]: undefined }));
+    if (errors[name as FieldName]) setErrors((er) => ({ ...er, [name]: undefined }));
   };
 
   async function onSubmit(e: React.FormEvent) {
@@ -85,7 +88,7 @@ export default function LeadForm(props: Props) {
     const found = validateLead(values);
     setErrors(found);
     if (Object.keys(found).length) {
-      const first = (['name', 'contact', 'text', 'consent'] as const).find((k) => found[k]);
+      const first = FIELD_ORDER.find((k) => found[k]);
       if (first) document.getElementById(id(first))?.focus();
       return;
     }
@@ -117,6 +120,7 @@ export default function LeadForm(props: Props) {
       setStatus(outcome === 'field' ? 'invalid' : outcome);
       if (outcome === 'success') {
         setRequestNumber(result.requestNumber || '');
+        setSent({ email: values.email.trim(), replyTo: values.replyTo, telegramUrl: result.telegramUrl });
         setValues({ ...EMPTY, role: values.role });
       }
       if (outcome === 'expired' || outcome === 'tooFast') await loadToken();
@@ -125,19 +129,25 @@ export default function LeadForm(props: Props) {
     }
   }
 
-  const err = (name: keyof FieldErrors) =>
+  const err = (name: FieldName) =>
     errors[name] ? (
       <span className="lf__err" id={id(`${name}-err`)}>
         {tr(`form.error.${errors[name]}`)}
       </span>
     ) : null;
-  const described = (name: keyof FieldErrors) => (errors[name] ? id(`${name}-err`) : undefined);
+  const described = (name: FieldName) => (errors[name] ? id(`${name}-err`) : undefined);
 
   if (status === 'success') {
+    const view = successView(sent?.replyTo || 'email', sent?.telegramUrl);
     return (
       <div className="lf lf--done" role="status" aria-live="polite">
         <p className="lf__done-title">{requestNumber ? t(lang, 'form.success.titleNumber', { number: requestNumber }) : tr('form.success.title')}</p>
-        <p>{tr('form.success.text')}</p>
+        <p>{t(lang, view.text, { email: sent?.email || '' })}</p>
+        {view.telegramUrl && (
+          <a className="btn btn--primary lf__tg" href={view.telegramUrl} target="_blank" rel="noopener noreferrer">
+            {tr('form.success.openTelegram')}
+          </a>
+        )}
       </div>
     );
   }
@@ -189,16 +199,34 @@ export default function LeadForm(props: Props) {
           <input id={id('company')} name="company" type="text" autoComplete="organization" placeholder={tr('form.companyPh')} value={values.company} onChange={set('company')} />
         </label>
       </div>
-      <label htmlFor={id('contact')}>
-        {tr('form.contact')}
-        <input id={id('contact')} name="contact" type="text" autoComplete="tel" placeholder={tr('form.contactPh')} value={values.contact} onChange={set('contact')} aria-invalid={!!errors.contact} aria-describedby={described('contact')} />
-        {err('contact')}
-      </label>
+      <div className="lf__two">
+        <label htmlFor={id('email')}>
+          {tr('form.email')}
+          <input id={id('email')} name="email" type="email" inputMode="email" autoComplete="email" spellCheck={false} placeholder={tr('form.emailPh')} value={values.email} onChange={set('email')} aria-required="true" aria-invalid={!!errors.email} aria-describedby={described('email')} />
+          {err('email')}
+        </label>
+        <label htmlFor={id('phone')}>
+          {tr('form.phone')}
+          <input id={id('phone')} name="phone" type="tel" autoComplete="tel" placeholder={tr('form.phonePh')} value={values.phone} onChange={set('phone')} aria-invalid={!!errors.phone} aria-describedby={described('phone')} />
+          {err('phone')}
+        </label>
+      </div>
       <label htmlFor={id('text')}>
         {tr('form.text')}
         <textarea id={id('text')} name="text" rows={4} placeholder={tr('form.textPh')} value={values.text} onChange={set('text')} aria-invalid={!!errors.text} aria-describedby={described('text')} />
         {err('text')}
       </label>
+      <fieldset className="lf__role">
+        <legend>{tr('form.replyTo.legend')}</legend>
+        <div className="lf__role-opts">
+          {(['email', 'telegram'] as const).map((r) => (
+            <label key={r} className="lf__opt" htmlFor={id(`reply-${r}`)}>
+              <input id={id(`reply-${r}`)} type="radio" name="replyTo" value={r} checked={values.replyTo === r} onChange={setReplyTo(r)} />
+              <span>{tr(`form.replyTo.${r}`)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="lf__trap" aria-hidden="true">
         <label htmlFor={id('website')}>Website</label>
         <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />

@@ -50,16 +50,28 @@
       "en": "Organization name"
     },
     {
-      "key": "form.contact",
-      "ru": "Телефон или e-mail",
-      "uz": "Telefon yoki e-mail",
-      "en": "Phone or email"
+      "key": "form.email",
+      "ru": "E-mail",
+      "uz": "E-mail",
+      "en": "Email"
     },
     {
-      "key": "form.contactPh",
-      "ru": "+998 … или name@company.uz",
-      "uz": "+998 … yoki name@company.uz",
-      "en": "+998 … or name@company.uz"
+      "key": "form.emailPh",
+      "ru": "name@company.uz",
+      "uz": "name@company.uz",
+      "en": "name@company.uz"
+    },
+    {
+      "key": "form.phone",
+      "ru": "Телефон (необязательно)",
+      "uz": "Telefon (ixtiyoriy)",
+      "en": "Phone (optional)"
+    },
+    {
+      "key": "form.phonePh",
+      "ru": "+998 90 123 45 67",
+      "uz": "+998 90 123 45 67",
+      "en": "+998 90 123 45 67"
     },
     {
       "key": "form.text",
@@ -72,6 +84,24 @@
       "ru": "Обозначение изделия, список позиций или задача",
       "uz": "Mahsulot belgilanishi, pozitsiyalar ro'yxati yoki vazifa tavsifi",
       "en": "Product designation, list of items, or a description of the task"
+    },
+    {
+      "key": "form.replyTo.legend",
+      "ru": "Куда прислать ответ",
+      "uz": "Javobni qayerga yuboraylik",
+      "en": "Where should we reply"
+    },
+    {
+      "key": "form.replyTo.email",
+      "ru": "На почту",
+      "uz": "Pochtaga",
+      "en": "By email"
+    },
+    {
+      "key": "form.replyTo.telegram",
+      "ru": "В Telegram",
+      "uz": "Telegramga",
+      "en": "In Telegram"
     },
     {
       "key": "form.consent",
@@ -110,10 +140,22 @@
       "en": "Request {number} received"
     },
     {
-      "key": "form.success.text",
-      "ru": "Менеджер ответит в рабочее время.",
-      "uz": "Menejer ish vaqtida javob beradi.",
-      "en": "A manager will reply during business hours."
+      "key": "form.success.textEmail",
+      "ru": "Ответим на {email} в рабочее время.",
+      "uz": "Ish vaqtida {email} manziliga javob beramiz.",
+      "en": "We will reply to {email} during business hours."
+    },
+    {
+      "key": "form.success.textTelegram",
+      "ru": "Ответим в Telegram. Без Telegram — на {email}.",
+      "uz": "Telegramda javob beramiz. Telegramsiz — {email} manziliga.",
+      "en": "We will reply in Telegram. Without Telegram — to {email}."
+    },
+    {
+      "key": "form.success.openTelegram",
+      "ru": "Открыть Telegram",
+      "uz": "Telegramni ochish",
+      "en": "Open Telegram"
     },
     {
       "key": "form.error.required",
@@ -122,10 +164,10 @@
       "en": "Please fill in this field"
     },
     {
-      "key": "form.error.contact",
-      "ru": "Укажите телефон или e-mail",
-      "uz": "Iltimos, telefon yoki e-mailni kiriting",
-      "en": "Please enter a phone number or email"
+      "key": "form.error.emailRequired",
+      "ru": "Укажите e-mail",
+      "uz": "E-mail manzilini kiriting",
+      "en": "Enter your email"
     },
     {
       "key": "form.error.phone",
