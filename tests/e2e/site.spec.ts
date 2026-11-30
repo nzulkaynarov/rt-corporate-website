@@ -124,13 +124,18 @@ test('the lead form validates, sends to the CRM and confirms', async ({ page }) 
   page.on('request', (req) => {
     if (req.method() === 'POST' && req.url() === CRM) sent = req.postDataJSON();
   });
+  await expect(form.locator('#contacts-lead-email-err')).toBeVisible();
+  await expect(form.locator('#contacts-lead-phone-err')).toHaveCount(0);
   await form.locator('input[name="name"]').fill('Тест Тестов');
-  await form.locator('input[name="contact"]').fill('+998 90 000-00-00');
+  await form.locator('input[name="email"]').fill('test@example.com');
+  await form.locator('input[name="phone"]').fill('+998 90 000-00-00');
   await form.locator('textarea[name="text"]').fill('Проверка формы');
   await form.locator('input[name="consent"]').check();
+  await expect(form.locator('input[name="replyTo"][value="email"]')).toBeChecked();
   await form.getByRole('button').click();
-  await expect(page.getByRole('status')).toBeVisible();
-  expect(sent).toMatchObject({ name: 'Тест Тестов', phone: '+998900000000', text: 'Проверка формы', language: 'ru', form_token: 'test-token', consent: true, website: '', form: 'site' });
+  await expect(page.getByRole('status')).toContainText('test@example.com');
+  await expect(page.getByRole('status').getByRole('link')).toHaveCount(0);
+  expect(sent).toMatchObject({ name: 'Тест Тестов', email: 'test@example.com', phone: '+998900000000', text: 'Проверка формы', language: 'ru', form_token: 'test-token', consent: true, website: '', form: 'site', reply_to: 'email' });
   expect((sent as unknown as { page: string }).page).toMatch(/\/contacts\/$/);
 });
 
@@ -140,13 +145,14 @@ test('a number the CRM refuses is shown at the field, the request number at succ
   await page.locator('#request astro-island:not([ssr])').waitFor();
   const form = page.locator('#request form');
   await form.locator('input[name="name"]').fill('Тест Тестов');
-  await form.locator('input[name="contact"]').fill('+998 90 000-00-00');
+  await form.locator('input[name="email"]').fill('test@example.com');
+  await form.locator('input[name="phone"]').fill('+998 90 000-00-00');
   await form.locator('textarea[name="text"]').fill('Проверка формы');
   await form.locator('input[name="consent"]').check();
   await form.getByRole('button').click();
-  await expect(form.locator('#contacts-lead-contact-err')).toBeVisible();
+  await expect(form.locator('#contacts-lead-phone-err')).toBeVisible();
   await expect(form.locator('.lf__fail')).toHaveCount(0);
-  await expect(form.locator('input[name="contact"]')).toHaveCSS('border-top-color', 'rgb(160, 49, 47)');
+  await expect(form.locator('input[name="phone"]')).toHaveCSS('border-top-color', 'rgb(160, 49, 47)');
   await page.unroute(CRM);
   await page.route(CRM, (route) => route.fulfill({ status: 202, json: { lead_id: 42, request_number: 'L-0042' } }));
   await form.getByRole('button').click();
@@ -161,11 +167,75 @@ test('when the CRM is unreachable the form shows other channels', async ({ page 
   await page.locator('#request astro-island:not([ssr])').waitFor();
   const form = page.locator('#request form');
   await form.locator('input[name="name"]').fill('Тест');
-  await form.locator('input[name="contact"]').fill('test@example.com');
+  await form.locator('input[name="email"]').fill('test@example.com');
   await form.locator('textarea[name="text"]').fill('Проверка');
   await form.locator('input[name="consent"]').check();
   await form.getByRole('button').click();
   await expect(form.locator('.lf__alt a[href*="cabinet.railtech.uz"]')).toBeVisible();
+});
+
+test('«В Telegram»: the button leads to the link from the CRM; without a link the e-mail screen', async ({ page }) => {
+  const link = 'https://t.me/railtech_test_bot?start=lead_test';
+  await mockCrm(page, { status: 202, body: { lead_id: 42, request_number: 'L-0042', telegram_url: link } });
+  await page.goto('en/contacts/');
+  await page.locator('#request astro-island:not([ssr])').waitFor();
+  let sent: Record<string, unknown> | null = null;
+  page.on('request', (req) => {
+    if (req.method() === 'POST' && req.url() === CRM) sent = req.postDataJSON();
+  });
+  const fill = async () => {
+    const form = page.locator('#request form');
+    await form.locator('input[name="name"]').fill('Test');
+    await form.locator('input[name="email"]').fill('test@example.com');
+    await form.locator('textarea[name="text"]').fill('Form check');
+    await form.getByText('In Telegram').click();
+    await form.locator('input[name="consent"]').check();
+    await form.getByRole('button').click();
+  };
+  await fill();
+  const done = page.getByRole('status');
+  await expect(done).toContainText('We will reply in Telegram');
+  await expect(done.getByRole('link', { name: 'Open Telegram' })).toHaveAttribute('href', link);
+  await expect(done.getByRole('link', { name: 'Open Telegram' })).toHaveAttribute('target', '_blank');
+  expect(sent).toMatchObject({ email: 'test@example.com', reply_to: 'telegram' });
+  expect(sent).not.toHaveProperty('phone');
+  expect(page.url()).not.toContain('lead_test');
+
+  // The CRM gave no link (spam filter, known contact, older CRM): the e-mail screen, no button, no error.
+  await page.unroute(CRM);
+  await page.route(CRM, (route) => route.fulfill({ status: 202, json: { lead_id: 43, telegram_url: null } }));
+  await page.reload();
+  await page.locator('#request astro-island:not([ssr])').waitFor();
+  await fill();
+  await expect(page.getByRole('status')).toContainText('We will reply to test@example.com');
+  await expect(page.getByRole('status').getByRole('link')).toHaveCount(0);
+});
+
+test('the request form on a 390 px phone: e-mail and phone one under the other, nothing cut, keyboard order', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockCrm(page, { status: 202, body: { lead_id: 1 } });
+  await page.goto('uz/contacts/');
+  await page.locator('#request astro-island:not([ssr])').waitFor();
+  const form = page.locator('#request form');
+  const email = await form.locator('input[name="email"]').boundingBox();
+  const phone = await form.locator('input[name="phone"]').boundingBox();
+  expect(phone!.y).toBeGreaterThan(email!.y + email!.height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  for (const opt of await form.locator('.lf__opt').all()) {
+    expect(await opt.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  }
+  await expect(form.getByRole('group', { name: 'Javobni qayerga yuboraylik' })).toBeVisible();
+  // Keyboard: e-mail → phone → «Что нужно» → the reply channel group.
+  await form.locator('input[name="email"]').focus();
+  await page.keyboard.press('Tab');
+  await expect(form.locator('input[name="phone"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(form.locator('textarea[name="text"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(form.locator('input[name="replyTo"][value="email"]')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(form.locator('input[name="replyTo"][value="telegram"]')).toBeChecked();
 });
 
 test('partner tiles lead to the partner articles', async ({ page }) => {
@@ -250,7 +320,7 @@ test('a service page preselects the role in the request form and the lead carrie
     if (req.method() === 'POST' && req.url() === CRM) sent = req.postDataJSON();
   });
   await form.locator('input[name="name"]').fill('Тест');
-  await form.locator('input[name="contact"]').fill('test@example.com');
+  await form.locator('input[name="email"]').fill('test@example.com');
   await form.locator('textarea[name="text"]').fill('Проверка роли');
   await form.locator('input[name="consent"]').check();
   await form.getByRole('button', { name: /./ }).last().click();

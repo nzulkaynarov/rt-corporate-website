@@ -47,6 +47,8 @@ const lang = Astro.locals.lang;
     color: var(--c-ink);
   }
   .lf input[type='text'],
+  .lf input[type='email'],
+  .lf input[type='tel'],
   .lf textarea {
     font: 400 16px/1.4 var(--f-body);
     color: var(--c-ink);
@@ -167,6 +169,9 @@ const lang = Astro.locals.lang;
   .lf--done .lf__done-title {
     font: 700 22px/1.2 var(--f-display);
     margin-bottom: 8px;
+  }
+  .lf--done .lf__tg {
+    margin-top: 16px;
   }
   @media (max-width: 760px) {
     .lf-card {

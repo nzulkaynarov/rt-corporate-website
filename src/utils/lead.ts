@@ -1,7 +1,7 @@
 /**
  * Lead form logic (pure, unit-tested in tests/lead.test.ts). The form sends leads to the RailTech CRM:
  *   GET  {endpoint}/token → { token, expires_at, min_fill_seconds }
- *   POST {endpoint}       → 202 { lead_id }  |  422 { error: 'validation_failed', details: { reason } }  |  429
+ *   POST {endpoint}       → 202 { lead_id, request_number, telegram_url? }  |  422 { error: 'validation_failed', details: { reason } }  |  429
  * Contract: RailTech_Platform packages/contracts/openapi/crm.yaml (docs/ARCHITECTURE.md §5).
  */
 import type { Lang } from '../i18n';
@@ -10,8 +10,13 @@ import type { Visit } from './visit';
 export interface LeadInput {
   name: string;
   company: string;
-  contact: string;
+  /** Required: every lead has a written reply channel. */
+  email: string;
+  /** Optional; sent only when filled in and valid. */
+  phone: string;
   text: string;
+  /** Where the visitor wants the reply: e-mail (default) or Telegram (the CRM returns a one-time bot link). */
+  replyTo: ReplyChannel;
   consent: boolean;
   /** Who writes: a customer (supply, engineering) or a manufacturer/partner; '' = not chosen. */
   role: LeadRole;
@@ -20,17 +25,19 @@ export interface LeadInput {
 }
 
 export type LeadRole = '' | 'customer' | 'partner';
+export type ReplyChannel = 'email' | 'telegram';
 
 export interface LeadPayload {
   name: string;
   company?: string;
   phone?: string;
-  email?: string;
+  email: string;
   text: string;
   language: Lang;
   form_token: string;
   consent: true;
   website: string;
+  reply_to: ReplyChannel;
   /** Source facts the CRM keeps with the lead (optional in the contract). */
   form?: string;
   page?: string;
@@ -39,8 +46,11 @@ export interface LeadPayload {
   landing_language?: string;
 }
 
-export type FieldError = 'required' | 'contact' | 'phone' | 'email' | 'consent';
-export type FieldErrors = Partial<Record<'name' | 'contact' | 'text' | 'consent', FieldError>>;
+export type FieldError = 'required' | 'emailRequired' | 'phone' | 'email' | 'consent';
+export type FieldName = 'name' | 'email' | 'phone' | 'text' | 'consent';
+export type FieldErrors = Partial<Record<FieldName, FieldError>>;
+/** Order of the fields in the form: the first one with an error gets the focus. */
+export const FIELD_ORDER: readonly FieldName[] = ['name', 'email', 'phone', 'text', 'consent'];
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** What may stand in a phone number: digits, a leading +, spaces, dashes, dots and brackets. */
@@ -72,20 +82,13 @@ export function normalizePhone(raw: string): string | null {
   return /^[1-9]\d{7,14}$/.test(digits) ? `+${digits}` : null;
 }
 
-/** Splits «Телефон или e-mail» into phone / email. */
-export function parseContact(raw: string): { phone?: string; email?: string; error?: FieldError } {
-  const value = raw.trim();
-  if (!value) return { error: 'contact' };
-  if (value.includes('@')) return EMAIL.test(value) ? { email: value } : { error: 'email' };
-  const phone = normalizePhone(value);
-  return phone ? { phone } : { error: 'phone' };
-}
-
 export function validateLead(input: LeadInput): FieldErrors {
   const errors: FieldErrors = {};
   if (!input.name.trim()) errors.name = 'required';
-  const contact = parseContact(input.contact);
-  if (contact.error) errors.contact = contact.error;
+  const email = input.email.trim();
+  if (!email) errors.email = 'emailRequired';
+  else if (!EMAIL.test(email)) errors.email = 'email';
+  if (input.phone.trim() && !normalizePhone(input.phone)) errors.phone = 'phone';
   if (!input.text.trim()) errors.text = 'required';
   if (!input.consent) errors.consent = 'consent';
   return errors;
@@ -96,19 +99,20 @@ export function validateLead(input: LeadInput): FieldErrors {
  * marks; `currentPage` is used when the visit was not recorded. `form` names the form and the role chosen in it.
  */
 export function buildPayload(input: LeadInput, lang: Lang, formToken: string, visit: Visit | null = null, currentPage = ''): LeadPayload {
-  const { phone, email } = parseContact(input.contact);
+  const phone = input.phone.trim() ? normalizePhone(input.phone) : null;
   const page = (visit?.landing || currentPage).slice(0, 1024);
   const utm = visit && Object.keys(visit.utm).length ? visit.utm : undefined;
   return {
     name: input.name.trim().slice(0, 255),
     ...(input.company.trim() ? { company: input.company.trim().slice(0, 255) } : {}),
+    email: input.email.trim().slice(0, 255),
     ...(phone ? { phone } : {}),
-    ...(email ? { email } : {}),
     text: input.text.trim().slice(0, 4000),
     language: lang,
     form_token: formToken,
     consent: true,
     website: input.website,
+    reply_to: input.replyTo === 'telegram' ? 'telegram' : 'email',
     form: input.role ? `site-${input.role}` : 'site',
     ...(page ? { page } : {}),
     ...(visit?.referrer ? { referrer: visit.referrer.slice(0, 1024) } : {}),
@@ -123,33 +127,48 @@ export type SubmitOutcome = 'success' | 'tooFast' | 'expired' | 'rate' | 'invali
 export interface SubmitResult {
   outcome: SubmitOutcome;
   /** `field`: the CRM refused one input — show the message at it, not a general failure. */
-  field?: keyof FieldErrors;
+  field?: FieldName;
   error?: FieldError;
   /** `success`: the number the CRM gave the request (e.g. L-0042). */
   requestNumber?: string;
+  /**
+   * `success`: one-time link that binds a bot chat to this lead (only when the visitor chose Telegram and the CRM
+   * gave one). Only the CRM issues it; it is kept in memory only — never logged, stored or put into the page address.
+   */
+  telegramUrl?: string;
 }
 
+/** Only an https link to Telegram is accepted as the bot link; anything else is dropped (the e-mail screen is shown). */
+const TELEGRAM_LINK = /^https:\/\/t\.me\/[^\s"'<>]+$/;
+
 /** CRM `details.reason` → the field and the message shown at it. */
-const REASON_FIELD: Record<string, { field: keyof FieldErrors; error: FieldError }> = {
-  invalid_phone: { field: 'contact', error: 'phone' },
-  invalid_email: { field: 'contact', error: 'email' },
-  contact_required: { field: 'contact', error: 'contact' },
+const REASON_FIELD: Record<string, { field: FieldName; error: FieldError }> = {
+  invalid_phone: { field: 'phone', error: 'phone' },
+  invalid_email: { field: 'email', error: 'email' },
+  email_required: { field: 'email', error: 'emailRequired' },
+  // Before the CRM update: «phone or e-mail» was required; e-mail is the required field now.
+  contact_required: { field: 'email', error: 'emailRequired' },
   consent_required: { field: 'consent', error: 'consent' },
 };
 /** Schema errors (`details.field`) for fields the form has. */
-const SCHEMA_FIELD: Record<string, { field: keyof FieldErrors; error: FieldError }> = {
+const SCHEMA_FIELD: Record<string, { field: FieldName; error: FieldError }> = {
   name: { field: 'name', error: 'required' },
   text: { field: 'text', error: 'required' },
-  phone: { field: 'contact', error: 'phone' },
-  email: { field: 'contact', error: 'email' },
+  phone: { field: 'phone', error: 'phone' },
+  email: { field: 'email', error: 'email' },
   consent: { field: 'consent', error: 'consent' },
 };
 
 export function outcomeFromResponse(status: number, body: unknown): SubmitResult {
-  const data = body as { request_number?: unknown; details?: { reason?: string; field?: string } } | null;
+  const data = body as { request_number?: unknown; telegram_url?: unknown; details?: { reason?: string; field?: string } } | null;
   if (status === 202 || status === 200 || status === 201) {
     const number = data?.request_number;
-    return { outcome: 'success', ...(typeof number === 'string' && number ? { requestNumber: number.slice(0, 32) } : {}) };
+    const link = data?.telegram_url;
+    return {
+      outcome: 'success',
+      ...(typeof number === 'string' && number ? { requestNumber: number.slice(0, 32) } : {}),
+      ...(typeof link === 'string' && link.length <= 512 && TELEGRAM_LINK.test(link) ? { telegramUrl: link } : {}),
+    };
   }
   if (status === 429) return { outcome: 'rate' };
   if (status === 422) {
@@ -161,4 +180,12 @@ export function outcomeFromResponse(status: number, body: unknown): SubmitResult
     return { outcome: 'invalid' };
   }
   return { outcome: 'network' };
+}
+
+/**
+ * What the screen after sending says: the e-mail text, or — when Telegram was chosen and the CRM gave the bot link —
+ * the Telegram text with «Открыть Telegram». Without the link (spam filter, known contact, older CRM) it is the e-mail text.
+ */
+export function successView(replyTo: ReplyChannel, telegramUrl?: string): { text: 'form.success.textEmail' | 'form.success.textTelegram'; telegramUrl?: string } {
+  return replyTo === 'telegram' && telegramUrl ? { text: 'form.success.textTelegram', telegramUrl } : { text: 'form.success.textEmail' };
 }
