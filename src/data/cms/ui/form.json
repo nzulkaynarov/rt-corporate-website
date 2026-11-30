@@ -147,9 +147,9 @@
     },
     {
       "key": "form.success.textTelegram",
-      "ru": "Ответим в Telegram. Без Telegram — на {email}.",
-      "uz": "Telegramda javob beramiz. Telegramsiz — {email} manziliga.",
-      "en": "We will reply in Telegram. Without Telegram — to {email}."
+      "ru": "Ответим в Telegram. Если не откроете бота — ответим на {email}.",
+      "uz": "Telegramda javob beramiz. Botni ochmasangiz — {email} manziliga javob beramiz.",
+      "en": "We will reply in Telegram. If you don't open the bot, we will reply to {email}."
     },
     {
       "key": "form.success.openTelegram",
