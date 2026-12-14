@@ -7,7 +7,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { localeHref, localize, tField, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
-import { cabinet, company, telegramUrl } from '../utils/company';
+import { cabinet, company, nacUrl, telegramUrl } from '../utils/company';
 import { getFeed, getPartners } from '../utils/feed';
 import { siteSeo, absoluteUrl } from '../utils/seo';
 import { entryLangs } from '../utils/stage';
@@ -59,6 +59,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- ${tField(company, 'fullName', 'ru')}`,
     `- ${company.phone} · ${company.email}${company.telegramBot ? ` · ${telegramUrl()}` : ''}`,
     `- ${t('ru', 'nav.cabinet')}: ${cabinet.loginUrl}`,
+    ...(nacUrl('ru') ? [`- ${t('ru', 'nav.nac')}: ${nacUrl('ru')} · ${nacUrl('uz')} · ${nacUrl('en')}`] : []),
     `- O'zbekcha: ${url('/', 'uz')} · English: ${url('/', 'en')}`,
     '',
     section('ru'),

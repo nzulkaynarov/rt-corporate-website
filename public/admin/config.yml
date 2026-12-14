@@ -188,7 +188,7 @@ collections:
         hint: 70–160 знаков. Пусто — берётся «Кратко».
         i18n: true
     delete: false
-    description: 'Четыре услуги сайта. Новые услуги не создаются: структура задана в docs/ARCHITECTURE.md. Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
+    description: 'Четыре услуги сайта. Новые услуги не создаются: структура задана в docs/ARCHITECTURE.md. Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
     i18n: true
   - name: news
     label: 2. Новости, статьи, проекты
@@ -688,6 +688,19 @@ collections:
                 type: url
                 i18n: duplicate
                 hint: Адрес Кабинета, например https://cabinet.railtech.uz. Ссылки входа (/login) и приглашения (/new-client) строятся от него.
+          - label: NAC (калькуляторы перевозок)
+            name: nac
+            widget: object
+            fields:
+              - label: Адрес NAC
+                name: url
+                widget: string
+                type: url
+                i18n: true
+                required:
+                  - ru
+                hint: 'Адрес сервиса на языке страницы: https://nac.railtech.uz/, в узбекском блоке …/uz, в английском …/en. В текстах — подстановка `{nac}`.'
+            i18n: true
           - label: Адрес приёма заявок (CRM)
             name: leadEndpoint
             widget: string
@@ -1028,6 +1041,35 @@ collections:
                       - ru
                 i18n: true
             i18n: true
+          - label: NAC (полоса со ссылкой на калькуляторы)
+            name: nac
+            widget: object
+            fields:
+              - label: Надзаголовок
+                name: eyebrow
+                widget: string
+                i18n: true
+                required:
+                  - ru
+              - label: Заголовок
+                name: title
+                widget: string
+                i18n: true
+                required:
+                  - ru
+              - label: Текст
+                name: text
+                widget: text
+                i18n: true
+                required:
+                  - ru
+              - label: Кнопка
+                name: cta
+                widget: string
+                i18n: true
+                required:
+                  - ru
+            i18n: true
           - label: Новости
             name: news
             widget: object
@@ -1239,7 +1281,7 @@ collections:
                 i18n: true
                 required:
                   - ru
-                hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
+                hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
               - label: Дата редакции
                 name: edition
                 widget: datetime
@@ -1265,7 +1307,7 @@ collections:
                     i18n: true
                     required:
                       - ru
-                    hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
+                    hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
                 summary: '{{fields.title}}'
                 collapsed: true
                 i18n: true
@@ -1286,7 +1328,7 @@ collections:
                 i18n: true
                 required:
                   - ru
-                hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
+                hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
               - label: Дата редакции
                 name: edition
                 widget: datetime
@@ -1312,7 +1354,7 @@ collections:
                     i18n: true
                     required:
                       - ru
-                    hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
+                    hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
                 summary: '{{fields.title}}'
                 collapsed: true
                 i18n: true
@@ -1333,7 +1375,7 @@ collections:
                 i18n: true
                 required:
                   - ru
-                hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
+                hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
               - label: Дата редакции
                 name: edition
                 widget: datetime
@@ -1359,7 +1401,7 @@ collections:
                     i18n: true
                     required:
                       - ru
-                    hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
+                    hint: 'Подстановки из «Компании»: `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`, `{officeAddress}`, `{legalAddress}` — не пишите эти значения текстом.'
                 summary: '{{fields.title}}'
                 collapsed: true
                 i18n: true

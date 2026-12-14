@@ -101,6 +101,8 @@ uz:
     - sanoat uskunalari — buyurtmachi spetsifikatsiyasi bo'yicha.
 
     Turli mamlakatlardagi ishlab chiqaruvchilar bilan ishlaymiz: rasmiy dilerlik va to'g'ridan-to'g'ri yetkazib berish. Pozitsiyalarning to'liq ro'yxati, mavjudligi va narxlari — taklifnomadan so'ng Kabinetda.
+
+    Tashish va bojxona to'lovlarini [NAC kalkulyatorlarida]({nac}) oldindan baholash mumkin. Hisob ma'lumot uchun: omborgacha yakuniy qiymatni tijorat taklifida ko'rsatamiz.
   seoTitle: O'zbekistonga uskunalarni omborgacha yetkazish
   seoDescription: 'Xalqaro ishlab chiqaruvchilar uskunalari O''zbekiston korxonalari uchun: belgilanish bo''yicha tanlash, to''liq qiymat, DDP/CIP, hujjatlar.'
 en:
@@ -156,6 +158,8 @@ en:
     - industrial equipment to the customer's specification.
 
     We work with manufacturers from different countries, both as an official dealer and through direct supply. The full list of items, availability and prices are in the Cabinet once you are invited.
+
+    You can estimate freight and customs payments in advance with the [NAC calculators]({nac}). The figures are for information only: we state the final cost to your warehouse in the quotation.
   seoTitle: Equipment Supply in Uzbekistan to Your Warehouse
   seoDescription: 'Equipment and components from international manufacturers for companies in Uzbekistan: part matching, landed cost in the quotation, DDP/CIP, documents.'
 ---
@@ -170,3 +174,5 @@ en:
 - промышленное оборудование — по спецификации заказчика.
 
 Работаем с производителями из разных стран: официальное дилерство и прямые поставки. Полный перечень позиций, наличие и цены — в Кабинете после приглашения.
+
+Перевозку и таможенные платежи можно предварительно оценить в [калькуляторах NAC]({nac}). Расчёт справочный: итоговую стоимость до склада указываем в коммерческом предложении.

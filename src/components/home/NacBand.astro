@@ -1,0 +1,75 @@
+---
+/**
+ * «NAC — калькуляторы перевозок»: a compact band under the Cabinet block that leads to the company's second online
+ * service (company.json → nac.url, the page language is kept). Texts: home.json → nac. One row on a computer,
+ * a short card on a phone — the home page must not grow by a screen (docs/STATUS.md §2.10).
+ */
+import { tField, localize } from '../../i18n';
+import homeData from '../../data/cms/home.json';
+import { nacUrl } from '../../utils/company';
+
+const lang = Astro.locals.lang;
+const home = localize(homeData, lang);
+const n = (home.nac || {}) as Record<string, string>;
+const href = nacUrl(lang);
+---
+
+{href && n.title && (
+  <section class="section nac" aria-labelledby="nac-title">
+    <div class="wrap">
+      <div class="nac__card">
+        <div class="nac__txt">
+          <p class="eyebrow">{tField(n, 'eyebrow', lang)}</p>
+          <h2 id="nac-title">{tField(n, 'title', lang)}</h2>
+          <p class="muted">{tField(n, 'text', lang)}</p>
+        </div>
+        <a class="btn btn--primary nac__btn" href={href}>
+          {tField(n, 'cta', lang)}
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  /* A band, not a full section: half the usual vertical room. */
+  .nac {
+    padding-block: clamp(28px, 16px + 2.6vw, 64px);
+  }
+  .nac__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+    padding: 28px 32px;
+    border: 1px solid var(--c-brand-mid);
+    border-left: 4px solid var(--c-brand);
+    border-radius: var(--r-lg);
+    background: var(--c-brand-soft);
+  }
+  .nac__txt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 720px;
+  }
+  h2 {
+    font-size: clamp(20px, 16px + 0.6vw, 26px);
+    font-weight: 800;
+  }
+  .nac__txt .muted {
+    color: var(--c-ink);
+  }
+  .nac__btn {
+    flex: none;
+    gap: 8px;
+  }
+  @media (max-width: 760px) {
+    .nac__card {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 20px;
+    }
+  }
+</style>

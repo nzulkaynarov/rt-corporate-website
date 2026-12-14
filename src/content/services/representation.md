@@ -112,6 +112,10 @@ uz:
       a: Kompaniya va mahsulotning qisqacha tavsifi bilan ariza yuboring. Biz talabni o'rganamiz, hamkorlik formatini taklif qilamiz va shartnoma imzolangandan so'ng sizni hamkor Kabinetiga taklif qilamiz.
     - q: Qaysi tilda ishlanadi?
       a: Kabinet rus, o'zbek va ingliz tillarida ishlaydi; yozishmalarni siz uchun qulay tilda olib boramiz.
+  body: |
+    ### Tashish va bojxonani oldindan baholang
+
+    Mahsulotni O'zbekistonga yetkazish qancha turishini va olib kirishda qanday to'lovlar bo'lishini muzokaralardan oldin baholash mumkin: [NAC kalkulyatorlarida]({nac}) — transport turlari bo'yicha tashish, konteynerlar va TIF TN kodi bo'yicha bojxona to'lovlari. Hisob ma'lumot uchun; yetkazib berish shartlarini (DDP yoki CIP) shartnoma belgilaydi.
   seoTitle: O'zbekistonda ishlab chiqaruvchilar vakilligi
   seoDescription: 'O''z ofisingizsiz O''zbekiston bozoriga chiqish: diler shartnomasi, ilgari surish, tayyor arizalar, sertifikatlash, bojxona va DDP/CIP yetkazib berish.'
 en:
@@ -167,6 +171,14 @@ en:
       a: Send a request with a brief description of your company and products. We will study demand, propose a cooperation format and, once the agreement is signed, invite you to the partner Cabinet.
     - q: What language do we work in?
       a: The Cabinet is available in Russian, Uzbek and English; we correspond in whichever language suits you.
+  body: |
+    ### Estimate freight and customs in advance
+
+    You can estimate what it costs to bring your products to Uzbekistan, and which payments apply on import, before negotiations: the [NAC calculators]({nac}) cover freight by mode of transport, containers and customs payments by HS code. The figures are for information only; delivery terms (DDP or CIP) are set in the contract.
   seoTitle: Manufacturer Representation in Uzbekistan
   seoDescription: 'Enter the Uzbek market without your own office: dealer agreement, promotion, ready-to-process requests, certification, customs clearance and DDP/CIP delivery.'
 ---
+
+### Оценить перевозку и таможню заранее
+
+Сколько стоит довезти продукцию до Узбекистана и какие платежи возникнут при ввозе, можно оценить до переговоров: в [калькуляторах NAC]({nac}) — перевозка по видам транспорта, контейнеры и таможенные платежи по коду ТН ВЭД. Расчёт справочный; условия поставки (DDP или CIP) фиксирует договор.

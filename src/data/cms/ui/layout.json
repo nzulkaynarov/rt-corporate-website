@@ -50,6 +50,12 @@
       "en": "Cabinet"
     },
     {
+      "key": "nav.nac",
+      "ru": "Калькуляторы NAC",
+      "uz": "NAC kalkulyatorlari",
+      "en": "NAC calculators"
+    },
+    {
       "key": "nav.menu",
       "ru": "Меню",
       "uz": "Menyu",
