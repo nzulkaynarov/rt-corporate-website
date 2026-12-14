@@ -27,6 +27,9 @@
   "cabinet": {
     "url": "https://cabinet.railtech.uz"
   },
+  "nac": {
+    "url": "https://nac.railtech.uz/"
+  },
   "leadEndpoint": "https://crm.railtech.uz/api/v1/leads/web",
   "metrics": [
     {
@@ -74,7 +77,10 @@
         "value": "250+",
         "label": "nomdagi uskunani yetkazib berganmiz"
       }
-    ]
+    ],
+    "nac": {
+      "url": "https://nac.railtech.uz/uz"
+    }
   },
   "en": {
     "companyName": "RailTech LLC",
@@ -104,6 +110,9 @@
         "value": "250+",
         "label": "equipment items in our supply track record"
       }
-    ]
+    ],
+    "nac": {
+      "url": "https://nac.railtech.uz/en"
+    }
   }
 }

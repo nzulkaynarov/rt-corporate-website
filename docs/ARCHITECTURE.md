@@ -88,7 +88,7 @@ Telegram и звонок — это не вторая навигация, а т�
 `scripts/validate-cms-config.mjs` при сборке).
 
 **Один факт — одно место.** Телефон, e-mail, ИНН, домены, год основания и адреса хранятся только в `company.json`;
-в остальных текстах вместо них стоят подстановки `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{foundedYear}`,
+в остальных текстах вместо них стоят подстановки `{phone}`, `{email}`, `{inn}`, `{site}`, `{cabinet}`, `{nac}`, `{foundedYear}`,
 `{officeAddress}`, `{legalAddress}` (`src/i18n/facts.mjs`, заполняют `localize()` и `tField()` на языке страницы;
 новости — исторические записи, в них факты пишутся текстом). `check-content` запрещает набирать эти значения текстом
 и требует тех же подстановок в переводах, `check-build` — незаполненных подстановок на страницах.
@@ -127,7 +127,7 @@ src/components/layout/              Header (меню, языки, кнопки),
 src/components/ui/                  Button, Section, SectionHead, Breadcrumbs, Faq (<details>), PartnerTiles, PartnerLogos (главная), NewsCard,
                                     RelatedMaterials (рекомендации из src/utils/feed.ts), ArticleAside (боковая колонка
                                     одиночной страницы: карточка партнёра, связи, кнопка заявки), Toc («На странице»), Prose
-src/components/home/                Hero, Bridge, Directions, About, CabinetBlock, LatestNews, Invite
+src/components/home/                Hero, Bridge, Directions, About, CabinetBlock, NacBand, LatestNews, Invite
 src/components/islands/LeadForm.tsx единственный React-остров: форма заявки → CRM
 src/styles/tokens.css, global.css   дизайн-токены и базовые стили (docs/DESIGN.md)
 src/components/ui/Lightbox.astro    просмотр фото статьи на весь экран (<dialog>, стрелки, Esc, свайп)
@@ -173,6 +173,13 @@ Telegram ─► t.me/<бот>?start=web  (бот CRM, источник «сай�
   как `page`, `referrer`, `utm`, `landing_language`. `form` = `site` или `site-customer` / `site-partner` — роль,
   выбранная в форме; со страниц услуг она приходит заранее (`/contacts/?role=…#request`). Описано в политике
   конфиденциальности и на странице «Cookies».
+- **NAC — калькуляторы перевозок** (`nac.railtech.uz`, второй онлайн-сервис компании, отдельный продукт на своём
+  поддомене; 2026-12-14). Адрес — факт компании по языкам: `company.json → nac.url` (`https://nac.railtech.uz/`, в блоках
+  `uz` / `en` — `…/uz`, `…/en`), в текстах — подстановка `{nac}` (`[калькуляторах NAC]({nac})`), в коде — `nacUrl(lang)`
+  из `src/utils/company.ts`. Пункта меню и своей страницы на сайте у NAC нет (решение владельца): ссылка стоит в подвале
+  рядом с «Кабинетом» (`nav.nac`), в полосе на главной под блоком «Кабинет» (`NacBand.astro`, тексты `home.json → nac`),
+  в текстах услуг «Поставки» и «Представительство» и в `/llms.txt`. Формулировка — «калькуляторы перевозок», без
+  привязки к отрасли; цены тарифов NAC на сайте не пишутся.
 - Тексты формы не обещают срок ответа и приглашение в Кабинет: «Ответим на {email} в рабочее время» (аудит текстов 2026-11-24, канал ответа 2026-11-30).
 - Регистрации в Кабинете «с улицы» нет — только по приглашению менеджера. Поэтому на сайте нет кнопки «Зарегистрироваться».
 - Сайт не ставит cookie и не подключает аналитику; данные заявки уходят только в CRM RailTech.

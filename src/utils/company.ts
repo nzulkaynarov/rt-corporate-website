@@ -16,6 +16,14 @@ export const cabinet = {
   newClientUrl: `${cabinetBase}/new-client`,
 };
 
+/**
+ * NAC — the freight calculators on their own subdomain. The address is a company fact per language
+ * (company.json → nac.url: Russian at the root, `/uz`, `/en`); texts use the `{nac}` substitution.
+ */
+export function nacUrl(lang: string): string {
+  return String((companyIn(lang) as { nac?: { url?: string } }).nac?.url || '');
+}
+
 /** Telegram bot link with the «came from the website» start parameter (CRM source = web). */
 export function telegramUrl(bot: string | undefined = company.telegramBot): string {
   return bot ? `https://t.me/${bot.replace(/^@/, '')}?start=web` : '';

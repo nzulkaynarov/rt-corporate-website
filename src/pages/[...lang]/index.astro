@@ -5,6 +5,7 @@ import Bridge from '../../components/home/Bridge.astro';
 import Directions from '../../components/home/Directions.astro';
 import About from '../../components/home/About.astro';
 import CabinetBlock from '../../components/home/CabinetBlock.astro';
+import NacBand from '../../components/home/NacBand.astro';
 import LatestNews from '../../components/home/LatestNews.astro';
 import Invite from '../../components/home/Invite.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
@@ -34,6 +35,7 @@ const p = home.partners as Record<string, string>;
     </div>
   </section>
   <CabinetBlock />
+  <NacBand />
   <LatestNews />
   <Invite />
 </BaseLayout>

@@ -433,3 +433,20 @@ test('raster icons and security.txt are published', async ({ page, request }) =>
   const expires = new Date(text.match(/^Expires: (.+)$/m)![1]);
   expect(expires.getTime()).toBeGreaterThan(Date.now() + 300 * 24 * 3600 * 1000);
 });
+
+test('NAC (freight calculators) is linked from the footer and the home band in the page language', async ({ page }) => {
+  for (const [path, url] of [['', 'https://nac.railtech.uz/'], ['uz/', 'https://nac.railtech.uz/uz'], ['en/', 'https://nac.railtech.uz/en']]) {
+    await page.goto(path);
+    await expect(page.locator(`.ftr a[href="${url}"]`)).toBeVisible();
+    const band = page.locator('section.nac');
+    await expect(band.getByRole('heading')).toContainText('NAC');
+    await expect(band.locator(`a.btn[href="${url}"]`)).toBeVisible();
+  }
+  // Service texts link to it through the {nac} substitution; the news has its cover.
+  await page.goto('en/services/supply/');
+  await expect(page.locator('.prose a[href="https://nac.railtech.uz/en"]')).toBeVisible();
+  const res = await page.request.get('images/news/nac-freight-calculators.png');
+  expect(res.status()).toBe(200);
+  await page.goto('news/nac-freight-calculators/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /nac-freight-calculators\.png$/);
+});

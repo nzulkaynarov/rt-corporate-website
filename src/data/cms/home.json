@@ -121,6 +121,12 @@
       "footnote": "Документы, сертификаты и переписка с менеджером — внутри сделки"
     }
   },
+  "nac": {
+    "eyebrow": "Онлайн-сервис",
+    "title": "NAC — калькуляторы перевозок",
+    "text": "Оцените стоимость перевозки и таможенные платежи при ввозе в Узбекистан — в браузере. Первый расчёт — без регистрации.",
+    "cta": "Открыть калькуляторы"
+  },
   "news": {
     "eyebrow": "Новости",
     "title": "События и проекты"
@@ -245,6 +251,12 @@
         ],
         "footnote": "Hujjatlar, sertifikatlar va menejer bilan yozishmalar — bitim ichida"
       }
+    },
+    "nac": {
+      "eyebrow": "Onlayn xizmat",
+      "title": "NAC — yuk tashish kalkulyatorlari",
+      "text": "Yuk tashish narxi va O'zbekistonga olib kirishdagi bojxona to'lovlarini brauzerda baholang. Birinchi hisob — ro'yxatdan o'tmasdan.",
+      "cta": "Kalkulyatorlarni ochish"
     },
     "news": {
       "eyebrow": "Yangiliklar",
@@ -371,6 +383,12 @@
         ],
         "footnote": "Documents, certificates and messages with your manager stay inside the deal"
       }
+    },
+    "nac": {
+      "eyebrow": "Online service",
+      "title": "NAC — freight calculators",
+      "text": "Estimate freight costs and customs payments for imports into Uzbekistan in your browser. The first calculation needs no sign-up.",
+      "cta": "Open the calculators"
     },
     "news": {
       "eyebrow": "News",
