@@ -4,6 +4,8 @@
  * Content authors write internal links as language-neutral routes (`/catalog/rt-saf-001/`,
  * docs/content/SEO.md §5) and images as public paths (`/images/...`). Here they become
  * BASE- and language-prefixed (localeHref / withBase), external links open in a new tab.
+ * Links to other sites carry `noreferrer`; links to the company's own subdomains (NAC, Cabinet) keep the
+ * referrer, so their analytics see visits from this site.
  *
  * What editors can use in a body (docs/content/README.md → «Оформление текста»):
  * - quote `> …`, lists, tables, subheadings `###`;
@@ -16,6 +18,7 @@ import markedFootnote from 'marked-footnote';
 import { localeHref, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
 import { withBase } from './url';
+import { company } from './company';
 
 const parsers = new Map<Lang, Marked>();
 function parser(lang: Lang): Marked {
@@ -49,12 +52,24 @@ function figures(html: string): string {
   });
 }
 
+/** A link to the company's own domain or one of its subdomains (company.json → siteDomain). */
+function isOwnHost(href: string): boolean {
+  const own = String(company.siteDomain || '').toLowerCase();
+  if (!own) return false;
+  try {
+    const host = new URL(href).hostname.toLowerCase();
+    return host === own || host.endsWith(`.${own}`);
+  } catch {
+    return false;
+  }
+}
+
 export function localizeHtml(html: string, lang: Lang): string {
   return html
     .replace(/<a\b([^>]*?)\bhref="([^"]*)"([^>]*)>/g, (_m, before: string, href: string, after: string) => {
       if (href.startsWith('/') && !href.startsWith('//')) return `<a${before}href="${localeHref(href, lang)}"${after}>`;
       if (/^https?:\/\//i.test(href) && !/\btarget=/.test(before + after)) {
-        return `<a${before}href="${href}"${after} target="_blank" rel="noopener noreferrer">`;
+        return `<a${before}href="${href}"${after} target="_blank" rel="${isOwnHost(href) ? 'noopener' : 'noopener noreferrer'}">`;
       }
       return `<a${before}href="${href}"${after}>`;
     })
