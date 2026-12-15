@@ -21,6 +21,16 @@ describe('article body formatting (src/utils/markdown.ts)', () => {
     expect(html).not.toContain('Back to reference');
   });
 
+  it('external links open in a new tab without a referrer; own subdomains keep the referrer', async () => {
+    const other = await renderBody('[источник](https://example.com/page)', 'ru');
+    expect(other).toContain('href="https://example.com/page" target="_blank" rel="noopener noreferrer"');
+    const own = await renderBody('[калькуляторы](https://nac.railtech.uz/uz)', 'uz');
+    expect(own).toContain('href="https://nac.railtech.uz/uz" target="_blank" rel="noopener"');
+    // a look-alike host is not the company's subdomain
+    const fake = await renderBody('[x](https://nac.railtech.uz.example.com/)', 'ru');
+    expect(fake).toContain('rel="noopener noreferrer"');
+  });
+
   it('quotes stay blockquotes', async () => {
     expect(await renderBody('> Цитата', 'ru')).toContain('<blockquote>');
   });
