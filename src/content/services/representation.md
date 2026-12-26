@@ -35,8 +35,8 @@ benefits:
     text: Запросы приходят структурированными, со спецификациями
   - title: Документы и логистика
     text: Сертификация для рынка Узбекистана, таможня и доставка до склада клиента на условиях DDP или CIP
-  - title: Защита интересов бренда
-    text: Единые цены и условия для заказчиков, контроль качества поставок
+  - title: Единые условия
+    text: Цены и условия для заказчиков согласуем с партнёром и фиксируем в соглашении
 requirements:
   - title: Договор с RailTech
     text: 'Дилерское или партнёрское соглашение: статус, территория, правила работы и вознаграждение'
@@ -90,8 +90,8 @@ uz:
       text: So'rovlar tartiblangan holda, spetsifikatsiyalari bilan keladi
     - title: Hujjatlar va logistika
       text: O'zbekiston bozori uchun sertifikatlash, bojxona rasmiylashtiruvi va mijoz omborigacha DDP yoki CIP shartlarida yetkazib berish
-    - title: Brend manfaatlarini himoya qilish
-      text: Buyurtmachilar uchun yagona narxlar va shartlar, yetkazib berish sifatini nazorat qilish
+    - title: Yagona shartlar
+      text: Buyurtmachilar uchun narxlar va shartlarni hamkor bilan kelishamiz va kelishuvda qayd etamiz
   requirements:
     - title: RailTech bilan shartnoma
       text: 'Diler yoki hamkorlik shartnomasi: maqom, hudud, ish qoidalari va mukofot'
@@ -149,8 +149,8 @@ en:
       text: Requests arrive structured, with specifications
     - title: Documents and logistics
       text: Certification for the Uzbek market, customs clearance and delivery to the customer's warehouse on DDP or CIP terms
-    - title: Protecting your brand
-      text: Consistent prices and terms for customers, quality control of deliveries
+    - title: Consistent terms
+      text: Prices and terms for customers are agreed with the partner and set out in the agreement
   requirements:
     - title: Contract with RailTech
       text: 'Dealer or partnership agreement: status, territory, working rules and remuneration'

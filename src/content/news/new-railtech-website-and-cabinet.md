@@ -32,8 +32,6 @@ uz:
 
     [Kabinet](https://cabinet.railtech.uz) — so'rovlar, tijorat takliflari, shartnomalar, hisoblar va dalolatnomalar uchun yagona darcha. Bitim bosqichma-bosqich olib boriladi: **So'rov → Taklif qabul qilindi → Shartnoma → To'lov → Yetkazib berish va dalolatnoma**. Hujjatlar va sertifikatlar bitimda saqlanadi, menejerga savol ham shu yerda beriladi. Kabinet brauzerda va Telegramda ishlaydi.
 
-    Kabinet taklifnoma bo'yicha ochiladi: saytda ariza yuboring, menejer sizga taklifnoma yuboradi.
-
     ### Qanday boshlash mumkin
 
     [Saytdagi shakl](/contacts/#request) orqali ariza yuboring, info@railtech.uz manziliga yozing yoki qo'ng'iroq qiling: +998 90 118-90-00.
@@ -60,8 +58,6 @@ en:
 
     The [Cabinet](https://cabinet.railtech.uz) is a one-stop shop for requests, quotations, contracts, invoices and acceptance acts. A deal moves through stages: **Request → Quotation accepted → Contract → Payment → Delivery and acceptance act**. Documents and certificates are stored in the deal, and you can ask your manager a question right there. The Cabinet works in the browser and in Telegram.
 
-    Access to the Cabinet is by invitation: send a request on the website, and a manager will send you an invitation.
-
     ### How to get started
 
     Send a request through the [form on the website](/contacts/#request), email info@railtech.uz or call +998 90 118-90-00.
@@ -85,8 +81,6 @@ en:
 ### Кабинет: cabinet.railtech.uz
 
 [Кабинет](https://cabinet.railtech.uz) — одно окно для запросов, коммерческих предложений, договоров, счетов и актов. Сделка ведётся по стадиям: **Запрос → КП принято → Договор → Оплата → Поставка и акт**. Документы и сертификаты хранятся в сделке, вопрос менеджеру задаётся там же. Кабинет работает в браузере и в Telegram.
-
-Кабинет открывается по приглашению: отправьте заявку на сайте, и менеджер пришлёт приглашение.
 
 ### Как начать
 

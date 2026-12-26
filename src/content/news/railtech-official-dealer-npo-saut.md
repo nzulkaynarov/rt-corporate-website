@@ -41,13 +41,13 @@ uz:
 
     ### Bu O'zbekistondagi buyurtmachilar uchun nimani anglatadi
 
-    **Yetkazib berish.** Temir yo'l va sanoat korxonalari «NPO SAUT» mahsulotlarini O'zbekistonda rasmiy diler orqali xarid qilishi mumkin. Yagona mas'uliyat nuqtasi sifatida «RailTech» arizani ko'rib chiqish, tijorat taklifi, shartnoma va hujjatlar, bojxona rasmiylashtiruvi va omborgacha yetkazib berishni o'z zimmasiga oladi. Mahsulot tanlovi va narxlar — tijorat taklifida, shartlar — [«Yetkazib berish»](/services/supply/) sahifasida.
+    **Yetkazib berish.** Temir yo'l va sanoat korxonalari «NPO SAUT» mahsulotlarini O'zbekistonda rasmiy diler orqali xarid qilishi mumkin. Yagona mas'uliyat nuqtasi sifatida RailTech arizani ko'rib chiqish, tijorat taklifi, shartnoma va hujjatlar, bojxona rasmiylashtiruvi va omborgacha yetkazib berishni o'z zimmasiga oladi. Mahsulot tanlovi va narxlar — tijorat taklifida, shartlar — [«Yetkazib berish»](/services/supply/) sahifasida.
 
-    **Texnik ko'mak.** «RailTech» texnik maslahat beradi: loyihadan oldingi va metodologik ko'mak, O'zbekistonda «NPO SAUT» uskunalari bo'yicha pilot loyihalar, tajriba-sinov ekspluatatsiyasi va joriy etishda ishtirok etish.
+    **Texnik ko'mak.** RailTech texnik maslahat beradi: loyihadan oldingi va metodologik ko'mak, O'zbekistonda «NPO SAUT» uskunalari bo'yicha pilot loyihalar, tajriba-sinov ekspluatatsiyasi va joriy etishda ishtirok etish.
 
-    **Mahalliylashtirish.** «RailTech» uskunalarni O'zR talablariga moslashtiradi va O'zbekistonda alohida uzel va komponentlarni yig'ishni tashkil etadi. Bu yo'nalish [«Mahalliylashtirish»](/services/localization/) xizmati sahifasida tasvirlangan.
+    **Mahalliylashtirish.** Kelishuvga uskunalarni O'zR talablariga moslashtirish va O'zbekistonda alohida uzel va komponentlarni yig'ishni tashkil etish kiradi. Bu yo'nalish [«Mahalliylashtirish»](/services/localization/) xizmati sahifasida tasvirlangan.
 
-    **Hamkorlik.** «RailTech» «NPO SAUT»ning davlat, ta'lim va soha tashkilotlari bilan aloqalarini rivojlantiradi. Batafsil — [«Vakillik» xizmati](/services/representation/) va [«NPO SAUT vakilligi» loyihasi](/news/npo-saut-representation/) sahifalarida.
+    **Hamkorlik.** RailTech «NPO SAUT»ning davlat, ta'lim va soha tashkilotlari bilan aloqalarini rivojlantiradi. Batafsil — [«Vakillik» xizmati](/services/representation/) va [«NPO SAUT vakilligi» loyihasi](/news/npo-saut-representation/) sahifalarida.
 
     «NPO SAUT» mahsulotlari bo'yicha so'rovni [shakl orqali](/contacts/#request), info@railtech.uz manziliga yoki +998 90 118-90-00 telefoni orqali yuboring.
 
@@ -90,7 +90,7 @@ en:
 
     **Technical support.** RailTech provides technical consulting: pre-design and methodological support and participation in pilot projects, trial operation and commissioning of NPO SAUT equipment in Uzbekistan.
 
-    **Localization.** RailTech adapts equipment to the requirements of the Republic of Uzbekistan and organizes the assembly of individual units and components in Uzbekistan. This area is described on the [Localization](/services/localization/) service page.
+    **Localization.** The agreement covers adapting equipment to the requirements of the Republic of Uzbekistan and organizing the assembly of individual units and components in Uzbekistan. This area is described on the [Localization](/services/localization/) service page.
 
     **Cooperation.** RailTech develops NPO SAUT's ties with government, educational and industry organizations. Learn more on the [Representation service](/services/representation/) and [NPO SAUT Representation project](/news/npo-saut-representation/) pages.
 
@@ -128,13 +128,13 @@ RailTech ведёт для НПО САУТ в Узбекистане четыр�
 
 ### Что это значит для заказчиков в Узбекистане
 
-**Поставка.** Железнодорожные и промышленные предприятия могут закупать продукцию НПО САУТ в Узбекистане через официального дилера. «RailTech» как единая точка ответственности берёт на себя обработку заявки, КП, договор и документы, таможенное оформление и доставку до склада. Подбор и цены — в коммерческом предложении, условия — на странице [«Поставки»](/services/supply/).
+**Поставка.** Железнодорожные и промышленные предприятия могут закупать продукцию НПО САУТ в Узбекистане через официального дилера. RailTech как единая точка ответственности берёт на себя обработку заявки, КП, договор и документы, таможенное оформление и доставку до склада. Подбор и цены — в коммерческом предложении, условия — на странице [«Поставки»](/services/supply/).
 
-**Техническая поддержка.** «RailTech» ведёт техническое консультирование: предпроектную и методологическую поддержку, участие в пилотных проектах, опытной эксплуатации и внедрении оборудования НПО САУТ в Узбекистане.
+**Техническая поддержка.** RailTech ведёт техническое консультирование: предпроектную и методологическую поддержку, участие в пилотных проектах, опытной эксплуатации и внедрении оборудования НПО САУТ в Узбекистане.
 
-**Локализация.** «RailTech» адаптирует оборудование к требованиям РУз и организует сборку отдельных узлов и компонентов в Узбекистане. Это направление описано на странице услуги [«Локализация»](/services/localization/).
+**Локализация.** В соглашение входят адаптация оборудования к требованиям РУз и организация сборки отдельных узлов и компонентов в Узбекистане. Это направление описано на странице услуги [«Локализация»](/services/localization/).
 
-**Сотрудничество.** «RailTech» развивает связи НПО САУТ с государственными, образовательными и отраслевыми организациями. Подробнее — на страницах [услуги «Представительство»](/services/representation/) и [проекта «Представительство НПО САУТ»](/news/npo-saut-representation/).
+**Сотрудничество.** RailTech развивает связи НПО САУТ с государственными, образовательными и отраслевыми организациями. Подробнее — на страницах [услуги «Представительство»](/services/representation/) и [проекта «Представительство НПО САУТ»](/news/npo-saut-representation/).
 
 Запрос по продукции НПО САУТ [отправьте через форму](/contacts/#request), на info@railtech.uz или по телефону +998 90 118-90-00.
 
