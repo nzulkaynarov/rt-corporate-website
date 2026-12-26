@@ -450,3 +450,37 @@ test('NAC (freight calculators) is linked from the footer and the home band in t
   await page.goto('news/nac-freight-calculators/');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /nac-freight-calculators\.png$/);
 });
+
+test('«Наш подход» shows one stage at a time and the demo deal follows the chosen stage', async ({ page }, testInfo) => {
+  await page.goto('');
+  const tabs = page.locator('.stg [role="tab"]');
+  await expect(tabs).toHaveCount(4);
+  await expect(page.locator('.stg [role="tabpanel"]:visible')).toHaveCount(1);
+  await tabs.nth(2).click();
+  await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#stg-panel-2')).toBeVisible();
+  await expect(page.locator('#stg-panel-0')).toBeHidden();
+  await tabs.nth(2).press('ArrowRight');
+  await expect(tabs.nth(3)).toBeFocused();
+  await expect(page.locator('#stg-panel-3')).toBeVisible();
+  test.skip(testInfo.project.name === 'phone', 'the demo deal is drawn on wide screens only');
+  const deal = page.locator('figure.ui');
+  await deal.scrollIntoViewIfNeeded();
+  await deal.locator('[data-switch-tab]').nth(4).click();
+  await expect(deal.locator('[data-switch-tab]').nth(4)).toHaveAttribute('aria-current', 'step');
+  await expect(deal.locator('.ui__rows:visible')).toHaveCount(1);
+});
+
+test('«Производители» can be narrowed to one country and back', async ({ page }) => {
+  await page.goto('partners/');
+  const tiles = page.locator('#partner-tiles > li:visible');
+  const chips = page.locator('[data-filter] [data-filter-value]');
+  await expect(tiles).toHaveCount(partners.length);
+  await chips.nth(1).click();
+  await expect(chips.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  const shown = await tiles.count();
+  expect(shown).toBeGreaterThan(0);
+  expect(shown).toBeLessThan(partners.length);
+  await chips.first().click();
+  await expect(tiles).toHaveCount(partners.length);
+});

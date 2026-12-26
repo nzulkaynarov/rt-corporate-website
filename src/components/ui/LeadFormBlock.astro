@@ -67,6 +67,11 @@ const lang = Astro.locals.lang;
   .lf textarea[aria-invalid='true'] {
     border-color: var(--c-danger-ink);
   }
+  /* Filled in and left without an error (LeadForm.tsx → blur). */
+  .lf input[data-ok],
+  .lf textarea[data-ok] {
+    border-color: var(--c-ok-ink);
+  }
   .lf__role {
     border: 0;
     margin: 0;
@@ -118,6 +123,58 @@ const lang = Astro.locals.lang;
     color: var(--c-danger-ink);
     font-weight: 500;
     font-size: 14px;
+  }
+  .lf__err {
+    animation: lf-in var(--dur) var(--ease-out);
+  }
+  @keyframes lf-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .lf__spin {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    border-radius: var(--r-pill);
+    border: 2px solid var(--c-glass-hover);
+    border-top-color: currentColor;
+    animation: lf-spin 0.7s linear infinite;
+  }
+  @keyframes lf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .lf__check {
+    margin-bottom: 14px;
+  }
+  .lf__check circle {
+    fill: var(--c-ok-soft);
+  }
+  .lf__check path {
+    fill: none;
+    stroke: var(--c-ok-ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: lf-draw 0.45s 0.15s var(--ease-out) backwards;
+  }
+  @keyframes lf-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lf__err,
+    .lf__check path {
+      animation: none;
+    }
+    .lf__spin {
+      display: none;
+    }
   }
   .lf__chk {
     flex-direction: row !important;

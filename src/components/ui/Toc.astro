@@ -2,6 +2,7 @@
 /**
  * «На странице»: links to the sections of a long page (article, partner profile, legal page).
  * Shown in the side column on wide screens only (the page decides); anchors come from withToc() or the page itself.
+ * The section being read is marked (`.is-current`, src/scripts/interact.ts).
  */
 import { t } from '../../i18n/ui';
 import type { TocItem } from '../../utils/markdown';
@@ -14,7 +15,7 @@ const { items } = Astro.props;
 ---
 
 {items.length > 1 && (
-  <nav class="toc" aria-label={t(lang, 'article.toc')}>
+  <nav class="toc" data-toc aria-label={t(lang, 'article.toc')}>
     <p class="toc__title">{t(lang, 'article.toc')}</p>
     <ol>
       {items.map((i) => <li><a href={`#${i.id}`}>{i.text}</a></li>)}
@@ -46,8 +47,18 @@ const { items } = Astro.props;
     color: var(--c-muted);
     text-decoration: none;
   }
+  a {
+    transition:
+      color var(--dur-fast),
+      border-color var(--dur-fast);
+  }
   a:hover {
     color: var(--c-brand-ink);
     border-left-color: var(--c-brand-ink);
+  }
+  a.is-current {
+    color: var(--c-ink);
+    font-weight: 600;
+    border-left-color: var(--c-brand);
   }
 </style>

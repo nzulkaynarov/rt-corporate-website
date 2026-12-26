@@ -1,5 +1,9 @@
 ---
-/** «Кабинет RailTech»: text, three facts, buttons and a drawn example of a deal (hidden on phones). */
+/**
+ * «Кабинет RailTech»: text, three facts, buttons and a drawn example of a deal (hidden on phones). The visitor clicks
+ * a stage and sees its documents (`demo.steps`, src/scripts/interact.ts, `data-switch="steps"`); without JavaScript
+ * the current stage is shown.
+ */
 import { localeHref, tField, localize } from '../../i18n';
 import { t } from '../../i18n/ui';
 import homeData from '../../data/cms/home.json';
@@ -11,6 +15,8 @@ const home = localize(homeData, lang);
 const c = home.cabinet as Record<string, any>;
 const demo = c.demo as Record<string, any>;
 const stages: string[] = demo.stages || [];
+const steps: { rows?: Record<string, string>[] }[] = demo.steps || [];
+const current = Math.min(Number(demo.current) || 0, Math.max(steps.length - 1, 0));
 ---
 
 <section class="section section--ink" aria-labelledby="cab-title">
@@ -29,15 +35,24 @@ const stages: string[] = demo.stages || [];
         <a class="btn btn--outline-light" href={cabinet.loginUrl}>{t(lang, 'cta.cabinet')}</a>
       </div>
     </div>
-    <figure class="ui" aria-label={t(lang, 'home.cabinet.demoAria')}>
+    <figure class="ui" aria-label={t(lang, 'home.cabinet.demoAria')} data-switch="steps" data-switch-start={current}>
       <div class="ui__top"><b>{tField(demo, 'title', lang)}</b><span>{tField(demo, 'note', lang)}</span></div>
-      <ol class="ui__steps">
+      <ol class="ui__steps" style={`--n:${stages.length}`}>
         {stages.map((s, i) => (
-          <li class:list={{ done: i < demo.current, now: i === demo.current }} aria-current={i === demo.current ? 'step' : undefined}>{s}</li>
+          <li>
+            <button type="button" class:list={{ 'is-done': i < current, 'is-now': i === current }} aria-current={i === current ? 'step' : undefined} data-switch-tab disabled>
+              <i aria-hidden="true"></i>
+              <span>{s}</span>
+            </button>
+          </li>
         ))}
       </ol>
-      {(demo.rows || []).map((r: any) => (
-        <div class="ui__row"><span>{tField(r, 'label', lang)}</span><span class:list={['tag', `tag--${r.tone}`]}>{tField(r, 'status', lang)}</span></div>
+      {steps.map((step, i) => (
+        <div class="ui__rows" data-switch-panel hidden={i !== current} aria-live="polite">
+          {(step.rows || []).map((r) => (
+            <div class="ui__row"><span>{tField(r, 'label', lang)}</span><span class:list={['tag', `tag--${r.tone}`]}>{tField(r, 'status', lang)}</span></div>
+          ))}
+        </div>
       ))}
       <figcaption>{tField(demo, 'footnote', lang)}</figcaption>
     </figure>
@@ -120,30 +135,100 @@ const stages: string[] = demo.stages || [];
     color: var(--c-ink);
   }
   .ui__steps {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   }
-  .ui__steps li {
-    padding: 10px 6px;
-    border-radius: var(--r-sm);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    background: var(--c-soft);
+  /* Line between the first and the last dot; the filled part reaches the chosen stage. */
+  .ui__steps::before,
+  .ui__steps::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: calc(50% / var(--n));
+    width: calc(100% - 100% / var(--n));
+    height: 2px;
+    background: var(--c-line);
+  }
+  .ui__steps::after {
+    background: var(--c-brand);
+    transform-origin: left;
+    transform: scaleX(var(--switch-progress, 0.5));
+    transition: transform 0.5s var(--ease-out);
+  }
+  .ui__steps button {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 64px;
+    padding: 0 3px;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 8px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: 600 13px/1.25 var(--f-body);
     color: var(--c-muted);
-    line-height: 1.25;
+    text-align: center;
   }
-  .ui__steps li.done {
-    background: var(--c-brand-soft);
-    color: var(--c-brand-ink-hover);
+  .ui__steps button:disabled {
+    cursor: default;
   }
-  .ui__steps li.now {
-    background: var(--c-accent-soft);
-    color: var(--c-accent-ink);
+  .ui__steps i {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--r-pill);
+    background: var(--c-bg);
+    border: 2px solid var(--c-line-strong);
+    transition:
+      background var(--dur),
+      border-color var(--dur),
+      box-shadow var(--dur);
+  }
+  .ui__steps .is-done i {
+    background: var(--c-brand);
+    border-color: var(--c-brand);
+  }
+  .ui__steps .is-now {
+    color: var(--c-ink);
+  }
+  .ui__steps .is-now i {
+    border-color: var(--c-brand);
+    box-shadow: 0 0 0 5px var(--c-brand-soft);
+  }
+  .ui__rows {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-height: 156px; /* three rows: the card keeps its height when a stage has two */
+  }
+  .ui.is-live .ui__rows:not([hidden]) .ui__row {
+    animation: ui-in var(--dur) var(--ease-out) backwards;
+  }
+  .ui.is-live .ui__row:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .ui.is-live .ui__row:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  @keyframes ui-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ui.is-live .ui__rows .ui__row {
+      animation: none;
+    }
+    .ui__steps::after {
+      transition: none;
+    }
   }
   .ui__row {
     display: flex;

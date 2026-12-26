@@ -86,6 +86,7 @@ const jsonLd = {
 <BaseLayout title={seo.title} description={seo.description} breadcrumbs={crumbs} jsonLd={jsonLd} ogType="article" image={shareImage} langs={langs}>
   <div class="wrap"><Breadcrumbs items={crumbs} /></div>
 
+  <div class="read-bar" aria-hidden="true"></div>
   <article class="wrap art" data-lightbox lang={cl !== lang ? cl : undefined}>
     <header class="art__head">
       <p class="art__meta"><b>{t(lang, `news.type.${d.type}`)}</b><time datetime={d.date}>{formatDate(d.date, lang)}</time></p>

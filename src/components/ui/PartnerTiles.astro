@@ -3,7 +3,8 @@
  * Manufacturer tiles from the partners collection (src/content/partners: one record = tile + article). The brand is
  * the tile heading (with the manufacturer's logo above it, if the record has one), the legal entity is shown under it; the tile links to /news/partner-<id>/ once the article text is
  * written. Country names come from country.<code> interface strings. The basis of a dealer status is not shown.
- * On phones the tiles become a horizontal swipe row.
+ * On phones the tiles become a horizontal swipe row. With `filter` the visitor narrows the tiles to one country
+ * (chips appear with JavaScript only; src/scripts/interact.ts, `data-filter`).
  */
 import { localeHref, tField } from '../../i18n';
 import { t } from '../../i18n/ui';
@@ -15,6 +16,8 @@ interface Props {
   ids?: string[];
   /** Show the one-line profile (article summary) under the name — on the «Производители» page. */
   detailed?: boolean;
+  /** Country chips above the tiles. */
+  filter?: boolean;
 }
 const lang = Astro.locals.lang;
 const partners = (await getPartners())
@@ -27,6 +30,7 @@ const partners = (await getPartners())
       logo: p.data.logo ? withBase(p.data.logo) : '',
       legal: legal && legal !== label ? legal : '',
       summary: Astro.props.detailed ? ((tField(p.data, 'summary', lang) as string) || '') : '',
+      code: p.data.country as string,
       country: t(lang, `country.${p.data.country}`),
       statusKey: p.data.status,
       status: t(lang, `partner.status.${p.data.status}`),
@@ -35,11 +39,23 @@ const partners = (await getPartners())
   });
 // A tile without a logo keeps the same top space, so the names line up across the row.
 const anyLogo = partners.some((p) => p.logo);
+// Countries in the order of the tiles, with the number of manufacturers in each.
+const countries = Astro.props.filter
+  ? [...new Map(partners.map((p) => [p.code, p.country])).entries()].map(([code, name]) => ({ code, name, n: partners.filter((p) => p.code === code).length }))
+  : [];
 ---
 
-<ul class="tiles" aria-label={t(lang, 'partner.tilesAria')}>
+{countries.length > 1 && (
+  <div class="chips" role="group" aria-label={t(lang, 'partner.filterAria')} data-filter="partner-tiles" hidden>
+    <button class="chip" type="button" data-filter-value="" aria-pressed="true">{t(lang, 'partner.filterAll')}<span>{partners.length}</span></button>
+    {countries.map((c) => (
+      <button class="chip" type="button" data-filter-value={c.code} aria-pressed="false">{c.name}<span>{c.n}</span></button>
+    ))}
+  </div>
+)}
+<ul class="tiles" id="partner-tiles" aria-label={t(lang, 'partner.tilesAria')}>
   {partners.map((p) => (
-    <li>
+    <li data-filter-key={p.code}>
       {p.href ? (
         <a class:list={['tile', 'lift', { 'tile--dealer': p.statusKey === 'dealer' }]} href={p.href}>
           {p.logo ? <span class="tile__logo"><img src={p.logo} alt="" loading="lazy" decoding="async" /></span> : anyLogo && <span class="tile__logo tile__logo--none" aria-hidden="true"></span>}
@@ -65,13 +81,72 @@ const anyLogo = partners.some((p) => p.logo);
 </ul>
 
 <style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-pill);
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font: 600 15px/1 var(--f-body);
+    cursor: pointer;
+    transition:
+      background var(--dur-fast),
+      color var(--dur-fast),
+      border-color var(--dur-fast);
+  }
+  .chip span {
+    margin-left: 6px;
+    font-weight: 400;
+    color: var(--c-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .chip:hover {
+    border-color: var(--c-brand);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+    color: var(--c-on-ink);
+  }
+  .chip[aria-pressed='true'] span {
+    color: var(--c-on-ink-muted);
+  }
   .tiles {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* auto-fill: a filtered row keeps the tile width instead of stretching two tiles across the page */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 14px;
+  }
+  /* After a filter change the remaining tiles fade in one after another. */
+  .tiles.is-filtered li {
+    animation: tile-in var(--dur) var(--ease-out) backwards;
+  }
+  .tiles.is-filtered li:nth-child(3n + 2) {
+    animation-delay: 0.04s;
+  }
+  .tiles.is-filtered li:nth-child(3n) {
+    animation-delay: 0.08s;
+  }
+  @keyframes tile-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tiles.is-filtered li {
+      animation: none;
+    }
   }
   .tile {
     position: relative;
