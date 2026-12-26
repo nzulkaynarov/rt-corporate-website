@@ -260,7 +260,7 @@ function checkArticle(file, d, body) {
   trilingual(file, d, 'coverAlt', 'coverAlt', { optional: true });
   if (d.summary && (d.summary.length < 70 || d.summary.length > 300)) warn(file, `summary is ${d.summary.length} chars (70–300; it is the meta description fallback)`);
   if (d.cover && d.cover.startsWith('/') && !publicPathExists(d.cover)) err(file, `cover: file public${d.cover} does not exist`);
-  if (!d.cover) warn(file, 'no cover photo — a neutral plate is shown');
+  if (!d.cover) warn(file, 'no cover photo — shown as a text card');
   checkBody(file, d, body, 600);
   walkStrings({ ...d, body }, '', (where, v) => { checkStatusBasis(file, where, v); checkTokens(file, where, v); });
   for (const s of ['', '_uz', '_en']) if (/\|\s*RailTech\s*$/.test(d[`seoTitle${s}`] || '')) warn(file, `seoTitle${s}: « | RailTech» is added by the site — remove it`);

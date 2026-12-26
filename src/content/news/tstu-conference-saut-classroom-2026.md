@@ -63,7 +63,11 @@ uz:
 
     ### Bu nima uchun muhim
 
-    Memorandum ta'lim, ilmiy ishlanmalar va mahalliylashtirishni bitta dasturga birlashtiradi: o'quv auditoriyasidagi uskunalar, dual ta'lim va qo'shma laboratoriyalar orqali O'zbekiston temir yo'li uchun mutaxassislar tayyorlanadi, mahalliylashtirish esa poezdlar harakati xavfsizligi tizimlarining komponentlarini mamlakat ichida yig'ish va ishlab chiqarishga yo'naltirilgan. RailTech rasmiy diler sifatida «NPO SAUT» uchun [mahalliylashtirish](/services/localization/) va [vakolatxona](/services/representation/) bo'yicha ishlaydi. Auditoriya haqida batafsil — [loyiha sahifasida](/news/tstu-saut-classroom/).
+    Memorandum ta'lim, ilmiy ishlanmalar va mahalliylashtirishni bitta dasturga birlashtiradi: o'quv auditoriyasidagi uskunalar, dual ta'lim va qo'shma laboratoriyalar orqali O'zbekiston temir yo'li uchun mutaxassislar tayyorlanadi, mahalliylashtirish esa poezdlar harakati xavfsizligi tizimlarining komponentlarini mamlakat ichida yig'ish va ishlab chiqarishga yo'naltirilgan. RailTech rasmiy diler sifatida «NPO SAUT» uchun [mahalliylashtirish](/services/localization/) va [vakolatxona](/services/representation/) bo'yicha ishlaydi.
+
+    ### Nimani taklif qila olamiz
+
+    O'quv va sinov bazalari, pilot loyihalar va mahalliylashtirish uchun uskunalar bo'yicha so'rovlarni qabul qilamiz: [injiniring](/services/engineering/), [yetkazib berish](/services/supply/).
 
     ### Manbalar
 
@@ -126,7 +130,11 @@ en:
 
     ### Why it matters
 
-    The memorandum brings education, research and localization into a single program: the classroom equipment, dual education and joint laboratories prepare specialists for the railways of Uzbekistan, while localization targets the assembly and production of train safety system components inside the country. As the official dealer, RailTech works on [localization](/services/localization/) and [representation](/services/representation/) for NPO SAUT. More about the classroom is on the [project page](/news/tstu-saut-classroom/).
+    The memorandum brings education, research and localization into a single program: the classroom equipment, dual education and joint laboratories prepare specialists for the railways of Uzbekistan, while localization targets the assembly and production of train safety system components inside the country. As the official dealer, RailTech works on [localization](/services/localization/) and [representation](/services/representation/) for NPO SAUT.
+
+    ### What we can offer
+
+    We accept requests for equipment for training and test facilities, pilot projects and localization: [engineering](/services/engineering/), [supply](/services/supply/).
 
     ### Sources
 
@@ -187,7 +195,11 @@ en:
 
 ### Почему это важно
 
-Меморандум связывает в одну программу образование, исследования и локализацию: оборудование учебной аудитории, дуальное обучение и совместные лаборатории готовят специалистов для железной дороги Узбекистана, а локализация нацелена на сборку и производство компонентов систем безопасности движения внутри страны. RailTech как официальный дилер работает для НПО САУТ по направлениям [«Локализация»](/services/localization/) и [«Представительство»](/services/representation/). Подробнее об аудитории — на [странице проекта](/news/tstu-saut-classroom/).
+Меморандум связывает в одну программу образование, исследования и локализацию: оборудование учебной аудитории, дуальное обучение и совместные лаборатории готовят специалистов для железной дороги Узбекистана, а локализация нацелена на сборку и производство компонентов систем безопасности движения внутри страны. RailTech как официальный дилер работает для НПО САУТ по направлениям [«Локализация»](/services/localization/) и [«Представительство»](/services/representation/).
+
+### Что можем предложить
+
+Принимаем запросы на оборудование для учебных и испытательных баз, пилотные проекты и локализацию: [инжиниринг](/services/engineering/), [поставки](/services/supply/).
 
 ### Источники
 

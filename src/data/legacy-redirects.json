@@ -326,8 +326,10 @@
     "/blog/railtech-official-dealer-npo-saut/": "/news/railtech-official-dealer-npo-saut/",
     "/blog/tstu-conference-saut-classroom-2026/": "/news/tstu-conference-saut-classroom-2026/",
     "/blog/uty-delegation-npo-saut-2026/": "/news/uty-delegation-npo-saut-2026/",
-    "/projects/npo-saut-representation/": "/news/npo-saut-representation/",
+    "/projects/npo-saut-representation/": "/news/railtech-official-dealer-npo-saut/",
+    "/news/npo-saut-representation/": "/news/railtech-official-dealer-npo-saut/",
     "/projects/railtech-platform/": "/news/railtech-platform/",
-    "/projects/tstu-saut-classroom/": "/news/tstu-saut-classroom/"
+    "/projects/tstu-saut-classroom/": "/news/tstu-conference-saut-classroom-2026/",
+    "/news/tstu-saut-classroom/": "/news/tstu-conference-saut-classroom-2026/"
   }
 }

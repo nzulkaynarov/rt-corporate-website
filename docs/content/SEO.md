@@ -36,7 +36,7 @@ Service, FAQPage, Article/NewsArticle) из полей записи. Задач�
 ## 4. URL (slug)
 
 - Имя файла = URL. Латиница в нижнем регистре, цифры, дефисы, 2–6 слов, суть материала на английском или транслитом
-  (`partner-gersys`, `tstu-saut-classroom`).
+  (`partner-gersys`, `uty-delegation-npo-saut-2026`).
 - Опубликованный slug **не меняется**. Если замена неизбежна, нужна строка в `src/data/legacy-redirects.json` и согласование.
 
 ## 5. Текст и изображения

@@ -50,7 +50,7 @@ uz:
 
     Tashrif 2026-yil aprelida TDTUdagi konferensiya va «NPO SAUT» o'quv auditoriyasining ochilishi chog'ida boshlangan ishning davomi bo'ldi. O'shanda poezdlar harakati xavfsizligi tizimlarining uskunalari va komponentlarini O'zbekistonda mahalliylashtirish muhokama qilingan, TDTU va «NPO SAUT» o'rtasida 2026–2030-yillarga mo'ljallangan yo'l xaritasi bilan memorandum imzolangan edi. Batafsil — [aprel voqealari haqidagi maqolada](/news/tstu-conference-saut-classroom-2026/).
 
-    RailTech rasmiy diler va vakil sifatida «NPO SAUT»ning O'zbekistondagi manfaatlarini ifodalaydi — [vakolatxona xizmati](/services/representation/) va [«NPO SAUT» vakolatxonasi loyihasi](/news/npo-saut-representation/) sahifalarida batafsil.
+    RailTech rasmiy diler va vakil sifatida «NPO SAUT»ning O'zbekistondagi manfaatlarini ifodalaydi — [vakolatxona xizmati](/services/representation/) va [dilerlik haqidagi yangilik](/news/railtech-official-dealer-npo-saut/) sahifalarida batafsil.
 
     ### Manbalar
 
@@ -97,7 +97,7 @@ en:
 
     The visit continued the work that started in April 2026 at the TSTU conference and the opening of the NPO SAUT training classroom. At that time the parties discussed localization of equipment and components of train safety systems in Uzbekistan, and TSTU and NPO SAUT signed a memorandum with a 2026–2030 roadmap. More details are in the [article on the April events](/news/tstu-conference-saut-classroom-2026/).
 
-    As the official dealer and representative, RailTech represents NPO SAUT's interests in Uzbekistan. See the [representation service](/services/representation/) and the [NPO SAUT representation project](/news/npo-saut-representation/) pages.
+    As the official dealer and representative, RailTech represents NPO SAUT's interests in Uzbekistan. See the [representation service](/services/representation/) and the [dealership news](/news/railtech-official-dealer-npo-saut/) pages.
 
     ### Sources
 
@@ -142,7 +142,7 @@ en:
 
 Визит продолжил работу, начатую в апреле 2026 года на конференции в ТГТУ и при открытии учебной аудитории НПО САУТ. Тогда обсуждалась локализация оборудования и компонентов систем обеспечения безопасности движения поездов в Узбекистане, а ТГТУ и НПО САУТ подписали меморандум с дорожной картой на 2026–2030 годы. Подробнее — в [материале об апрельских событиях](/news/tstu-conference-saut-classroom-2026/).
 
-RailTech как официальный дилер и представитель представляет интересы НПО САУТ в Узбекистане — подробнее на страницах [услуги «Представительство»](/services/representation/) и [проекта «Представительство НПО САУТ»](/news/npo-saut-representation/).
+RailTech как официальный дилер и представитель представляет интересы НПО САУТ в Узбекистане — подробнее на страницах [услуги «Представительство»](/services/representation/) и [новости о дилерстве](/news/railtech-official-dealer-npo-saut/).
 
 ### Источники
 

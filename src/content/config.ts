@@ -66,7 +66,7 @@ const news = defineCollection({
     /** news — новость; article — статья; project — проект. Articles about partners live in the `partners` collection. */
     type: z.enum(['news', 'article', 'project']),
     date: isoDate,
-    /** Optional cover image (path under /public, e.g. /images/news/<slug>.jpg). Without it a neutral plate is shown. */
+    /** Optional cover image (path under /public, e.g. /images/news/<slug>.jpg). Without it the card is a text card. */
     cover: z.string().optional(),
     /** Partners (file names in src/content/partners) this material is about. */
     partners: z.array(z.string()).default([]),
