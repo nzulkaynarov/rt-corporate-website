@@ -47,9 +47,20 @@ uz:
 
     **Mahalliylashtirish.** Kelishuvga uskunalarni O'zR talablariga moslashtirish va O'zbekistonda alohida uzel va komponentlarni yig'ishni tashkil etish kiradi. Bu yo'nalish [«Mahalliylashtirish»](/services/localization/) xizmati sahifasida tasvirlangan.
 
-    **Hamkorlik.** RailTech «NPO SAUT»ning davlat, ta'lim va soha tashkilotlari bilan aloqalarini rivojlantiradi. Batafsil — [«Vakillik» xizmati](/services/representation/) va [«NPO SAUT vakilligi» loyihasi](/news/npo-saut-representation/) sahifalarida.
+    **Hamkorlik.** RailTech «NPO SAUT»ning davlat, ta'lim va soha tashkilotlari bilan aloqalarini rivojlantiradi.
 
     «NPO SAUT» mahsulotlari bo'yicha so'rovni [shakl orqali](/contacts/#request), info@railtech.uz manziliga yoki +998 90 118-90-00 telefoni orqali yuboring.
+
+    ### 2026-yil voqealari
+
+    RailTech ularda «NPO SAUT»ning rasmiy dileri va vakili sifatida ishtirok etdi:
+
+    * 20-aprel — TDTUda «NPO SAUT» o'quv auditoriyasining ochilishi va universitetning ishlab chiqaruvchi bilan memorandumi: [yangilik](/news/tstu-conference-saut-classroom-2026/);
+    * 20–26-may — «O'zbekiston temir yo'llari» AJ delegatsiyasining «NPO SAUT»ga tashrifi: [yangilik](/news/uty-delegation-npo-saut-2026/).
+
+    ### Boshqa ishlab chiqaruvchilar uchun
+
+    Xuddi shu sxema — diler shartnomasi, sertifikatlash, bojxona va logistika, Kabinetda ishlash — O'zbekiston bozoriga o'z ofisisiz chiqayotgan boshqa xalqaro ishlab chiqaruvchilar uchun ham ochiq: [xalqaro ishlab chiqaruvchilar vakilligi](/services/representation/).
 
     ### Manbalar
 
@@ -92,9 +103,20 @@ en:
 
     **Localization.** The agreement covers adapting equipment to the requirements of the Republic of Uzbekistan and organizing the assembly of individual units and components in Uzbekistan. This area is described on the [Localization](/services/localization/) service page.
 
-    **Cooperation.** RailTech develops NPO SAUT's ties with government, educational and industry organizations. Learn more on the [Representation service](/services/representation/) and [NPO SAUT Representation project](/news/npo-saut-representation/) pages.
+    **Cooperation.** RailTech develops NPO SAUT's ties with government, educational and industry organizations.
 
     To request NPO SAUT products, [use the form](/contacts/#request), email info@railtech.uz or call +998 90 118-90-00.
+
+    ### Events of 2026
+
+    RailTech took part in them as NPO SAUT's official dealer and representative:
+
+    * April 20 — opening of the NPO SAUT classroom at TSTU and the university's memorandum with the manufacturer: [news](/news/tstu-conference-saut-classroom-2026/);
+    * May 20–26 — visit of the JSC Uzbekistan Railways delegation to NPO SAUT: [news](/news/uty-delegation-npo-saut-2026/).
+
+    ### For other manufacturers
+
+    The same model — a dealer agreement, certification, customs and logistics, and work in the Cabinet — is available to other international manufacturers entering the Uzbek market without an office of their own: [representation of international manufacturers](/services/representation/).
 
     ### Sources
 
@@ -134,9 +156,20 @@ RailTech ведёт для НПО САУТ в Узбекистане четыр�
 
 **Локализация.** В соглашение входят адаптация оборудования к требованиям РУз и организация сборки отдельных узлов и компонентов в Узбекистане. Это направление описано на странице услуги [«Локализация»](/services/localization/).
 
-**Сотрудничество.** RailTech развивает связи НПО САУТ с государственными, образовательными и отраслевыми организациями. Подробнее — на страницах [услуги «Представительство»](/services/representation/) и [проекта «Представительство НПО САУТ»](/news/npo-saut-representation/).
+**Сотрудничество.** RailTech развивает связи НПО САУТ с государственными, образовательными и отраслевыми организациями.
 
 Запрос по продукции НПО САУТ [отправьте через форму](/contacts/#request), на info@railtech.uz или по телефону +998 90 118-90-00.
+
+### События 2026 года
+
+RailTech участвовал в них как официальный дилер и представитель НПО САУТ:
+
+* 20 апреля — открытие учебной аудитории НПО САУТ в ТГТУ и меморандум университета с производителем: [новость](/news/tstu-conference-saut-classroom-2026/);
+* 20–26 мая — визит делегации АО «Узбекистон темир йуллари» в НПО САУТ: [новость](/news/uty-delegation-npo-saut-2026/).
+
+### Для других производителей
+
+Та же схема — дилерское соглашение, сертификация, таможня и логистика, работа в Кабинете — доступна другим международным производителям, которые выходят на рынок Узбекистана без собственного офиса: [представительство международных производителей](/services/representation/).
 
 ### Источники
 
