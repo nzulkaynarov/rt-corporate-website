@@ -1,10 +1,14 @@
 ---
-/** Invitation with the lead form and direct contacts. */
-import { tField, localize } from '../../i18n';
+/**
+ * Invitation with the lead form and direct contacts. On phones the form is not repeated here: the fixed bottom bar
+ * already leads to it, and the page must stay within seven screens (docs/STATUS.md §2.10) — a button opens Contacts.
+ */
+import { tField, localize, localeHref } from '../../i18n';
 import { t } from '../../i18n/ui';
 import homeData from '../../data/cms/home.json';
 import { company, mailHref, telHref, telegramUrl } from '../../utils/company';
 import LeadFormBlock from '../ui/LeadFormBlock.astro';
+import { START_PATH } from '../../utils/nav';
 
 const lang = Astro.locals.lang;
 const home = localize(homeData, lang);
@@ -25,7 +29,8 @@ const tg = telegramUrl();
         <li class="contacts__office"><span>{t(lang, 'home.invite.office')}</span><b>{tField(company, 'officeAddress', lang)}</b></li>
       </ul>
     </div>
-    <LeadFormBlock idPrefix="home-lead" />
+    <a class="btn btn--primary invite__go" href={localeHref(START_PATH, lang)}>{t(lang, 'cta.start')}</a>
+    <div class="invite__form"><LeadFormBlock idPrefix="home-lead" /></div>
   </div>
 </section>
 
@@ -65,6 +70,9 @@ const tg = telegramUrl();
   .contacts b {
     font-weight: 500;
   }
+  .invite__go {
+    display: none;
+  }
   @media (max-width: 1080px) {
     .invite {
       grid-template-columns: minmax(0, 1fr);
@@ -72,6 +80,13 @@ const tg = telegramUrl();
     }
   }
   @media (max-width: 760px) {
+    .invite__form {
+      display: none;
+    }
+    .invite__go {
+      display: inline-flex;
+      justify-content: center;
+    }
     .invite__txt {
       gap: 12px;
     }

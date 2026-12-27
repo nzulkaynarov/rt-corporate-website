@@ -66,9 +66,19 @@ export function materialsOfPartner(id: string, feed: FeedItem[], limit = 3): Fee
   return feed.filter((o) => o.partnerId !== id && (o.data.partners || []).includes(id)).slice(0, limit);
 }
 
-/** Materials about a service (for the service page), newest first. */
+/**
+ * Materials about a service (for the service page): chosen in the CMS first, then those that link to the service
+ * in their text. A text link counts only when the material is about one or two services — an overview that links
+ * all of them is about none — and partner profiles count only when chosen (each of them links to «Поставки»).
+ */
 export function materialsOfService(slug: string, feed: FeedItem[], limit = 3): FeedItem[] {
-  return feed.filter((o) => servicesOf(o).includes(slug)).slice(0, limit);
+  const chosen = feed.filter((o) => (o.data.services || []).includes(slug));
+  const linked = feed.filter((o) => {
+    if (chosen.includes(o) || o.type === 'partner') return false;
+    const all = servicesOf(o);
+    return all.length <= 2 && all.includes(slug);
+  });
+  return [...chosen, ...linked].slice(0, limit);
 }
 
 /** Recommendations under a material: shared partners weigh most, then shared services, then recency. */
