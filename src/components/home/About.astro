@@ -23,7 +23,7 @@ const a = home.about as Record<string, string>;
       <p class="about__facts">
         <span>{t(lang, 'home.about.office')}: {tField(company, 'officeAddress', lang)}</span>
         <span>{t(lang, 'home.about.inn')} {company.inn}</span>
-        <a href={localeHref('/contacts/#requisites', lang)}>{t(lang, 'home.about.requisites')} →</a>
+        <a href={localeHref('/contacts/#requisites', lang)}>{t(lang, 'home.about.requisites')} <span class="arr" aria-hidden="true">→</span></a>
       </p>
     </div>
     <dl class="metrics">

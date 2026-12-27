@@ -43,7 +43,7 @@ const crumbs = [{ name: t(lang, 'nav.services'), path: '/services/' }];
             <a class="scard lift" href={localeHref(`/services/${s.slug}/`, lang)}>
               <b>{tField(s.data, 'title', lang)}</b>
               <span>{tField(s.data, 'summary', lang)}</span>
-              <i>{t(lang, 'common.more')} →</i>
+              <i>{t(lang, 'common.more')} <span class="arr" aria-hidden="true">→</span></i>
             </a>
           ))}
         </div>

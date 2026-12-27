@@ -1010,32 +1010,39 @@ collections:
                     min: 0
                     hint: Номер текущей стадии, считая с 0 (0 — первая).
                     i18n: duplicate
-                  - label: Строки
-                    name: rows
+                  - label: Стадии по шагам (что видно на каждой стадии)
+                    name: steps
                     widget: list
-                    required: false
+                    hint: По одному шагу на каждую стадию, в том же порядке. Посетитель переключает стадии нажатием.
                     fields:
-                      - label: Документ
-                        name: label
-                        widget: string
+                      - label: Строки
+                        name: rows
+                        widget: list
+                        fields:
+                          - label: Документ
+                            name: label
+                            widget: string
+                            i18n: true
+                            required:
+                              - ru
+                          - label: Статус
+                            name: status
+                            widget: string
+                            i18n: true
+                            required:
+                              - ru
+                          - label: Цвет статуса
+                            name: tone
+                            widget: select
+                            options:
+                              - ok
+                              - wait
+                              - neutral
+                            i18n: duplicate
+                        summary: '{{fields.label}}'
+                        collapsed: true
                         i18n: true
-                        required:
-                          - ru
-                      - label: Статус
-                        name: status
-                        widget: string
-                        i18n: true
-                        required:
-                          - ru
-                      - label: Цвет статуса
-                        name: tone
-                        widget: select
-                        options:
-                          - ok
-                          - wait
-                          - neutral
-                        i18n: duplicate
-                    summary: '{{fields.label}}'
+                    summary: 'Стадия {{index}}'
                     collapsed: true
                     i18n: true
                   - label: Подпись снизу

@@ -28,7 +28,7 @@ const d = home.directions as Record<string, string>;
             <a class="dcard lift" href={localeHref(`/services/${s.slug}/`, lang)}>
               <b>{tField(s.data, 'title', lang)}</b>
               <span>{tField(s.data, 'summary', lang)}</span>
-              <i>{t(lang, 'common.more')} →</i>
+              <i>{t(lang, 'common.more')} <span class="arr" aria-hidden="true">→</span></i>
             </a>
           ))}
         </div>

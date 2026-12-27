@@ -29,8 +29,8 @@ const crumbs = [{ name: tr('nav.contacts'), path: '/contacts/' }];
         <h2 class="visually-hidden">{tr('contacts.channels')}</h2>
         <dl class="list">
           <div><dt>{tr('contacts.office')}</dt><dd>{office}<br /><a href={mapUrl(office)} target="_blank" rel="noopener noreferrer">{tr('contacts.map')} ↗</a></dd></div>
-          <div><dt>{tr('contacts.phone')}</dt><dd><a href={telHref()}>{company.phone}</a></dd></div>
-          <div><dt>{tr('contacts.email')}</dt><dd><a href={mailHref()}>{company.email}</a></dd></div>
+          <div><dt>{tr('contacts.phone')}</dt><dd><a href={telHref()}>{company.phone}</a><button class="copy" type="button" data-copy={company.phone} data-copied={tr('common.copied')} hidden><span data-copy-label aria-live="polite">{tr('common.copy')}</span></button></dd></div>
+          <div><dt>{tr('contacts.email')}</dt><dd><a href={mailHref()}>{company.email}</a><button class="copy" type="button" data-copy={company.email} data-copied={tr('common.copied')} hidden><span data-copy-label aria-live="polite">{tr('common.copy')}</span></button></dd></div>
           {tg && <div><dt>{tr('contacts.telegram')}</dt><dd><a href={tg} rel="noopener">@{company.telegramBot}</a></dd></div>}
           <div><dt>{tr('contacts.cabinet')}</dt><dd><a href={cabinet.loginUrl}>{cabinet.url.replace(/^https?:\/\//, '')}</a></dd></div>
         </dl>
@@ -88,6 +88,37 @@ const crumbs = [{ name: tr('nav.contacts'), path: '/contacts/' }];
   .list dd {
     margin: 0;
     font-weight: 500;
+  }
+  /* «Скопировать» next to the phone and the email (src/scripts/interact.ts): on a computer a number cannot be dialled. */
+  .copy {
+    margin-left: 12px;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-pill);
+    background: var(--c-bg);
+    color: var(--c-muted);
+    font: 600 13px/1 var(--f-body);
+    cursor: pointer;
+    transition:
+      background var(--dur-fast),
+      color var(--dur-fast),
+      border-color var(--dur-fast);
+  }
+  .copy:hover {
+    border-color: var(--c-brand);
+    color: var(--c-brand-ink);
+  }
+  .copy.is-copied {
+    background: var(--c-ok-soft);
+    border-color: var(--c-ok-ink);
+    color: var(--c-ok-ink);
+  }
+  @media (max-width: 760px) {
+    /* phones dial and write by tapping the link itself */
+    .copy {
+      display: none;
+    }
   }
   .list--compact div {
     padding: 10px 0;

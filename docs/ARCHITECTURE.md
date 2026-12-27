@@ -139,6 +139,8 @@ src/styles/tokens.css, global.css   дизайн-токены и базовые 
 src/components/ui/Lightbox.astro    просмотр фото статьи на весь экран (<dialog>, стрелки, Esc, свайп)
 src/scripts/motion.ts               плавная прокрутка колесом (Lenis), тень шапки, счётчики цифр (`data-count`);
                                     подключается в BaseLayout (DESIGN.md → «Движение»); появление блоков — чистый CSS
+src/scripts/interact.ts             отклик на действия: переключатели (`data-switch`: этапы «Наш подход», стадии демо-сделки),
+                                    «Скопировать» (`data-copy`), фильтр списка (`data-filter`), текущий раздел оглавления (`data-toc`)
 src/utils/fonts.ts                  файлы шрифтов для предзагрузки (font-display: optional — astro.config.mjs)
 ```
 

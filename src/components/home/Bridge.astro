@@ -1,8 +1,8 @@
 ---
 /**
  * «Мост»: what the customer and the partner lose at each stage and what RailTech takes over.
- * Desktop: three columns, the RailTech column in the middle. Phone: only the RailTech column;
- * both sides' losses fold into «Что теряет каждая сторона» (<details>).
+ * One markup for every screen: the visitor picks a stage and sees the three sides (src/scripts/interact.ts,
+ * `data-switch="tabs"`). Without JavaScript all four stages are listed one under another.
  */
 import { tField, localize } from '../../i18n';
 import { t } from '../../i18n/ui';
@@ -24,149 +24,215 @@ const rows = (b.rows || []).map((r: Record<string, string>) => ({
   <div class="wrap">
     <SectionHead id="bridge-title" eyebrow={tField(b, 'eyebrow', lang)} title={tField(b, 'title', lang)} />
 
-    <div class="bridge" role="table" aria-labelledby="bridge-title">
-      <div class="bridge__row bridge__head" role="row">
-        <div class="cell" role="columnheader">{tField(b, 'customerTitle', lang)}<small>{tField(b, 'customerNote', lang)}</small></div>
-        <div class="cell cell--rt" role="columnheader">{tField(b, 'railtechTitle', lang)}<small>{tField(b, 'railtechNote', lang)}</small></div>
-        <div class="cell" role="columnheader">{tField(b, 'partnerTitle', lang)}<small>{tField(b, 'partnerNote', lang)}</small></div>
+    <div class="stg" data-switch="tabs">
+      <div class="stg__tabs" role="tablist" aria-label={t(lang, 'home.bridge.stages')} style={`--n:${rows.length}`}>
+        {rows.map((r: any, i: number) => (
+          <button class="stg__tab" type="button" role="tab" id={`stg-tab-${i}`} aria-controls={`stg-panel-${i}`} data-switch-tab>
+            <i aria-hidden="true">{i + 1}</i>
+            <span>{r.stage}</span>
+          </button>
+        ))}
       </div>
-      {rows.map((r: any) => (
-        <div class="bridge__row" role="row">
-          <div class="cell" role="cell">{r.customer}</div>
-          <div class="cell cell--rt" role="cell"><b>{r.stage}</b><span>{r.railtech}</span></div>
-          <div class="cell" role="cell">{r.partner}</div>
+      {rows.map((r: any, i: number) => (
+        <div class="stg__panel" role="tabpanel" id={`stg-panel-${i}`} aria-labelledby={`stg-tab-${i}`} data-switch-panel>
+          <h3 class="stg__stage">{r.stage}</h3>
+          <div class="stg__cols">
+            <div class="stg__col"><b><span class="stg__full">{tField(b, 'customerTitle', lang)}</span><span class="stg__short">{t(lang, 'home.bridge.customer')}</span></b><small>{tField(b, 'customerNote', lang)}</small><p>{r.customer}</p></div>
+            <div class="stg__col stg__col--rt"><b>{tField(b, 'railtechTitle', lang)}</b><small>{tField(b, 'railtechNote', lang)}</small><p>{r.railtech}</p></div>
+            <div class="stg__col"><b><span class="stg__full">{tField(b, 'partnerTitle', lang)}</span><span class="stg__short">{t(lang, 'home.bridge.partner')}</span></b><small>{tField(b, 'partnerNote', lang)}</small><p>{r.partner}</p></div>
+          </div>
         </div>
       ))}
     </div>
-
-    <ol class="bridge-m">
-      {rows.map((r: any) => (
-        <li><b>{r.stage}</b><span>{r.railtech}</span></li>
-      ))}
-    </ol>
-    <details class="bridge-more">
-      <summary>{t(lang, 'home.bridge.more')}</summary>
-      <dl>
-        {rows.map((r: any) => (
-          <div>
-            <dt>{r.stage}</dt>
-            <dd><b>{t(lang, 'home.bridge.customer')}:</b> {r.customer}</dd>
-            <dd><b>{t(lang, 'home.bridge.partner')}:</b> {r.partner}</dd>
-          </div>
-        ))}
-      </dl>
-    </details>
   </div>
 </section>
 
 <style>
-  .bridge {
-    border: 1px solid var(--c-line);
-    border-radius: var(--r-md);
-    overflow: hidden;
-    background: var(--c-bg);
+  .stg {
+    display: grid;
+    gap: 20px;
   }
-  .bridge__row {
+  /* Without JavaScript: no tabs, every stage under its own heading. */
+  .stg:not(.is-live) .stg__tabs {
+    display: none;
+  }
+  .stg.is-live .stg__stage {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stg__stage {
+    font: 700 18px/1.3 var(--f-display);
+    margin-bottom: 10px;
+  }
+  .stg__tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+  /* The line runs between the centres of the first and the last circle; the filled part follows the chosen stage. */
+  .stg__tabs::before,
+  .stg__tabs::after {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: calc(50% / var(--n));
+    height: 2px;
+    width: calc(100% - 100% / var(--n));
+    background: var(--c-line-strong);
+  }
+  .stg__tabs::after {
+    background: var(--c-brand);
+    transform-origin: left;
+    transform: scaleX(var(--switch-progress, 0));
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .stg__tab {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    min-height: 68px;
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: 600 15px/1.25 var(--f-body);
+    color: var(--c-muted);
+  }
+  .stg__tab i {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-pill);
+    background: var(--c-bg);
+    border: 2px solid var(--c-line-strong);
+    font: 700 14px/1 var(--f-display);
+    transition:
+      background var(--dur-fast),
+      border-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+  .stg__tab.is-done i {
+    border-color: var(--c-brand);
+    color: var(--c-brand-ink);
+  }
+  .stg__tab.is-now {
+    color: var(--c-ink);
+  }
+  .stg__tab.is-now i {
+    background: var(--c-brand);
+    border-color: var(--c-brand);
+    color: var(--c-on-ink);
+  }
+  /* Phones show the short name of each side (one line in a half-width card). */
+  .stg__short {
+    display: none;
+  }
+  .stg__cols {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 12px;
   }
-  .cell {
+  .stg__col {
+    display: grid;
+    align-content: start;
+    gap: 4px;
     padding: 20px 24px;
-    border-bottom: 1px solid var(--c-line);
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
     color: var(--c-muted);
-    font-size: 16px;
   }
-  .bridge__row:last-child .cell {
-    border-bottom: 0;
-  }
-  .bridge__head .cell {
+  .stg__col b {
     font: 700 15px/1.3 var(--f-display);
     color: var(--c-ink);
   }
-  .bridge__head small {
-    display: block;
-    margin-top: 4px;
-    font: 500 13px/1.4 var(--f-body);
-    color: var(--c-muted);
+  .stg__col small {
+    font-size: 13px;
+    line-height: 1.4;
   }
-  .cell--rt {
+  .stg__col p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .stg__col--rt {
     background: var(--c-ink);
+    border-color: var(--c-ink);
     color: var(--c-on-ink-soft);
-    border-bottom-color: var(--c-ink-line);
   }
-  .bridge__head .cell--rt {
+  .stg__col--rt b {
     color: var(--c-on-ink);
   }
-  .bridge__head .cell--rt small {
+  .stg__col--rt small {
     color: var(--c-on-ink-muted);
   }
-  .cell--rt b {
-    display: block;
-    font: 700 16px/1.3 var(--f-display);
+  .stg__col--rt p {
+    font-size: 17px;
     color: var(--c-on-ink);
-    margin-bottom: 6px;
   }
-  .bridge-m,
-  .bridge-more {
-    display: none;
+  .stg.is-live .stg__panel:not([hidden]) .stg__col {
+    animation: stg-in var(--dur) var(--ease-out) backwards;
+  }
+  .stg.is-live .stg__panel:not([hidden]) .stg__col--rt {
+    animation-delay: 0.06s;
+  }
+  @keyframes stg-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
   @media (max-width: 760px) {
-    .bridge {
+    .stg {
+      gap: 12px;
+    }
+    .stg__full {
       display: none;
     }
-    .bridge-m {
-      display: grid;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 0;
-      background: var(--c-ink);
-      border-radius: var(--r-md);
-      overflow: hidden;
+    .stg__short {
+      display: inline;
     }
-    .bridge-m li {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--c-ink-line);
-      color: var(--c-on-ink-soft);
+    .stg__tab {
+      font-size: 13px;
+      min-height: 56px;
+    }
+    /* RailTech across the top, the two sides next to each other under it: the block stays short. */
+    .stg__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .stg__col {
+      padding: 10px 14px;
+    }
+    .stg__col b {
+      font-size: 14px;
+    }
+    .stg__col--rt {
+      order: -1;
+      grid-column: 1 / -1;
+    }
+    .stg__col small {
+      display: none;
+    }
+    .stg__col p {
+      margin-top: 2px;
+      font-size: 14px;
+    }
+    .stg__col--rt p {
       font-size: 15px;
     }
-    .bridge-m li:last-child {
-      border-bottom: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stg.is-live .stg__panel .stg__col {
+      animation: none;
     }
-    .bridge-m b {
-      display: block;
-      font: 700 15px/1.3 var(--f-display);
-      color: var(--c-on-ink);
-      margin-bottom: 2px;
-    }
-    .bridge-more {
-      display: block;
-      margin-top: 12px;
-    }
-    .bridge-more summary {
-      cursor: pointer;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      font-weight: 600;
-      color: var(--c-brand-ink);
-    }
-    .bridge-more dl {
-      margin: 0;
-      display: grid;
-      gap: 12px;
-      font-size: 15px;
-    }
-    .bridge-more dt {
-      font-weight: 700;
-    }
-    .bridge-more dd {
-      margin: 2px 0 0;
-      color: var(--c-muted);
-    }
-    .bridge-more dd b {
-      color: var(--c-ink);
-      font-weight: 600;
+    .stg__tabs::after {
+      transition: none;
     }
   }
 </style>

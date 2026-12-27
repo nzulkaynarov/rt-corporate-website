@@ -51,6 +51,8 @@ export default function LeadForm(props: Props) {
   const tr = (key: string) => t(lang, key);
   const [values, setValues] = useState<LeadInput>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
+  /** Fields the visitor has filled in and left without an error: marked as accepted. */
+  const [ok, setOk] = useState<Partial<Record<FieldName, boolean>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [requestNumber, setRequestNumber] = useState('');
   /** What the screen after sending shows: the address the reply goes to and, for Telegram, the one-time bot link. */
@@ -81,6 +83,14 @@ export default function LeadForm(props: Props) {
     const value = name === 'consent' ? (e.target as HTMLInputElement).checked : e.target.value;
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name as FieldName]) setErrors((er) => ({ ...er, [name]: undefined }));
+    if (ok[name as FieldName]) setOk((o) => ({ ...o, [name]: false }));
+  };
+  /** Leaving a filled-in field checks it at once; an empty field waits for «Отправить». */
+  const blur = (name: 'name' | 'email' | 'phone' | 'text') => () => {
+    if (!values[name].trim()) return;
+    const problem = validateLead(values)[name];
+    if (problem) setErrors((er) => ({ ...er, [name]: problem }));
+    setOk((o) => ({ ...o, [name]: !problem }));
   };
 
   async function onSubmit(e: React.FormEvent) {
@@ -122,6 +132,7 @@ export default function LeadForm(props: Props) {
         setRequestNumber(result.requestNumber || '');
         setSent({ email: values.email.trim(), replyTo: values.replyTo, telegramUrl: result.telegramUrl });
         setValues({ ...EMPTY, role: values.role });
+        setOk({});
       }
       if (outcome === 'expired' || outcome === 'tooFast') await loadToken();
     } catch {
@@ -141,6 +152,10 @@ export default function LeadForm(props: Props) {
     const view = successView(sent?.replyTo || 'email', sent?.telegramUrl);
     return (
       <div className="lf lf--done" role="status" aria-live="polite">
+        <svg className="lf__check" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="22" />
+          <path d="M13 22.5l6 6 12-13" pathLength={1} />
+        </svg>
         <p className="lf__done-title">{requestNumber ? t(lang, 'form.success.titleNumber', { number: requestNumber }) : tr('form.success.title')}</p>
         <p>{t(lang, view.text, { email: sent?.email || '' })}</p>
         {view.telegramUrl && (
@@ -191,7 +206,7 @@ export default function LeadForm(props: Props) {
       <div className="lf__two">
         <label htmlFor={id('name')}>
           {tr('form.name')}
-          <input id={id('name')} name="name" type="text" autoComplete="name" placeholder={tr('form.namePh')} value={values.name} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby={described('name')} />
+          <input id={id('name')} name="name" type="text" autoComplete="name" placeholder={tr('form.namePh')} value={values.name} onBlur={blur('name')} data-ok={(ok.name && !errors.name) || undefined} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby={described('name')} />
           {err('name')}
         </label>
         <label htmlFor={id('company')}>
@@ -202,18 +217,18 @@ export default function LeadForm(props: Props) {
       <div className="lf__two">
         <label htmlFor={id('email')}>
           {tr('form.email')}
-          <input id={id('email')} name="email" type="email" inputMode="email" autoComplete="email" spellCheck={false} placeholder={tr('form.emailPh')} value={values.email} onChange={set('email')} aria-required="true" aria-invalid={!!errors.email} aria-describedby={described('email')} />
+          <input id={id('email')} name="email" type="email" inputMode="email" autoComplete="email" spellCheck={false} placeholder={tr('form.emailPh')} value={values.email} onBlur={blur('email')} data-ok={(ok.email && !errors.email) || undefined} onChange={set('email')} aria-required="true" aria-invalid={!!errors.email} aria-describedby={described('email')} />
           {err('email')}
         </label>
         <label htmlFor={id('phone')}>
           {tr('form.phone')}
-          <input id={id('phone')} name="phone" type="tel" autoComplete="tel" placeholder={tr('form.phonePh')} value={values.phone} onChange={set('phone')} aria-invalid={!!errors.phone} aria-describedby={described('phone')} />
+          <input id={id('phone')} name="phone" type="tel" autoComplete="tel" placeholder={tr('form.phonePh')} value={values.phone} onBlur={blur('phone')} data-ok={(ok.phone && !errors.phone) || undefined} onChange={set('phone')} aria-invalid={!!errors.phone} aria-describedby={described('phone')} />
           {err('phone')}
         </label>
       </div>
       <label htmlFor={id('text')}>
         {tr('form.text')}
-        <textarea id={id('text')} name="text" rows={4} placeholder={tr('form.textPh')} value={values.text} onChange={set('text')} aria-invalid={!!errors.text} aria-describedby={described('text')} />
+        <textarea id={id('text')} name="text" rows={4} placeholder={tr('form.textPh')} value={values.text} onBlur={blur('text')} data-ok={(ok.text && !errors.text) || undefined} onChange={set('text')} aria-invalid={!!errors.text} aria-describedby={described('text')} />
         {err('text')}
       </label>
       <fieldset className="lf__role">
@@ -239,6 +254,7 @@ export default function LeadForm(props: Props) {
       </label>
       {err('consent')}
       <button className="btn btn--primary lf__submit" type="submit" disabled={status === 'sending'}>
+        {status === 'sending' && <span className="lf__spin" aria-hidden="true" />}
         {status === 'sending' ? tr('form.sending') : tr('form.submit')}
       </button>
       <div aria-live="polite">

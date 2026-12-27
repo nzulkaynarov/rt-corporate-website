@@ -26,6 +26,30 @@
       "en": "Direct supply"
     },
     {
+      "key": "partner.filterAll",
+      "ru": "Все",
+      "uz": "Barchasi",
+      "en": "All"
+    },
+    {
+      "key": "partner.filterAria",
+      "ru": "Страна производителя",
+      "uz": "Ishlab chiqaruvchi mamlakati",
+      "en": "Manufacturer's country"
+    },
+    {
+      "key": "common.copy",
+      "ru": "Скопировать",
+      "uz": "Nusxa olish",
+      "en": "Copy"
+    },
+    {
+      "key": "common.copied",
+      "ru": "Скопировано",
+      "uz": "Nusxa olindi",
+      "en": "Copied"
+    },
+    {
       "key": "partner.tilesAria",
       "ru": "Производители, с которыми работает RailTech",
       "uz": "RailTech hamkorlik qiladigan ishlab chiqaruvchilar",
@@ -44,10 +68,10 @@
       "en": "Play animation"
     },
     {
-      "key": "home.bridge.more",
-      "ru": "Что теряет каждая сторона",
-      "uz": "Har bir tomon nimani yo'qotadi",
-      "en": "What each side loses"
+      "key": "home.bridge.stages",
+      "ru": "Этапы сделки",
+      "uz": "Bitim bosqichlari",
+      "en": "Deal stages"
     },
     {
       "key": "home.bridge.customer",
@@ -57,9 +81,9 @@
     },
     {
       "key": "home.bridge.partner",
-      "ru": "Партнёр",
-      "uz": "Hamkor",
-      "en": "Partner"
+      "ru": "Производитель",
+      "uz": "Ishlab chiqaruvchi",
+      "en": "Manufacturer"
     },
     {
       "key": "home.directions.customers",

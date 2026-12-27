@@ -1,5 +1,8 @@
 ---
-/** Questions and answers as <details> (no JavaScript). Items are already localized. */
+/**
+ * Questions and answers as <details> (no JavaScript). Items are already localized. The answer opens smoothly where
+ * the browser can animate to `auto` height (`interpolate-size`); elsewhere it opens at once.
+ */
 interface Props {
   items: { q: string; a: string }[];
 }
@@ -18,6 +21,22 @@ const { items } = Astro.props;
 <style>
   .faq {
     border-top: 1px solid var(--c-line);
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur) var(--ease-out),
+      content-visibility var(--dur) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
   }
   details {
     border-bottom: 1px solid var(--c-line);

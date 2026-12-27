@@ -24,7 +24,7 @@ const { title, items, id = 'rel-title', soft = true } = Astro.props;
     <div class="wrap">
       <div class="rel-head">
         <h2 id={id}>{title}</h2>
-        <a href={localeHref('/news/', lang)}>{t(lang, 'news.back')} →</a>
+        <a href={localeHref('/news/', lang)}>{t(lang, 'news.back')} <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <ul class="rel">{items.slice(0, 3).map((e) => <li><NewsCard entry={e} /></li>)}</ul>
     </div>

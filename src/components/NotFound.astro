@@ -46,7 +46,7 @@ const uniqueRest = rest.filter((b) => b.title !== first.title);
     {uniqueRest.map((b) => (
       <div lang={b.hreflang} class="nf__alt">
         <p><b>{b.title}.</b> {b.text}</p>
-        <a href={b.home} hreflang={b.hreflang}>{b.homeLabel} →</a>
+        <a href={b.home} hreflang={b.hreflang}>{b.homeLabel} <span class="arr" aria-hidden="true">→</span></a>
       </div>
     ))}
   </section>

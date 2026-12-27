@@ -101,21 +101,91 @@
         "Поставка и акт"
       ],
       "current": 2,
-      "rows": [
+      "steps": [
         {
-          "label": "КП-2026-0048 · версия 1",
-          "status": "Принято",
-          "tone": "ok"
+          "rows": [
+            {
+              "label": "Запрос · 14 позиций",
+              "status": "Принят",
+              "tone": "ok"
+            },
+            {
+              "label": "КП-2026-0048 · версия 1",
+              "status": "Готовится",
+              "tone": "neutral"
+            }
+          ]
         },
         {
-          "label": "Договор D-2026-0048",
-          "status": "Ждёт вашего согласования",
-          "tone": "wait"
+          "rows": [
+            {
+              "label": "КП-2026-0048 · версия 1",
+              "status": "Принято",
+              "tone": "ok"
+            },
+            {
+              "label": "Договор D-2026-0048",
+              "status": "Готовится",
+              "tone": "neutral"
+            }
+          ]
         },
         {
-          "label": "Счёт S-2026-0130",
-          "status": "К оплате",
-          "tone": "neutral"
+          "rows": [
+            {
+              "label": "КП-2026-0048 · версия 1",
+              "status": "Принято",
+              "tone": "ok"
+            },
+            {
+              "label": "Договор D-2026-0048",
+              "status": "Ждёт вашего согласования",
+              "tone": "wait"
+            },
+            {
+              "label": "Счёт S-2026-0130",
+              "status": "К оплате",
+              "tone": "neutral"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "label": "Договор D-2026-0048",
+              "status": "Подписан",
+              "tone": "ok"
+            },
+            {
+              "label": "Счёт S-2026-0130",
+              "status": "Ждёт оплаты",
+              "tone": "wait"
+            },
+            {
+              "label": "Поставка",
+              "status": "После оплаты",
+              "tone": "neutral"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "label": "Счёт S-2026-0130",
+              "status": "Оплачен",
+              "tone": "ok"
+            },
+            {
+              "label": "Поставка",
+              "status": "Доставлено на склад",
+              "tone": "ok"
+            },
+            {
+              "label": "Акт приёма-передачи",
+              "status": "Ждёт вашей подписи",
+              "tone": "wait"
+            }
+          ]
         }
       ],
       "footnote": "Документы, сертификаты и переписка с менеджером — внутри сделки"
@@ -233,21 +303,91 @@
           "Yetkazib berish va dalolatnoma"
         ],
         "current": 2,
-        "rows": [
+        "steps": [
           {
-            "label": "Tijorat taklifi KP-2026-0048 · 1-versiya",
-            "status": "Qabul qilindi",
-            "tone": "ok"
+            "rows": [
+              {
+                "label": "So'rov · 14 ta pozitsiya",
+                "status": "Qabul qilindi",
+                "tone": "ok"
+              },
+              {
+                "label": "Tijorat taklifi KP-2026-0048 · 1-versiya",
+                "status": "Tayyorlanmoqda",
+                "tone": "neutral"
+              }
+            ]
           },
           {
-            "label": "Shartnoma D-2026-0048",
-            "status": "Tasdig'ingizni kutmoqda",
-            "tone": "wait"
+            "rows": [
+              {
+                "label": "Tijorat taklifi KP-2026-0048 · 1-versiya",
+                "status": "Qabul qilindi",
+                "tone": "ok"
+              },
+              {
+                "label": "Shartnoma D-2026-0048",
+                "status": "Tayyorlanmoqda",
+                "tone": "neutral"
+              }
+            ]
           },
           {
-            "label": "Hisob S-2026-0130",
-            "status": "To'lanishi kerak",
-            "tone": "neutral"
+            "rows": [
+              {
+                "label": "Tijorat taklifi KP-2026-0048 · 1-versiya",
+                "status": "Qabul qilindi",
+                "tone": "ok"
+              },
+              {
+                "label": "Shartnoma D-2026-0048",
+                "status": "Tasdig'ingizni kutmoqda",
+                "tone": "wait"
+              },
+              {
+                "label": "Hisob S-2026-0130",
+                "status": "To'lanishi kerak",
+                "tone": "neutral"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "label": "Shartnoma D-2026-0048",
+                "status": "Imzolangan",
+                "tone": "ok"
+              },
+              {
+                "label": "Hisob S-2026-0130",
+                "status": "To'lov kutilmoqda",
+                "tone": "wait"
+              },
+              {
+                "label": "Yetkazib berish",
+                "status": "To'lovdan keyin",
+                "tone": "neutral"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "label": "Hisob S-2026-0130",
+                "status": "To'langan",
+                "tone": "ok"
+              },
+              {
+                "label": "Yetkazib berish",
+                "status": "Omborga yetkazildi",
+                "tone": "ok"
+              },
+              {
+                "label": "Qabul qilish-topshirish dalolatnomasi",
+                "status": "Imzoingizni kutmoqda",
+                "tone": "wait"
+              }
+            ]
           }
         ],
         "footnote": "Hujjatlar, sertifikatlar va menejer bilan yozishmalar — bitim ichida"
@@ -366,21 +506,91 @@
           "Delivery and acceptance act"
         ],
         "current": 2,
-        "rows": [
+        "steps": [
           {
-            "label": "Quotation KP-2026-0048 · version 1",
-            "status": "Accepted",
-            "tone": "ok"
+            "rows": [
+              {
+                "label": "Request · 14 items",
+                "status": "Received",
+                "tone": "ok"
+              },
+              {
+                "label": "Quotation KP-2026-0048 · version 1",
+                "status": "In preparation",
+                "tone": "neutral"
+              }
+            ]
           },
           {
-            "label": "Contract D-2026-0048",
-            "status": "Awaiting your approval",
-            "tone": "wait"
+            "rows": [
+              {
+                "label": "Quotation KP-2026-0048 · version 1",
+                "status": "Accepted",
+                "tone": "ok"
+              },
+              {
+                "label": "Contract D-2026-0048",
+                "status": "In preparation",
+                "tone": "neutral"
+              }
+            ]
           },
           {
-            "label": "Invoice S-2026-0130",
-            "status": "Due for payment",
-            "tone": "neutral"
+            "rows": [
+              {
+                "label": "Quotation KP-2026-0048 · version 1",
+                "status": "Accepted",
+                "tone": "ok"
+              },
+              {
+                "label": "Contract D-2026-0048",
+                "status": "Awaiting your approval",
+                "tone": "wait"
+              },
+              {
+                "label": "Invoice S-2026-0130",
+                "status": "Due for payment",
+                "tone": "neutral"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "label": "Contract D-2026-0048",
+                "status": "Signed",
+                "tone": "ok"
+              },
+              {
+                "label": "Invoice S-2026-0130",
+                "status": "Awaiting payment",
+                "tone": "wait"
+              },
+              {
+                "label": "Delivery",
+                "status": "After payment",
+                "tone": "neutral"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "label": "Invoice S-2026-0130",
+                "status": "Paid",
+                "tone": "ok"
+              },
+              {
+                "label": "Delivery",
+                "status": "Delivered to the warehouse",
+                "tone": "ok"
+              },
+              {
+                "label": "Acceptance act",
+                "status": "Awaiting your signature",
+                "tone": "wait"
+              }
+            ]
           }
         ],
         "footnote": "Documents, certificates and messages with your manager stay inside the deal"
