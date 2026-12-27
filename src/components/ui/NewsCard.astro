@@ -1,11 +1,10 @@
 ---
-/** Card of a news/article/project/partner entry. Without a cover a neutral brand plate is shown. */
+/** Card of a news/article/project/partner entry. Without a cover it is a text card with the summary (no empty plate). */
 import type { FeedItem } from '../../utils/feed';
 import { localeHref, tField } from '../../i18n';
 import { t } from '../../i18n/ui';
 import { formatDate } from '../../utils/format';
 import { withBase } from '../../utils/url';
-import { company } from '../../utils/company';
 import { entryContentLang } from '../../utils/stage';
 
 interface Props {
@@ -18,21 +17,19 @@ const { entry, headingLevel = 3 } = Astro.props;
 const cl = entryContentLang(lang, 'news', entry.data, entry.body);
 const d = entry.data as Record<string, any>;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
+// The summary is shown only inside «Новости» (the feed and under a material): a summary may name an industry as a fact
+// of the event, and general pages — home, services — stay industry-neutral (docs/ARCHITECTURE.md §1, check-build).
+const summary = /\/news\//.test(Astro.url.pathname) ? tField(d, 'summary', cl) : '';
 ---
 
 <a class:list={['ncard', { 'ncard--plain': !d.cover }]} href={localeHref(`/news/${entry.slug}/`, lang)} data-type={d.type} lang={cl !== lang ? cl : undefined}>
-  {d.cover ? (
-    <img class="ncard__img" src={withBase(d.cover)} alt={tField(d, 'coverAlt', cl)} loading="lazy" width="640" height="400" />
-  ) : (
-    <div class="ncard__img ncard__img--empty" aria-hidden="true">
-      <img src={withBase(company.logoPlaceholder)} alt="" width="56" height="56" />
-    </div>
-  )}
+  {d.cover && <img class="ncard__img" src={withBase(d.cover)} alt={tField(d, 'coverAlt', cl)} loading="lazy" width="640" height="400" />}
   <div class="ncard__meta">
     <b>{t(lang, `news.type.${d.type}`)}</b>
     <time datetime={d.date}>{formatDate(d.date, lang)}</time>
   </div>
   <Heading class="ncard__title">{tField(d, 'title', cl)}</Heading>
+  {summary && <p class="ncard__sum">{summary}</p>}
 </a>
 
 <style>
@@ -66,12 +63,34 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
     border-radius: var(--r-md);
     background: var(--c-brand-soft);
   }
-  .ncard__img--empty {
-    display: grid;
-    place-items: center;
+  /* No cover: a text card — the summary takes the place of the picture. */
+  .ncard--plain {
+    padding: 20px 22px 22px;
+    border: 1px solid var(--c-line);
+    border-top: 3px solid var(--c-accent);
+    border-radius: var(--r-md);
+    background: var(--c-bg);
+    transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
   }
-  .ncard__img--empty img {
-    opacity: 0.55;
+  @media (hover: hover) {
+    .ncard--plain:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+  .ncard__sum {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--c-muted);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .ncard--plain .ncard__sum {
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
   }
   .ncard__meta {
     display: flex;
@@ -88,18 +107,20 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
     font-weight: 700;
     line-height: 1.3;
   }
-  /* Phones: a material without a photo is a compact text card — the empty plate would cost half a screen each. */
+  /* Phones: compact cards, the summary only where there is no picture (two lines) — the page must not grow. */
   @media (max-width: 760px) {
     .ncard--plain {
       gap: 8px;
       padding: 14px 16px 16px;
-      border: 1px solid var(--c-line);
-      border-top: 3px solid var(--c-accent);
-      border-radius: var(--r-md);
-      background: var(--c-bg);
     }
-    .ncard--plain .ncard__img--empty {
+    .ncard__sum {
       display: none;
+    }
+    .ncard--plain .ncard__sum {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      font-size: 14px;
     }
     .ncard__title {
       font-size: 18px;
