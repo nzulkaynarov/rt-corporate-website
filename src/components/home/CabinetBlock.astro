@@ -1,7 +1,7 @@
 ---
 /**
  * «Кабинет RailTech»: text, three facts, buttons and a drawn example of a deal (hidden on phones). The visitor clicks
- * a stage and sees its documents (`demo.steps`, src/scripts/interact.ts, `data-switch="steps"`); without JavaScript
+ * a stage and sees its documents (`demo.stages`, src/scripts/interact.ts, `data-switch="steps"`); without JavaScript
  * the current stage is shown.
  */
 import { localeHref, tField, localize } from '../../i18n';
@@ -14,9 +14,8 @@ const lang = Astro.locals.lang;
 const home = localize(homeData, lang);
 const c = home.cabinet as Record<string, any>;
 const demo = c.demo as Record<string, any>;
-const stages: string[] = demo.stages || [];
-const steps: { rows?: Record<string, string>[] }[] = demo.steps || [];
-const current = Math.min(Number(demo.current) || 0, Math.max(steps.length - 1, 0));
+const stages: { name: string; rows?: Record<string, string>[] }[] = demo.stages || [];
+const current = Math.min(Number(demo.current) || 0, Math.max(stages.length - 1, 0));
 ---
 
 <section class="section section--ink" aria-labelledby="cab-title">
@@ -42,14 +41,14 @@ const current = Math.min(Number(demo.current) || 0, Math.max(steps.length - 1, 0
           <li>
             <button type="button" class:list={{ 'is-done': i < current, 'is-now': i === current }} aria-current={i === current ? 'step' : undefined} data-switch-tab disabled>
               <i aria-hidden="true"></i>
-              <span>{s}</span>
+              <span>{tField(s, 'name', lang)}</span>
             </button>
           </li>
         ))}
       </ol>
-      {steps.map((step, i) => (
+      {stages.map((stage, i) => (
         <div class="ui__rows" data-switch-panel hidden={i !== current} aria-live="polite">
-          {(step.rows || []).map((r) => (
+          {(stage.rows || []).map((r) => (
             <div class="ui__row"><span>{tField(r, 'label', lang)}</span><span class:list={['tag', `tag--${r.tone}`]}>{tField(r, 'status', lang)}</span></div>
           ))}
         </div>

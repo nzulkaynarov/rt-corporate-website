@@ -1,0 +1,20 @@
+{
+  "redirects": [
+    {
+      "from": "/projects/npo-saut-representation/",
+      "to": "/news/railtech-official-dealer-npo-saut/"
+    },
+    {
+      "from": "/news/npo-saut-representation/",
+      "to": "/news/railtech-official-dealer-npo-saut/"
+    },
+    {
+      "from": "/projects/tstu-saut-classroom/",
+      "to": "/news/tstu-conference-saut-classroom-2026/"
+    },
+    {
+      "from": "/news/tstu-saut-classroom/",
+      "to": "/news/tstu-conference-saut-classroom-2026/"
+    }
+  ]
+}
