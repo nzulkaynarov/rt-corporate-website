@@ -247,6 +247,8 @@ function checkStatusBasis(file, where, value) {
 const PARTNERS_DIR = 'src/content/partners';
 const mdNames = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.endsWith('.md')).map((n) => n.replace(/\.md$/, '')) : []);
 const partnerIds = new Set(mdNames(PARTNERS_DIR));
+/** Partners that have a logo (front matter `logo:`), for news that show it instead of a cover (`logoCover`). */
+const partnerLogos = new Set([...partnerIds].filter((id) => /^logo:\s*(?!''|"")\S/m.test(fs.readFileSync(path.join(PARTNERS_DIR, `${id}.md`), 'utf8'))));
 const serviceSlugs = new Set(mdNames('src/content/services'));
 const NEWS_TYPES = ['news', 'article', 'project'];
 const COUNTRIES_FILE = 'src/data/cms/ui/countries.json';
@@ -288,6 +290,7 @@ const RULES = {
     const slug = path.basename(file, '.md');
     if (slug.startsWith('partner-') && partnerIds.has(slug.slice('partner-'.length))) err(file, `the route /news/${slug}/ belongs to the partner article — rename the file`);
     if (d.logoCover && (d.partners || []).length !== 1) err(file, 'logoCover: needs exactly one partner — its logo is shown on the card');
+    else if (d.logoCover && !d.cover && !partnerLogos.has(d.partners[0])) err(file, `logoCover: partner "${d.partners[0]}" has no logo — add it to the partner or switch logoCover off`);
     if (!d.cover && !d.logoCover) warn(file, 'no cover photo — shown as a text card');
     checkArticle(file, d, body);
   },
