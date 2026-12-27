@@ -1,4 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 /**
  * Content collections of railtech.uz — see docs/ARCHITECTURE.md §3.
@@ -7,6 +9,9 @@ import { defineCollection, z } from 'astro:content';
  * `lang` lists the locales enabled for the entry and is maintained by the CMS.
  * The CMS schema in public/admin/config.yml must declare the same fields (checked by scripts/validate-cms-config.mjs).
  */
+/** Every Markdown file of the folder; the entry id is the file name (= the page address). */
+const entries = (folder: string) => glob({ pattern: '*.md', base: `./src/content/${folder}` });
+
 const seoFields = { seoTitle: z.string().optional(), seoDescription: z.string().optional() };
 
 const textItem = z.object({ title: z.string(), text: z.string() });
@@ -35,7 +40,7 @@ const serviceShape = {
 };
 
 const services = defineCollection({
-  type: 'content',
+  loader: entries('services'),
   schema: z.object({
     lang: locales,
     /** Who the service is for: customers (заказчикам) or partners (производителям и партнёрам). */
@@ -60,7 +65,7 @@ const newsShape = {
 };
 
 const news = defineCollection({
-  type: 'content',
+  loader: entries('news'),
   schema: z.object({
     lang: locales,
     /** news — новость; article — статья; project — проект. Articles about partners live in the `partners` collection. */
@@ -94,7 +99,7 @@ const partnerShape = {
  * The article appears (and the tile becomes a link) once title and text are written.
  */
 const partners = defineCollection({
-  type: 'content',
+  loader: entries('partners'),
   schema: z.object({
     lang: locales,
     ...partnerShape,

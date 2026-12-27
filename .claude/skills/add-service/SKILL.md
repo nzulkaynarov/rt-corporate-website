@@ -11,7 +11,7 @@ description: Update one of the four RailTech service pages (supply, engineering 
    `localization` (`audience: partners`). Тест `tests/data.test.ts` проверяет этот список.
    Новая услуга или смена slug возможны только после правки ARCHITECTURE.md владельцем (в том же PR) и обновления теста.
    Если такого решения нет, остановись и спроси.
-2. **Поля** по `docs/content/templates/service.md` и `src/content/config.ts → services`: `summary` (одно предложение,
+2. **Поля** по `docs/content/templates/service.md` и `src/content.config.ts → services`: `summary` (одно предложение,
    70–160 знаков), `lead`, `highlights` («Коротко»), `steps` (3–5 реальных шагов), `benefits`, `requirements`
    (для партнёров), `faq` (3–7 вопросов). Тело необязательно.
 3. **Позиционирование.** Тексты без отрасли: нет «ж/д», серий техники, отраслевых каталогов. `check-content`

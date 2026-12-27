@@ -25,7 +25,7 @@ const d = home.directions as Record<string, string>;
         <div class="dirs__group">
           <h3>{g.label}</h3>
           {g.items.map((s) => (
-            <a class="dcard lift" href={localeHref(`/services/${s.slug}/`, lang)}>
+            <a class="dcard lift" href={localeHref(`/services/${s.id}/`, lang)}>
               <b>{tField(s.data, 'title', lang)}</b>
               <span>{tField(s.data, 'summary', lang)}</span>
               <i>{t(lang, 'common.more')} <span class="arr" aria-hidden="true">→</span></i>

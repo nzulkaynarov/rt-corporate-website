@@ -10,9 +10,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 В конце сессии обнови его.
 
 ## Стек
-- Astro 4 (статическая сборка) + TypeScript. React используется в **одном** острове: `src/components/islands/LeadForm.tsx` (форма заявки → CRM).
+- Astro 7 (статическая сборка) + TypeScript. React используется в **одном** острове: `src/components/islands/LeadForm.tsx` (форма заявки → CRM).
 - Tailwind нет. Стили компонентов лежат в `<style>` и берутся из токенов `src/styles/tokens.css`.
-- Sveltia CMS (`/admin`, схема `public/admin/config.yml`), коллекции `services` и `news` (`src/content/config.ts`).
+- Sveltia CMS (`/admin`, схема `public/admin/config.yml`), коллекции `services` и `news` (`src/content.config.ts`).
 - Языки: `/…` ru, `/uz/…`, `/en/…`. Страницы лежат в `src/pages/[...lang]/`. Хостинг: GitHub Pages.
 
 ## Команды
@@ -41,7 +41,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Этап перевода** читается из `content-stage.json` в четырёх местах, которые должны вести себя одинаково:
   `src/utils/stage.ts` (`contentLang`, `routeLangs` → noindex и hreflang в `BaseLayout`), фильтр sitemap в
   `astro.config.mjs`, `scripts/check-content.mjs`, `scripts/check-build.mjs`.
-- **Две схемы контента** должны совпадать: `src/content/config.ts` (Zod) и `public/admin/config.yml` (CMS).
+- **Две схемы контента** должны совпадать: `src/content.config.ts` (Zod) и `public/admin/config.yml` (CMS).
   Новое поле добавляется в обе, иначе `validate-cms-config` ломает сборку.
 - **Заявка.** `LeadForm.tsx` только рисует форму; проверка, сборка запроса и разбор ответа CRM лежат в `src/utils/lead.ts`
   (покрыты `tests/lead.test.ts`). Адреса CRM, Кабинета и Telegram-бота берутся из `src/data/cms/company.json`, а не из env.

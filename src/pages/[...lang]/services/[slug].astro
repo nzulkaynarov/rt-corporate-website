@@ -16,7 +16,7 @@ import { ogImagePath } from '../../../utils/og';
 
 export async function getStaticPaths() {
   const entries = await getCollection('services');
-  return expandLangs(entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } })));
+  return expandLangs(entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } })));
 }
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -32,12 +32,12 @@ const seo = entrySeo(d, lang, entry.body);
 const title = L(d, 'title');
 const audienceLabel = t(lang, `services.audience.${d.audience}`);
 const faq = (d.faq || []).map((f: Record<string, string>) => ({ q: L(f, 'q'), a: L(f, 'a') }));
-const others = (await getCollection('services')).filter((s) => s.slug !== entry.slug).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const others = (await getCollection('services')).filter((s) => s.id !== entry.id).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 const crumbs = [
   { name: t(lang, 'nav.services'), path: '/services/' },
-  { name: title, path: `/services/${entry.slug}/` },
+  { name: title, path: `/services/${entry.id}/` },
 ];
-const pageUrl = absoluteUrl(localeHref(`/services/${entry.slug}/`, lang), Astro.site);
+const pageUrl = absoluteUrl(localeHref(`/services/${entry.id}/`, lang), Astro.site);
 const jsonLd: Record<string, unknown>[] = [
   { '@type': 'Service', name: title, serviceType: title, description: seo.description, url: pageUrl, areaServed: 'UZ', provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` } },
 ];
@@ -49,7 +49,7 @@ const feed = await getFeed();
 const benefitsKey = d.audience === 'partners' ? 'services.benefits.partners' : 'services.benefits.customers';
 ---
 
-<BaseLayout title={seo.title} description={seo.description} breadcrumbs={crumbs} jsonLd={jsonLd} image={ogImagePath('services', entry.slug, lang)}>
+<BaseLayout title={seo.title} description={seo.description} breadcrumbs={crumbs} jsonLd={jsonLd} image={ogImagePath('services', entry.id, lang)}>
   <div class="wrap"><Breadcrumbs items={crumbs} /></div>
 
   <section class="wrap hero" aria-labelledby="svc-title">
@@ -121,7 +121,7 @@ const benefitsKey = d.audience === 'partners' ? 'services.benefits.partners' : '
           <SectionHead id="faq-title" title={t(lang, 'services.faq')} />
           <nav class="others" aria-label={t(lang, 'services.other')}>
             <p class="eyebrow">{t(lang, 'services.other')}</p>
-            <ul>{others.map((s) => <li><a href={localeHref(`/services/${s.slug}/`, lang)}>{tField(s.data, 'title', lang)}</a></li>)}</ul>
+            <ul>{others.map((s) => <li><a href={localeHref(`/services/${s.id}/`, lang)}>{tField(s.data, 'title', lang)}</a></li>)}</ul>
           </nav>
         </div>
         <Faq items={faq} />
@@ -129,7 +129,7 @@ const benefitsKey = d.audience === 'partners' ? 'services.benefits.partners' : '
     </section>
   )}
 
-  <RelatedMaterials title={t(lang, 'services.related')} items={materialsOfService(entry.slug, feed)} soft={false} />
+  <RelatedMaterials title={t(lang, 'services.related')} items={materialsOfService(entry.id, feed)} soft={false} />
 
   <CtaBand title={t(lang, 'services.cta.title')} text={t(lang, 'services.cta.text')} role={d.audience === 'partners' ? 'partner' : 'customer'} />
 </BaseLayout>

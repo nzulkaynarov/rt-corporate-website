@@ -1,4 +1,4 @@
-# Sveltia CMS schema for railtech.uz — must match src/content/config.ts and src/data/cms/*.json
+# Sveltia CMS schema for railtech.uz — must match src/content.config.ts and src/data/cms/*.json
 # (checked by scripts/validate-cms-config.mjs, which also checks the data against pattern/minlength/maxlength).
 # See docs/ARCHITECTURE.md §3. [RU] fields are required; [UZ]/[EN] follow the translation stage in
 # src/data/content-stage.json (news stays Russian-only while listed in ruOnlySections).
