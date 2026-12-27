@@ -7,7 +7,7 @@
  *   en           → /en/catalog/
  *
  * The page language is resolved from the URL in `src/middleware.ts` and stored in
- * `Astro.locals.lang`. Astro components read it from there; React islands receive
+ * `Astro.locals.lang`. Astro components read it from there; islands receive
  * it as a required `lang` prop. Nothing reads localStorage or `?lang=` any more
  * (legacy `?lang=` links are redirected client-side in BaseLayout).
  */

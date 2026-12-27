@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 В конце сессии обнови его.
 
 ## Стек
-- Astro 7 (статическая сборка) + TypeScript. React используется в **одном** острове: `src/components/islands/LeadForm.tsx` (форма заявки → CRM).
+- Astro 7 (статическая сборка) + TypeScript. Preact используется в **одном** острове: `src/components/islands/LeadForm.tsx` (форма заявки → CRM).
 - Tailwind нет. Стили компонентов лежат в `<style>` и берутся из токенов `src/styles/tokens.css`.
 - Sveltia CMS (`/admin`, схема `public/admin/config.yml`), коллекции `services` и `news` (`src/content.config.ts`).
 - Языки: `/…` ru, `/uz/…`, `/en/…`. Страницы лежат в `src/pages/[...lang]/`. Хостинг: GitHub Pages.
@@ -30,7 +30,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   запускает `check-content --files`. Ошибки о пропущенных UZ/EN, пока перевод не дописан, ожидаемы.
 
 ## Как устроен код (то, что не видно из одного файла)
-- **Язык берётся из URL.** `src/middleware.ts` кладёт его в `Astro.locals.lang`; острову React язык передаётся пропом `lang`.
+- **Язык берётся из URL.** `src/middleware.ts` кладёт его в `Astro.locals.lang`; острову Preact язык передаётся пропом `lang`.
   Каждая страница в `src/pages/[...lang]/` экспортирует `getStaticPaths = langStaticPaths` (для `[slug]` — `expandLangs`)
   из `src/i18n/index.ts`.
 - **Базовый путь.** Сборка идёт под `/rt-corporate-website`, а при `CUSTOM_DOMAIN` — под `/`. Ссылки и пути к файлам

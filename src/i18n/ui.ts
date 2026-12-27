@@ -1,6 +1,6 @@
 /**
  * Server-side (Astro) access to ALL interface dictionaries in src/data/cms/ui/*.json.
- * React islands must NOT import this file (it would bundle every dictionary) —
+ * Islands must NOT import this file (it would bundle every dictionary) —
  * they import only their own JSON and call makeT([thatJson]).
  */
 import { makeT, type UiFile } from './dictionary';
