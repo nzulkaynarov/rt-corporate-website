@@ -46,7 +46,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Заявка.** `LeadForm.tsx` только рисует форму; проверка, сборка запроса и разбор ответа CRM лежат в `src/utils/lead.ts`
   (покрыты `tests/lead.test.ts`). Адреса CRM, Кабинета и Telegram-бота берутся из `src/data/cms/company.json`, а не из env.
   Контракт описан в ARCHITECTURE.md §5.
-- **Старые адреса v1** отдаёт `src/pages/[...legacy].astro` по `src/data/legacy-redirects.json` (meta refresh, `noindex`):
+- **Старые адреса v1** отдаёт `src/pages/[...legacy].astro` по `src/data/legacy-redirects.json` и `src/data/cms/redirects.json` (правится в админке) (meta refresh, `noindex`):
   серверных перенаправлений на GitHub Pages нет.
 - **CI:** `pr-check.yml` выполняет `make check` и Playwright на каждый PR; `deploy.yml` публикует после мёржа в `main`.
 

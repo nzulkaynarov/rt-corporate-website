@@ -5,14 +5,14 @@ import sitemap from '@astrojs/sitemap';
 const isCustomDomain = Boolean(process.env.CUSTOM_DOMAIN);
 const base = isCustomDomain ? '/' : '/rt-corporate-website';
 
-import legacy from './src/data/legacy-redirects.json' with { type: 'json' };
+import { REDIRECTS } from './src/utils/redirects.mjs';
 import stage from './src/data/content-stage.json' with { type: 'json' };
 import { newsRouteLocales } from './src/i18n/entry-langs.mjs';
 
 /** Not in the sitemap: CMS panel, v1 → v2 redirect pages (src/pages/[...legacy].astro), untranslated UZ/EN pages
  * (whole site while ruOnly, or sections listed in ruOnlySections — same rule as src/utils/stage.ts). */
 // Redirect pages are built as directories, so their routes always end with a slash (also /pages/privacy.html → …html/).
-const LEGACY = Object.keys(legacy.redirects).map((from) => (from.endsWith('/') ? from : `${from}/`));
+const LEGACY = Object.keys(REDIRECTS).map((from) => (from.endsWith('/') ? from : `${from}/`));
 /** «Новости» materials not yet translated into some locale (src/i18n/blocks.mjs → translatedLocales). */
 const NEWS_LOCALES = newsRouteLocales();
 const isExcluded = (pathname) => {

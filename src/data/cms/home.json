@@ -94,15 +94,8 @@
       "title": "Сделка D-48",
       "note": "Пример",
       "stages": [
-        "Запрос",
-        "КП принято",
-        "Договор",
-        "Оплата",
-        "Поставка и акт"
-      ],
-      "current": 2,
-      "steps": [
         {
+          "name": "Запрос",
           "rows": [
             {
               "label": "Запрос · 14 позиций",
@@ -117,6 +110,7 @@
           ]
         },
         {
+          "name": "КП принято",
           "rows": [
             {
               "label": "КП-2026-0048 · версия 1",
@@ -131,6 +125,7 @@
           ]
         },
         {
+          "name": "Договор",
           "rows": [
             {
               "label": "КП-2026-0048 · версия 1",
@@ -150,6 +145,7 @@
           ]
         },
         {
+          "name": "Оплата",
           "rows": [
             {
               "label": "Договор D-2026-0048",
@@ -169,6 +165,7 @@
           ]
         },
         {
+          "name": "Поставка и акт",
           "rows": [
             {
               "label": "Счёт S-2026-0130",
@@ -188,6 +185,7 @@
           ]
         }
       ],
+      "current": 2,
       "footnote": "Документы, сертификаты и переписка с менеджером — внутри сделки"
     }
   },
@@ -296,15 +294,8 @@
         "title": "Bitim D-48",
         "note": "Namuna",
         "stages": [
-          "So'rov",
-          "Taklif qabul qilindi",
-          "Shartnoma",
-          "To'lov",
-          "Yetkazib berish va dalolatnoma"
-        ],
-        "current": 2,
-        "steps": [
           {
+            "name": "So'rov",
             "rows": [
               {
                 "label": "So'rov · 14 ta pozitsiya",
@@ -319,6 +310,7 @@
             ]
           },
           {
+            "name": "Taklif qabul qilindi",
             "rows": [
               {
                 "label": "Tijorat taklifi KP-2026-0048 · 1-versiya",
@@ -333,6 +325,7 @@
             ]
           },
           {
+            "name": "Shartnoma",
             "rows": [
               {
                 "label": "Tijorat taklifi KP-2026-0048 · 1-versiya",
@@ -352,6 +345,7 @@
             ]
           },
           {
+            "name": "To'lov",
             "rows": [
               {
                 "label": "Shartnoma D-2026-0048",
@@ -371,6 +365,7 @@
             ]
           },
           {
+            "name": "Yetkazib berish va dalolatnoma",
             "rows": [
               {
                 "label": "Hisob S-2026-0130",
@@ -390,6 +385,7 @@
             ]
           }
         ],
+        "current": 2,
         "footnote": "Hujjatlar, sertifikatlar va menejer bilan yozishmalar — bitim ichida"
       }
     },
@@ -499,15 +495,8 @@
         "title": "Deal D-48",
         "note": "Example",
         "stages": [
-          "Request",
-          "Quotation accepted",
-          "Contract",
-          "Payment",
-          "Delivery and acceptance act"
-        ],
-        "current": 2,
-        "steps": [
           {
+            "name": "Request",
             "rows": [
               {
                 "label": "Request · 14 items",
@@ -522,6 +511,7 @@
             ]
           },
           {
+            "name": "Quotation accepted",
             "rows": [
               {
                 "label": "Quotation KP-2026-0048 · version 1",
@@ -536,6 +526,7 @@
             ]
           },
           {
+            "name": "Contract",
             "rows": [
               {
                 "label": "Quotation KP-2026-0048 · version 1",
@@ -555,6 +546,7 @@
             ]
           },
           {
+            "name": "Payment",
             "rows": [
               {
                 "label": "Contract D-2026-0048",
@@ -574,6 +566,7 @@
             ]
           },
           {
+            "name": "Delivery and acceptance act",
             "rows": [
               {
                 "label": "Invoice S-2026-0130",
@@ -593,6 +586,7 @@
             ]
           }
         ],
+        "current": 2,
         "footnote": "Documents, certificates and messages with your manager stay inside the deal"
       }
     },

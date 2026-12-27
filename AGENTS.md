@@ -11,7 +11,7 @@
 (`cabinet.railtech.uz`). Каталог, цены, сделки, документы есть только в Кабинете, на сайте их нет.
 Страницы: главная, услуги (4), новости (новости, статьи, проекты, статьи о партнёрах), контакты, privacy, terms, cookies, 404.
 Прежний v1 (HUD/CAD-портал, каталог, блог, проекты, «О компании», Tailwind, Cloudflare Worker) удалён.
-Он лежит в ветках `archive/legacy-v1-*`. Старые адреса перенаправляются через `src/data/legacy-redirects.json`.
+Он лежит в ветках `archive/legacy-v1-*`. Старые адреса перенаправляются через `src/data/legacy-redirects.json` и `src/data/cms/redirects.json` (новые строки — сюда).
 
 ## 2. Золотые правила
 
@@ -52,7 +52,7 @@ src/content/news/*.md        материалы: type = news | article | project
 src/data/cms/*.json          company, home, pages, partners, legal, seo (тексты и настройки сайта)
 src/data/cms/ui/*.json       подписи интерфейса { key, ru, uz, en }
 src/data/content-stage.json  этап переводов (ruOnly, ruOnlySections; правит только владелец)
-src/data/legacy-redirects.json  старые адреса → новые страницы
+src/data/legacy-redirects.json  старые адреса v1 → новые страницы (новые строки: src/data/cms/redirects.json)
 src/pages/[...lang]/         страницы ru (/…), uz (/uz/…), en (/en/…)
 src/components/              layout/, ui/, home/, islands/LeadForm.tsx (единственный React-остров)
 src/styles/tokens.css        дизайн-токены (только через var(--…))
@@ -122,7 +122,7 @@ tests/                       Vitest (data, i18n, lead, utils) и tests/e2e (Play
 - Выдумывать факты, клиентов, цифры, сертификаты. Публиковать номер или дату дилерского документа.
 - Писать тексты в `.astro`/`.ts`/`.tsx`. Добавлять вторую навигацию, модальное окно заявки, HUD-декор,
   псевдотерминальные подписи, аналитику и cookie (без решения владельца и правки `/cookies/`).
-- Переименовывать опубликованные slug и `id` партнёров. Если пришлось, добавь строку в `legacy-redirects.json`.
+- Переименовывать опубликованные slug и `id` партнёров. Если пришлось, добавь строку в `src/data/cms/redirects.json`.
 - Пушить в `main`, делать `--force`, `git reset --hard`, мёржить свои PR. Коммитить `dist/`, `.env`.
 - Ссылаться на удалённое: `global.json`, `catalog`, `blog`, `projects`, `about`, Tailwind, `rounded-none`.
 

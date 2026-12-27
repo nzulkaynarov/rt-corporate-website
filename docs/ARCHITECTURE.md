@@ -37,7 +37,7 @@ SEO и навигации нет «ж/д», серий локомотивов и
 | `/llms.txt` | `src/pages/llms.txt.ts` | Справка для ИИ-ассистентов и ИИ-поиска (llmstxt.org): о компании, контакты, услуги, производители, новости (RU и EN) | те же данные, что и сайт |
 | `/.well-known/security.txt` | `src/pages/.well-known/security.txt.ts` | Куда сообщать об уязвимостях (RFC 9116): `company.json → email`, срок действия — год от сборки | `company.json` |
 | `/favicon.ico`, `/apple-touch-icon.png` | `public/` (генерирует `scripts/make-icons.mjs` из `favicon.svg`) | Растровые иконки: поисковики и старые браузеры, «На экран Домой» на iPhone | знак `public/favicon.svg` |
-| старые адреса v1 (`catalog`, `blog`, `projects`, `about`, …) | `src/pages/[...legacy].astro` | Перенаправления для ru/uz/en (meta refresh + canonical, `noindex`, вне sitemap) | `src/data/legacy-redirects.json` |
+| старые адреса v1 (`catalog`, `blog`, `projects`, `about`, …) | `src/pages/[...legacy].astro` | Перенаправления для ru/uz/en (meta refresh + canonical, `noindex`, вне sitemap) | `src/data/legacy-redirects.json` (список v1, не меняется) + `src/data/cms/redirects.json` (админка → «Перенаправления старых адресов»), вместе — `src/utils/redirects.mjs` |
 
 Навигация (шапка): **Услуги · Производители · Новости · Контакты** + переключатель языка + кнопки **«Отправить заявку»** (форма заявки,
 `/contacts/#request`) и **«Кабинет ↗»** (`company.json → cabinet.url` + `/login`; для скринридера «Войти в Кабинет»,
@@ -64,6 +64,7 @@ Telegram и звонок — это не вторая навигация, а т�
 | `src/data/cms/pages.json` | Заголовки и вводные тексты страниц «Услуги», «Новости», «Контакты», 404 | блоки `uz`/`en` |
 | `src/data/cms/legal.json` | Политика конфиденциальности, условия использования, cookies | блоки `uz`/`en` |
 | `src/data/cms/seo.json` | title/description страниц, значения по умолчанию | блоки `uz`/`en` |
+| `src/data/cms/redirects.json` | Старый адрес → новая страница: строка добавляется при удалении или переименовании материала | без переводов |
 | `src/data/cms/ui/*.json` | Подписи интерфейса (кнопки, метки, формы) | `ru`/`uz`/`en` в одной записи |
 | `src/content/services/*.md` | 4 услуги: аудитория, лид, коротко, шаги, что получает клиент/партнёр, требования, FAQ, тело | блоки `uz`/`en` (тело — `body` в блоке) |
 | `src/content/news/*.md` | Материалы: `type` = `news` / `article` / `project`, дата, обложка, галерея (`gallery: [{image, alt}]`), `partners` и `services` (связи для рекомендаций), источники; в тексте — фото с подписью, цитаты, таблицы, сноски (`src/utils/markdown.ts`) | блоки `uz`/`en` (тело — `body` в блоке) |

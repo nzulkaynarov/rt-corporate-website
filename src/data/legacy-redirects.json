@@ -1,5 +1,5 @@
 {
-  "_comment": "Old URLs → new pages: the v1 site (catalog, blog, projects, about) and the static site that served railtech.uz before the cutover (/pages/*.html). Generated once on 2026-11-04; add rows when a published URL changes. Rendered by src/pages/[...legacy].astro for ru/uz/en.",
+  "_comment": "Old URLs → new pages: the v1 site (catalog, blog, projects, about) and the static site that served railtech.uz before the cutover (/pages/*.html). Generated once on 2026-11-04; Not edited any more: new rows go to src/data/cms/redirects.json (/admin). Both lists are joined in src/utils/redirects.mjs and rendered by src/pages/[...legacy].astro for ru/uz/en.",
   "redirects": {
     "/pages/privacy.html": "/privacy/",
     "/pages/terms.html": "/terms/",
@@ -326,10 +326,6 @@
     "/blog/railtech-official-dealer-npo-saut/": "/news/railtech-official-dealer-npo-saut/",
     "/blog/tstu-conference-saut-classroom-2026/": "/news/tstu-conference-saut-classroom-2026/",
     "/blog/uty-delegation-npo-saut-2026/": "/news/uty-delegation-npo-saut-2026/",
-    "/projects/npo-saut-representation/": "/news/railtech-official-dealer-npo-saut/",
-    "/news/npo-saut-representation/": "/news/railtech-official-dealer-npo-saut/",
-    "/projects/railtech-platform/": "/news/railtech-platform/",
-    "/projects/tstu-saut-classroom/": "/news/tstu-conference-saut-classroom-2026/",
-    "/news/tstu-saut-classroom/": "/news/tstu-conference-saut-classroom-2026/"
+    "/projects/railtech-platform/": "/news/railtech-platform/"
   }
 }

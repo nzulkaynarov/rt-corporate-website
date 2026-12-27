@@ -9,7 +9,8 @@ import { describe, expect, it } from 'vitest';
 import company from '../src/data/cms/company.json';
 import home from '../src/data/cms/home.json';
 import countries from '../src/data/cms/ui/countries.json';
-import legacy from '../src/data/legacy-redirects.json';
+import { REDIRECTS } from '../src/utils/redirects.mjs';
+import edited from '../src/data/cms/redirects.json';
 import seo from '../src/data/cms/seo.json';
 import legal from '../src/data/cms/legal.json';
 import { cabinet } from '../src/utils/company';
@@ -22,7 +23,7 @@ const partners = slugs('src/content/partners');
 const body = (file: string) => fs.readFileSync(file, 'utf8').split('---').slice(2).join('---').trim();
 /** Partners whose article text is written: their page is /news/partner-<id>/ (src/utils/feed.ts). */
 const partnerArticles = partners.filter((id) => body(`src/content/partners/${id}.md`) && front(`src/content/partners/${id}.md`).title);
-const ROUTES = new Set(['/', '/services/', '/news/', '/contacts/', '/privacy/', '/terms/', '/cookies/', ...services.map((s) => `/services/${s}/`), ...news.map((s) => `/news/${s}/`), ...partnerArticles.map((id) => `/news/partner-${id}/`)]);
+const ROUTES = new Set(['/', '/services/', '/news/', '/partners/', '/contacts/', '/privacy/', '/terms/', '/cookies/', ...services.map((s) => `/services/${s}/`), ...news.map((s) => `/news/${s}/`), ...partnerArticles.map((id) => `/news/partner-${id}/`)]);
 const routeExists = (href: string) => ROUTES.has(href.split('#')[0]);
 
 describe('company.json', () => {
@@ -95,8 +96,22 @@ describe('links in data', () => {
   it('home entries lead to existing pages', () => {
     for (const e of home.hero.entries) expect(routeExists(e.link), e.link).toBe(true);
   });
-  it('legacy redirects lead to existing pages', () => {
-    for (const [from, to] of Object.entries(legacy.redirects)) expect(routeExists(to), `${from} → ${to}`).toBe(true);
+  it('redirects lead to existing pages and never cover one', () => {
+    for (const [from, to] of Object.entries(REDIRECTS)) {
+      expect(routeExists(to), `${from} → ${to}`).toBe(true);
+      expect(ROUTES.has(from), `${from} is a live page`).toBe(false);
+    }
+  });
+  it('the redirects edited in /admin have no duplicates', () => {
+    const from = edited.redirects.map((r) => r.from);
+    expect(new Set(from).size).toBe(from.length);
+  });
+  it('the example deal has the same stages in every language', () => {
+    const shape = (d: { stages: { rows: unknown[] }[]; current: number }) => [d.current, ...d.stages.map((s) => s.rows.length)];
+    const ru = home.cabinet.demo;
+    expect(ru.current).toBeLessThan(ru.stages.length);
+    expect(shape(home.uz.cabinet.demo)).toEqual(shape(ru));
+    expect(shape(home.en.cabinet.demo)).toEqual(shape(ru));
   });
 });
 

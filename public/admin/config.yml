@@ -993,28 +993,17 @@ collections:
                     i18n: true
                     required:
                       - ru
-                  - label: Стадии
+                  - label: Стадии сделки
                     name: stages
                     widget: list
-                    field:
-                      label: Стадия
-                      name: stage
-                      widget: string
-                    i18n: true
-                    required:
-                      - ru
-                  - label: Текущая стадия (номер с 0)
-                    name: current
-                    widget: number
-                    value_type: int
-                    min: 0
-                    hint: Номер текущей стадии, считая с 0 (0 — первая).
-                    i18n: duplicate
-                  - label: Стадии по шагам (что видно на каждой стадии)
-                    name: steps
-                    widget: list
-                    hint: По одному шагу на каждую стадию, в том же порядке. Посетитель переключает стадии нажатием.
+                    hint: Посетитель нажимает на стадию и видит её строки. Оптимально 5 стадий с короткими названиями. Состав стадий и строк должен совпадать на трёх языках.
                     fields:
+                      - label: Название стадии
+                        name: name
+                        widget: string
+                        i18n: true
+                        required:
+                          - ru
                       - label: Строки
                         name: rows
                         widget: list
@@ -1042,9 +1031,16 @@ collections:
                         summary: '{{fields.label}}'
                         collapsed: true
                         i18n: true
-                    summary: 'Стадия {{index}}'
+                    summary: '{{fields.name}}'
                     collapsed: true
                     i18n: true
+                  - label: Текущая стадия (номер с 0)
+                    name: current
+                    widget: number
+                    value_type: int
+                    min: 0
+                    hint: Номер текущей стадии, считая с 0 (0 — первая).
+                    i18n: duplicate
                   - label: Подпись снизу
                     name: footnote
                     widget: string
@@ -1656,6 +1652,30 @@ collections:
                 i18n: true
             i18n: true
         i18n: true
+      - name: redirects
+        label: Перенаправления старых адресов
+        file: src/data/cms/redirects.json
+        fields:
+          - label: Адреса
+            name: redirects
+            widget: list
+            required: false
+            hint: 'Добавьте строку, если удалили или переименовали материал: старые ссылки продолжат работать. Пишите адрес без домена и языка — версии /uz/ и /en/ добавятся сами.'
+            fields:
+              - label: Старый адрес
+                name: from
+                widget: string
+                pattern:
+                  - '^/([a-z0-9._-]+/)+$'
+                  - 'Начинается и заканчивается чертой, без домена и языка: /news/staryy-adres/'
+              - label: Новая страница
+                name: to
+                widget: string
+                pattern:
+                  - '^/([a-z0-9._-]+/)*$'
+                  - 'Действующая страница, без домена и языка: /news/novyy-adres/'
+            summary: '{{fields.from}} → {{fields.to}}'
+            collapsed: true
     i18n: true
   - name: ui
     label: 5. Подписи интерфейса

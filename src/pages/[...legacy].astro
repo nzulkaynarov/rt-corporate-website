@@ -1,16 +1,16 @@
 ---
 import { company } from '../utils/company';
 /**
- * Old v1 URLs (catalog, blog, projects, about) → new pages for ru/uz/en (src/data/legacy-redirects.json).
+ * Old v1 URLs (catalog, blog, projects, about) → new pages for ru/uz/en (src/utils/redirects.mjs: v1 list + the editor's list).
  * GitHub Pages has no server redirects: each old URL gets a tiny page with meta refresh + canonical + noindex.
  * NB: no nested template literals in this frontmatter — the Astro compiler misreads them.
  */
-import legacy from '../data/legacy-redirects.json';
+import { REDIRECTS } from '../utils/redirects.mjs';
 import { LANGS, DEFAULT_LANG, localeHref, type Lang } from '../i18n';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) =>
-    Object.entries(legacy.redirects).map(([from, to]) => ({
+    Object.entries(REDIRECTS).map(([from, to]) => ({
       params: { legacy: (lang === DEFAULT_LANG ? '' : lang + '/') + from.replace(/^\/|\/$/g, '') },
       props: { to, lang },
     })),
