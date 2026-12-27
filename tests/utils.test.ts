@@ -3,6 +3,18 @@ import { entrySeo, plainText, truncate } from '../src/utils/seo';
 import { formatDate } from '../src/utils/format';
 import { MAIN_NAV, isActive } from '../src/utils/nav';
 import { mapUrl, telHref, telegramUrl } from '../src/utils/company';
+import { pinnedFirst } from '../src/utils/pinned';
+
+describe('home news block', () => {
+  const item = (slug: string, featured?: boolean) => ({ slug, data: { featured } });
+  it('puts pinned materials first and keeps the order of the rest', () => {
+    const feed = [item('newest'), item('second'), item('old-pinned', true), item('oldest')];
+    expect(pinnedFirst(feed, 3).map((e) => e.slug)).toEqual(['old-pinned', 'newest', 'second']);
+  });
+  it('without pinned materials shows the latest ones', () => {
+    expect(pinnedFirst([item('a'), item('b', false), item('c'), item('d')], 3).map((e) => e.slug)).toEqual(['a', 'b', 'c']);
+  });
+});
 
 describe('seo', () => {
   it('plainText strips markup but keeps the «|» title separator', () => {
