@@ -1,7 +1,8 @@
 ---
 /**
  * Page shell: <head> (SEO, canonical, hreflang, Open Graph, JSON-LD), skip link, Header, <main>, Footer.
- * Fonts are self-hosted (@fontsource) — the site makes no third-party requests and sets no cookies.
+ * Fonts are self-hosted (@fontsource) — the site sets no cookies; the only third-party request is the
+ * cookie-less visit counter (Cloudflare Web Analytics), loaded on the production domain.
  */
 import '@fontsource/montserrat/600.css';
 import '@fontsource/montserrat/700.css';
@@ -77,13 +78,17 @@ const speculation = {
   prerender: [{ source: 'document', where: { or: prerenderable.map((href_matches) => ({ href_matches })) }, eagerness: 'moderate' }],
   prefetch: [{ source: 'document', where: { and: [{ href_matches: `${B}*` }, { not: { href_matches: `${B}admin/*` } }] }, eagerness: 'moderate' }],
 };
+// Visit counter: Cloudflare Web Analytics (no cookies), only on the production domain — previews and local builds
+// are not counted. The token is public by design (company.json → analyticsToken; empty = off).
+const analyticsToken = String((company as { analyticsToken?: string }).analyticsToken || '');
+const analytics = analyticsToken && Astro.site?.hostname === company.siteDomain ? analyticsToken : '';
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${analytics ? ' https://static.cloudflareinsights.com' : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  `connect-src 'self' ${crmOrigin}`,
+  `connect-src 'self' ${crmOrigin}${analytics ? ' https://cloudflareinsights.com' : ''}`,
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -181,6 +186,20 @@ if (jsonLd) graph.push(...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]));
         if (legacy && alternates[legacy] && window.location.pathname !== alternates[legacy]) window.location.replace(alternates[legacy] + window.location.hash);
       } catch (e) {}
     </script>
+    {analytics && (
+      <script is:inline define:vars={{ analytics }}>
+        // A page prerendered by the speculation rules is counted only when the visitor actually opens it.
+        const load = () => {
+          const s = document.createElement('script');
+          s.defer = true;
+          s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          s.setAttribute('data-cf-beacon', JSON.stringify({ token: analytics }));
+          document.head.appendChild(s);
+        };
+        if (document.prerendering) document.addEventListener('prerenderingchange', load, { once: true });
+        else load();
+      </script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'skip.toMain')}</a>
