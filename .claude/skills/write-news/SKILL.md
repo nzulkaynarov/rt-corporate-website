@@ -19,6 +19,7 @@ description: Write or update a RailTech «Новости» item — news, articl
    Поля: `type`, `date` (`YYYY-MM-DD`), `title`, `summary` (70–300 знаков), `partners` (id из
    `src/content/partners`, если материал о партнёре), `services` (если материал об услуге), `featured` (по умолчанию false).
    `cover` необязателен: это своё фото или фото с разрешения в `public/images/news/<slug>.jpg`, плюс `coverAlt`.
+   Нет фото, а новость о самом производителе (не о событии) — `logoCover: true`: на карточке его логотип.
 5. **Текст RU.** Тело ≥ 600 знаков, короткие предложения, разделы с `###`, структура по STYLE_GUIDE §5.
    Статья: 2–5 внутренних ссылок маршрутами (`/services/supply/`, `/news/<slug>/`). Отрасль упоминается только как факт
    события или партнёра, без обобщений о RailTech.

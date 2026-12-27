@@ -59,6 +59,11 @@ const newsShape = {
   title: z.string(),
   summary: z.string(),
   ...seoFields,
+  /**
+   * Cover image (path under /public, e.g. /images/news/<slug>.jpg). uz/en may have their own when the picture carries
+   * text (a screenshot); empty — the RU one. Without a cover the card shows a logo (`logoCover`, partners) or text only.
+   */
+  cover: z.string().optional(),
   coverAlt: z.string().optional(),
   /** Photo gallery under the text (path under /public + description); opens full screen on click. */
   gallery: z.array(galleryItem).default([]),
@@ -71,10 +76,10 @@ const news = defineCollection({
     /** news — новость; article — статья; project — проект. Articles about partners live in the `partners` collection. */
     type: z.enum(['news', 'article', 'project']),
     date: isoDate,
-    /** Optional cover image (path under /public, e.g. /images/news/<slug>.jpg). Without it the card is a text card. */
-    cover: z.string().optional(),
     /** Partners (file names in src/content/partners) this material is about. */
     partners: z.array(z.string()).default([]),
+    /** No cover: show the logo of the (only) partner on the card — for news about the company, not about an event. */
+    logoCover: z.boolean().default(false),
     /** Services (file names in src/content/services) this material is about; links to /services/<slug>/ count too. */
     services: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
@@ -115,7 +120,6 @@ const partners = defineCollection({
     status: z.enum(['dealer', 'direct']),
     order: z.number().default(99),
     date: isoDate.optional(),
-    cover: z.string().optional(),
     uz: block(partnerShape),
     en: block(partnerShape),
   }),

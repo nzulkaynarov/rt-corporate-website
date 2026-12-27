@@ -259,8 +259,7 @@ function checkArticle(file, d, body) {
   ['title', 'summary'].forEach((f) => trilingual(file, d, f));
   trilingual(file, d, 'coverAlt', 'coverAlt', { optional: true });
   if (d.summary && (d.summary.length < 70 || d.summary.length > 300)) warn(file, `summary is ${d.summary.length} chars (70–300; it is the meta description fallback)`);
-  if (d.cover && d.cover.startsWith('/') && !publicPathExists(d.cover)) err(file, `cover: file public${d.cover} does not exist`);
-  if (!d.cover) warn(file, 'no cover photo — shown as a text card');
+  for (const f of ['cover', 'cover_uz', 'cover_en']) if (d[f]?.startsWith('/') && !publicPathExists(d[f])) err(file, `${f}: file public${d[f]} does not exist`);
   checkBody(file, d, body, 600);
   walkStrings({ ...d, body }, '', (where, v) => { checkStatusBasis(file, where, v); checkTokens(file, where, v); });
   for (const s of ['', '_uz', '_en']) if (/\|\s*RailTech\s*$/.test(d[`seoTitle${s}`] || '')) warn(file, `seoTitle${s}: « | RailTech» is added by the site — remove it`);
@@ -288,6 +287,8 @@ const RULES = {
     (d.services || []).forEach((s) => { if (!serviceSlugs.has(s)) err(file, `services: unknown service "${s}"`); });
     const slug = path.basename(file, '.md');
     if (slug.startsWith('partner-') && partnerIds.has(slug.slice('partner-'.length))) err(file, `the route /news/${slug}/ belongs to the partner article — rename the file`);
+    if (d.logoCover && (d.partners || []).length !== 1) err(file, 'logoCover: needs exactly one partner — its logo is shown on the card');
+    if (!d.cover && !d.logoCover) warn(file, 'no cover photo — shown as a text card');
     checkArticle(file, d, body);
   },
   // One record = tile on the home page + article at /news/partner-<id>/ (src/utils/feed.ts).

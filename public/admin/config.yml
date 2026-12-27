@@ -242,6 +242,8 @@ collections:
         name: cover
         widget: image
         required: false
+        hint: 'Достаточно одной картинки в русской версии. Узбекская и английская нужны, только если на картинке есть текст; меняете русскую — замените или уберите и их.'
+        i18n: true
       - label: Описание обложки
         name: coverAlt
         widget: string
@@ -279,6 +281,12 @@ collections:
           - name
         multiple: true
         hint: Материал появится в блоке «Материалы о партнёре» на его странице и в рекомендациях.
+      - label: Логотип производителя вместо обложки
+        name: logoCover
+        widget: boolean
+        required: false
+        default: false
+        hint: Для новости об одном производителе, у которой нет фото. Загруженная обложка важнее логотипа.
       - label: Услуги, к которым относится
         name: services
         widget: relation
@@ -510,6 +518,8 @@ collections:
         name: cover
         widget: image
         required: false
+        hint: 'Достаточно одной картинки в русской версии. Узбекская и английская нужны, только если на картинке есть текст; меняете русскую — замените или уберите и их.'
+        i18n: true
       - label: Описание обложки
         name: coverAlt
         widget: string
@@ -578,9 +588,6 @@ collections:
             widget: string
           - label: Логотип (знак, SVG или PNG — шапка, футер, первый экран, поисковики)
             name: logo
-            widget: image
-          - label: Заглушка фото (материал без обложки)
-            name: logoPlaceholder
             widget: image
           - label: Домен сайта (подпись на картинке для соцсетей)
             name: siteDomain

@@ -1,5 +1,8 @@
 ---
-/** Card of a news/article/project/partner entry. Without a cover it is a text card with the summary (no empty plate). */
+/**
+ * Card of a news/article/project/partner entry: its cover, otherwise the manufacturer's logo (src/utils/feed.ts → `logo`),
+ * otherwise a text card with the summary (no empty plate).
+ */
 import type { FeedItem } from '../../utils/feed';
 import { localeHref, tField } from '../../i18n';
 import { t } from '../../i18n/ui';
@@ -8,7 +11,7 @@ import { withBase } from '../../utils/url';
 import { entryContentLang } from '../../utils/stage';
 
 interface Props {
-  entry: Pick<FeedItem, 'slug' | 'data' | 'body'>;
+  entry: Pick<FeedItem, 'slug' | 'data' | 'body' | 'logo'>;
   headingLevel?: 2 | 3;
 }
 const lang = Astro.locals.lang;
@@ -16,14 +19,16 @@ const { entry, headingLevel = 3 } = Astro.props;
 // A material not translated into the page language is shown in Russian (src/utils/stage.ts → entryContentLang).
 const cl = entryContentLang(lang, 'news', entry.data, entry.body);
 const d = entry.data as Record<string, any>;
+const cover = tField(d, 'cover', cl) as string;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 // The summary is shown only inside «Новости» (the feed and under a material): a summary may name an industry as a fact
 // of the event, and general pages — home, services — stay industry-neutral (docs/ARCHITECTURE.md §1, check-build).
 const summary = /\/news\//.test(Astro.url.pathname) ? tField(d, 'summary', cl) : '';
 ---
 
-<a class:list={['ncard', { 'ncard--plain': !d.cover }]} href={localeHref(`/news/${entry.slug}/`, lang)} data-type={d.type} lang={cl !== lang ? cl : undefined}>
-  {d.cover && <img class="ncard__img" src={withBase(d.cover)} alt={tField(d, 'coverAlt', cl)} loading="lazy" width="640" height="400" />}
+<a class:list={['ncard', { 'ncard--plain': !cover && !entry.logo }]} href={localeHref(`/news/${entry.slug}/`, lang)} data-type={d.type} lang={cl !== lang ? cl : undefined}>
+  {cover && <img class="ncard__img" src={withBase(cover)} alt={tField(d, 'coverAlt', cl)} loading="lazy" width="640" height="400" />}
+  {!cover && entry.logo && <span class="ncard__img ncard__img--logo"><img src={withBase(entry.logo)} alt="" loading="lazy" decoding="async" /></span>}
   <div class="ncard__meta">
     <b>{t(lang, `news.type.${d.type}`)}</b>
     <time datetime={d.date}>{formatDate(d.date, lang)}</time>
@@ -62,6 +67,20 @@ const summary = /\/news\//.test(Astro.url.pathname) ? tField(d, 'summary', cl) :
     object-fit: cover;
     border-radius: var(--r-md);
     background: var(--c-brand-soft);
+  }
+  /* No cover, but the material is about one manufacturer: its logo on a white plate (docs/DESIGN.md). */
+  .ncard__img--logo {
+    display: grid;
+    place-items: center;
+  }
+  .ncard__img--logo img {
+    box-sizing: border-box;
+    width: 64%;
+    height: 44%;
+    padding: 14px 22px;
+    object-fit: contain;
+    border-radius: var(--r-md);
+    background: var(--c-bg);
   }
   /* No cover: a text card — the summary takes the place of the picture. */
   .ncard--plain {
@@ -109,6 +128,13 @@ const summary = /\/news\//.test(Astro.url.pathname) ? tField(d, 'summary', cl) :
   }
   /* Phones: compact cards, the summary only where there is no picture (two lines) — the page must not grow. */
   @media (max-width: 760px) {
+    .ncard__img--logo {
+      aspect-ratio: 16 / 7;
+    }
+    .ncard__img--logo img {
+      height: 60%;
+      padding: 10px 18px;
+    }
     .ncard--plain {
       gap: 8px;
       padding: 14px 16px 16px;
