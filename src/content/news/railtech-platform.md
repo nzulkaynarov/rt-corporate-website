@@ -8,11 +8,15 @@ date: '2026-11-03'
 title: Платформа RailTech и Кабинет клиента и партнёра
 summary: Единая платформа ведёт каждую заявку от запроса до закрытия, а Кабинет cabinet.railtech.uz даёт клиенту и партнёру одно окно для запросов, КП, договоров, счетов и актов.
 partners: []
+cover: /images/news/railtech-platform.png
+coverAlt: 'Пример сделки в Кабинете RailTech: этапы от запроса до поставки, предложение, договор и счёт'
 seoTitle: Платформа и Кабинет RailTech для клиентов и партнёров
 seoDescription: Платформа RailTech ведёт заявку от запроса до закрытия; Кабинет cabinet.railtech.uz — запросы, КП, договоры и акты в вебе и Telegram Mini App.
 uz:
   title: RailTech platformasi hamda mijoz va hamkor Kabineti
   summary: Yagona platforma har bir arizani so'rovdan yopilishgacha olib boradi, cabinet.railtech.uz Kabineti esa mijoz va hamkorga so'rovlar, tijorat takliflari, shartnomalar, hisoblar va dalolatnomalar uchun yagona darcha beradi.
+  cover: /images/news/railtech-platform-uz.png
+  coverAlt: 'RailTech Kabinetidagi bitim namunasi: so''rovdan yetkazib berishgacha bosqichlar, taklif, shartnoma va hisob'
   seoTitle: RailTech platformasi va Kabineti
   seoDescription: RailTech platformasi arizani so'rovdan yopilishgacha olib boradi; cabinet.railtech.uz — so'rovlar, takliflar, shartnomalar vebda va Telegram Mini App'da.
   body: |-
@@ -60,6 +64,8 @@ uz:
 en:
   title: RailTech Platform and Client & Partner Cabinet
   summary: A single platform takes every request from inquiry to closing, and the Cabinet at cabinet.railtech.uz gives clients and partners a one-stop shop for requests, quotations, contracts, invoices and acceptance acts.
+  cover: /images/news/railtech-platform-en.png
+  coverAlt: 'Sample deal in the RailTech Cabinet: stages from request to delivery, the quotation, contract and invoice'
   seoTitle: RailTech Platform and Cabinet
   seoDescription: The RailTech platform takes a request from inquiry to closing; cabinet.railtech.uz holds requests, quotes, contracts and acts on web and Telegram Mini App.
   body: |-

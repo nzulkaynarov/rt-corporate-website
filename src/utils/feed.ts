@@ -20,6 +20,8 @@ export interface FeedItem {
   data: Record<string, any>;
   /** RU Markdown body. */
   body: string;
+  /** Manufacturer's logo for the card of a material without a cover: partner articles, news with `logoCover`. */
+  logo?: string;
   /** Partner id when the item is a partner article. */
   partnerId?: string;
 }
@@ -45,10 +47,18 @@ export async function getPartners(): Promise<Partner[]> {
 
 /** All materials of «Новости», newest first (same date → by slug, so the order is stable). */
 export async function getFeed(): Promise<FeedItem[]> {
-  const news: FeedItem[] = (await getCollection('news')).map((e) => ({ slug: e.id, type: e.data.type, data: e.data as Record<string, any>, body: e.body ?? '' }));
-  const partners: FeedItem[] = (await getPartners())
+  const allPartners = await getPartners();
+  const logoOf = (ids: string[]) => (ids.length === 1 ? allPartners.find((p) => p.id === ids[0])?.data.logo : undefined);
+  const news: FeedItem[] = (await getCollection('news')).map((e) => ({
+    slug: e.id,
+    type: e.data.type,
+    data: e.data as Record<string, any>,
+    body: e.body ?? '',
+    logo: e.data.logoCover ? logoOf(e.data.partners) : undefined,
+  }));
+  const partners: FeedItem[] = allPartners
     .filter((p) => p.articleSlug)
-    .map((p) => ({ slug: p.articleSlug!, type: 'partner', data: { ...p.data, type: 'partner', partners: [p.id] }, body: p.body, partnerId: p.id }));
+    .map((p) => ({ slug: p.articleSlug!, type: 'partner', data: { ...p.data, type: 'partner', partners: [p.id] }, body: p.body, logo: p.data.logo, partnerId: p.id }));
   return [...news, ...partners].sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)) || a.slug.localeCompare(b.slug));
 }
 

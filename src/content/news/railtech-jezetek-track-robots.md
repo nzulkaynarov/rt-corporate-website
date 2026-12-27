@@ -9,6 +9,7 @@ title: RailTech поставляет роботов JEZETEK для обслуж�
 summary: JEZETEK вошёл в число производителей, от которых RailTech организует прямые поставки. Роботы компании затягивают и откручивают болты рельсовых скреплений и очищают изоляторы в депо.
 partners:
   - jezetek
+logoCover: true
 services:
   - supply
 featured: false

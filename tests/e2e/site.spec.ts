@@ -451,6 +451,20 @@ test('NAC (freight calculators) is linked from the footer and the home band in t
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /nac-freight-calculators\.png$/);
 });
 
+test('a material without a cover shows the logo of its manufacturer, an event stays a text card', async ({ page }) => {
+  await page.goto('news/');
+  const card = (slug: string) => page.locator(`.ncard[href$="/news/${slug}/"]`);
+  const logo = card('railtech-jezetek-track-robots').locator('.ncard__img--logo img');
+  await logo.scrollIntoViewIfNeeded();
+  await expect.poll(() => logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await expect(card('export-control-and-sanctions-uzbekistan')).toHaveClass(/ncard--plain/);
+  // A cover with text on it has its own version per language, and its real size is announced to messengers.
+  await page.goto('en/news/railtech-platform/');
+  await expect(page.locator('.art__cover')).toHaveAttribute('src', /railtech-platform-en\.png$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /railtech-platform-en\.png$/);
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '750');
+});
+
 test('«Наш подход» shows one stage at a time and the demo deal follows the chosen stage', async ({ page }, testInfo) => {
   await page.goto('');
   const tabs = page.locator('.stg [role="tab"]');

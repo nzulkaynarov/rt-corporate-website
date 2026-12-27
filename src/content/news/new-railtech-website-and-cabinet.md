@@ -8,12 +8,16 @@ date: '2026-11-04'
 title: 'Новый сайт railtech.uz и Кабинет RailTech: вся сделка в одном окне'
 summary: 'ООО «RailTech» обновило сайт railtech.uz: о компании, услугах для заказчиков и партнёров и о работе через Кабинет cabinet.railtech.uz — от заявки до акта.'
 partners: []
+cover: /images/news/new-railtech-website-and-cabinet.png
+coverAlt: 'Главная страница сайта RailTech: «Надёжный мост между производителем и заказчиком»'
 featured: true
 seoTitle: Новый сайт railtech.uz и Кабинет RailTech
 seoDescription: 'Обновлённый railtech.uz: поставки, инжиниринг, представительство и локализация. Заявки и сделки — в Кабинете cabinet.railtech.uz, в браузере и в Telegram.'
 uz:
   title: "Yangi railtech.uz sayti va RailTech Kabineti: butun bitim bitta oynada"
   summary: "«RailTech» MChJ railtech.uz saytini yangiladi: kompaniya, buyurtmachilar va hamkorlar uchun xizmatlar hamda cabinet.railtech.uz Kabineti orqali ishlash haqida — arizadan dalolatnomagacha."
+  cover: /images/news/new-railtech-website-and-cabinet-uz.png
+  coverAlt: 'RailTech saytining bosh sahifasi: «Ishlab chiqaruvchi va buyurtmachi o''rtasidagi ishonchli ko''prik»'
   body: |-
     «RailTech» MChJ railtech.uz saytini yangiladi. Yangi sayt kompaniya va uning imkoniyatlari haqida hikoya qiladi hamda mijoz va hamkor Kabineti — cabinet.railtech.uz orqali ishlashga taklif etadi. Sayt rus, o'zbek va ingliz tillarida ishlaydi.
 
@@ -40,6 +44,8 @@ uz:
 en:
   title: "New railtech.uz Website and RailTech Cabinet: The Whole Deal in One Workspace"
   summary: "RailTech LLC has updated railtech.uz: the company, services for customers and partners, and working through the Cabinet at cabinet.railtech.uz — from request to acceptance act."
+  cover: /images/news/new-railtech-website-and-cabinet-en.png
+  coverAlt: 'Home page of the RailTech website: “A reliable bridge between manufacturers and customers”'
   body: |-
     RailTech LLC has updated its website, railtech.uz. The new site presents the company and its capabilities and invites you to work with it through the Client & Partner Cabinet at cabinet.railtech.uz. The site is available in Russian, Uzbek and English.
 
