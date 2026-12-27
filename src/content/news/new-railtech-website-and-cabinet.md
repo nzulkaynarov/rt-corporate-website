@@ -10,7 +10,7 @@ summary: 'ООО «RailTech» обновило сайт railtech.uz: о комп
 partners: []
 cover: /images/news/new-railtech-website-and-cabinet.png
 coverAlt: 'Главная страница сайта RailTech: «Надёжный мост между производителем и заказчиком»'
-featured: true
+featured: false
 seoTitle: Новый сайт railtech.uz и Кабинет RailTech
 seoDescription: 'Обновлённый railtech.uz: поставки, инжиниринг, представительство и локализация. Заявки и сделки — в Кабинете cabinet.railtech.uz, в браузере и в Telegram.'
 uz:
