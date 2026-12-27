@@ -9,7 +9,6 @@ import { getFeed, materialsOfService } from '../../../utils/feed';
 import CtaBand from '../../../components/ui/CtaBand.astro';
 import { expandLangs, facts, fillFacts, localeHref, localize, tField } from '../../../i18n';
 import { t } from '../../../i18n/ui';
-import { cabinet } from '../../../utils/company';
 import { START_PATH } from '../../../utils/nav';
 import { entrySeo, absoluteUrl } from '../../../utils/seo';
 import { renderBody } from '../../../utils/markdown';
@@ -60,7 +59,6 @@ const benefitsKey = d.audience === 'partners' ? 'services.benefits.partners' : '
       <p class="hero__lead">{L(d, 'lead')}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href={localeHref(START_PATH, lang)}>{t(lang, 'cta.request')}</a>
-        <a class="btn btn--outline" href={cabinet.loginUrl}>{t(lang, 'cta.cabinet')}</a>
       </div>
     </div>
     {d.highlights?.length > 0 && (

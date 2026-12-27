@@ -1,9 +1,8 @@
 ---
-/** Closing call to action on inner pages: «Отправить заявку» + «Войти в Кабинет». */
+/** Closing call to action on inner pages: «Отправить заявку» (the Cabinet link lives in the header and footer). */
 import { localeHref } from '../../i18n';
 import { t } from '../../i18n/ui';
 import { START_PATH } from '../../utils/nav';
-import { cabinet } from '../../utils/company';
 
 interface Props {
   title: string;
@@ -25,7 +24,6 @@ const startHref = role ? `${localeHref(startPath, lang)}?role=${role}#${startHas
     </div>
     <div class="btn-row">
       <a class="btn btn--light" href={startHref}>{t(lang, 'cta.start')}</a>
-      <a class="btn btn--outline-light" href={cabinet.loginUrl}>{t(lang, 'cta.cabinet')}</a>
     </div>
   </div>
 </section>

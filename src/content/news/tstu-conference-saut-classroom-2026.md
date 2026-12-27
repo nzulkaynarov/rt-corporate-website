@@ -63,7 +63,7 @@ uz:
 
     ### Bu nima uchun muhim
 
-    Memorandum ta'lim, ilmiy ishlanmalar va mahalliylashtirishni bitta dasturga birlashtiradi: o'quv auditoriyasidagi uskunalar, dual ta'lim va qo'shma laboratoriyalar orqali O'zbekiston temir yo'li uchun mutaxassislar tayyorlanadi, mahalliylashtirish esa poezdlar harakati xavfsizligi tizimlarining komponentlarini mamlakat ichida yig'ish va ishlab chiqarishga yo'naltirilgan. «RailTech» rasmiy diler sifatida «NPO SAUT» uchun [mahalliylashtirish](/services/localization/) va [vakolatxona](/services/representation/) bo'yicha ishlaydi. Auditoriya haqida batafsil — [loyiha sahifasida](/news/tstu-saut-classroom/).
+    Memorandum ta'lim, ilmiy ishlanmalar va mahalliylashtirishni bitta dasturga birlashtiradi: o'quv auditoriyasidagi uskunalar, dual ta'lim va qo'shma laboratoriyalar orqali O'zbekiston temir yo'li uchun mutaxassislar tayyorlanadi, mahalliylashtirish esa poezdlar harakati xavfsizligi tizimlarining komponentlarini mamlakat ichida yig'ish va ishlab chiqarishga yo'naltirilgan. RailTech rasmiy diler sifatida «NPO SAUT» uchun [mahalliylashtirish](/services/localization/) va [vakolatxona](/services/representation/) bo'yicha ishlaydi. Auditoriya haqida batafsil — [loyiha sahifasida](/news/tstu-saut-classroom/).
 
     ### Manbalar
 
@@ -187,7 +187,7 @@ en:
 
 ### Почему это важно
 
-Меморандум связывает в одну программу образование, исследования и локализацию: оборудование учебной аудитории, дуальное обучение и совместные лаборатории готовят специалистов для железной дороги Узбекистана, а локализация нацелена на сборку и производство компонентов систем безопасности движения внутри страны. «RailTech» как официальный дилер работает для НПО САУТ по направлениям [«Локализация»](/services/localization/) и [«Представительство»](/services/representation/). Подробнее об аудитории — на [странице проекта](/news/tstu-saut-classroom/).
+Меморандум связывает в одну программу образование, исследования и локализацию: оборудование учебной аудитории, дуальное обучение и совместные лаборатории готовят специалистов для железной дороги Узбекистана, а локализация нацелена на сборку и производство компонентов систем безопасности движения внутри страны. RailTech как официальный дилер работает для НПО САУТ по направлениям [«Локализация»](/services/localization/) и [«Представительство»](/services/representation/). Подробнее об аудитории — на [странице проекта](/news/tstu-saut-classroom/).
 
 ### Источники
 

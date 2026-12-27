@@ -78,12 +78,12 @@
     "text": "Запросы, коммерческие предложения, договоры, счета и акты — в Кабинете в браузере и в Telegram. Документы и сертификаты хранятся в сделке, вопрос менеджеру — там же.",
     "facts": [
       {
-        "value": "24/7",
-        "label": "приём заявок и ответы на трёх языках"
+        "value": "3 языка",
+        "label": "интерфейс Кабинета: русский, узбекский, английский"
       },
       {
-        "value": "Часы",
-        "label": "до первого КП вместо дней"
+        "value": "5 стадий",
+        "label": "от запроса до поставки и акта"
       },
       {
         "value": "1 окно",
@@ -210,11 +210,12 @@
       "text": "So'rovlar, tijorat takliflari, shartnomalar, hisoblar va dalolatnomalar — brauzerda va Telegramda ishlaydigan Kabinetda. Hujjatlar va sertifikatlar bitim ichida saqlanadi, menejerga savolni ham shu yerda berasiz.",
       "facts": [
         {
-          "label": "arizalarni qabul qilish va uch tilda javob berish"
+          "value": "3 til",
+          "label": "Kabinet interfeysi: rus, o'zbek va ingliz tillarida"
         },
         {
-          "value": "Bir necha soat",
-          "label": "birinchi tijorat taklifigacha — kunlar emas"
+          "value": "5 bosqich",
+          "label": "so'rovdan yetkazib berish va dalolatnomagacha"
         },
         {
           "value": "Bitta oyna",
@@ -342,11 +343,12 @@
       "text": "Requests, quotations, contracts, invoices and acceptance acts — all in the Cabinet, in your browser and in Telegram. Documents and certificates are stored with the deal, and you can ask your manager a question right there.",
       "facts": [
         {
-          "label": "request intake and replies in three languages"
+          "value": "3 languages",
+          "label": "Cabinet interface: Russian, Uzbek, English"
         },
         {
-          "value": "Hours",
-          "label": "to the first quotation, not days"
+          "value": "5 stages",
+          "label": "from request to delivery and acceptance act"
         },
         {
           "value": "1 workspace",

@@ -6,14 +6,14 @@ lang:
 type: news
 date: '2026-03-12'
 title: RailTech на бизнес-форуме Испания — Узбекистан в Ташкенте
-summary: '11–12 марта 2026 года в Ташкенте прошли дни деловых возможностей «SPAIN–UZBEKISTAN: Multilateral Business Opportunities Days». RailTech провела встречи с испанскими компаниями GOC, Railtec Mobility и Teltronic. Диалог с Railtec Mobility продолжается.'
+summary: '11–12 марта 2026 года в Ташкенте прошли дни деловых возможностей «SPAIN–UZBEKISTAN: Multilateral Business Opportunities Days». RailTech провёл встречи с испанскими компаниями GOC, Railtec Mobility и Teltronic. Диалог с Railtec Mobility продолжается.'
 partners: []
 services:
   - representation
   - localization
 featured: false
 seoTitle: RailTech на бизнес-форуме Испания — Узбекистан 2026
-seoDescription: 'Ташкент, 11–12 марта 2026 года: RailTech провела встречи с испанскими компаниями GOC, Railtec Mobility и Teltronic. Диалог с Railtec Mobility продолжается.'
+seoDescription: 'Ташкент, 11–12 марта 2026 года: RailTech провёл встречи с испанскими компаниями GOC, Railtec Mobility и Teltronic. Диалог с Railtec Mobility продолжается.'
 uz:
   title: "RailTech Toshkentdagi Ispaniya — O'zbekiston biznes-forumida"
   summary: "2026-yil 11–12-mart kunlari Toshkentda «SPAIN–UZBEKISTAN: Multilateral Business Opportunities Days» ishbilarmonlik imkoniyatlari kunlari o'tdi. RailTech Ispaniyaning GOC, Railtec Mobility va Teltronic kompaniyalari bilan uchrashuvlar o'tkazdi. Railtec Mobility bilan muloqot davom etmoqda."

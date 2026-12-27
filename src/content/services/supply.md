@@ -30,14 +30,14 @@ steps:
     text: Оплата, поставка и акт по стадиям в Кабинете
 benefits:
   - title: Понятная цена заранее
-    text: Итоговая стоимость до вашего склада, без сюрпризов на таможне
+    text: "Итоговая стоимость до вашего склада: логистика, пошлины и налоги — в КП"
   - title: Проверенные документы
     text: Сертификаты и паспорта изделий для рынка Узбекистана, договор, счёт, акт и ЭСФ (электронная счёт-фактура)
   - title: Прозрачный статус
     text: Каждая сделка по стадиям в Кабинете, документы и переписка — в одном месте
 faq:
   - q: Как отправить запрос?
-    a: Через форму на сайте, Telegram-бот или письмом на {email}. Можно приложить список позиций в Excel. Менеджер ответит в рабочее время.
+    a: Через форму на сайте, Telegram-бот или письмом на {email}. Список позиций в Excel приложите к письму. Менеджер ответит в рабочее время.
   - q: Почему на сайте нет цен?
     a: Цена зависит от количества, условий поставки и исполнения изделия. Итоговую стоимость с логистикой и пошлинами указываем в коммерческом предложении.
   - q: Какие документы вы предоставляете?
@@ -74,14 +74,14 @@ uz:
       text: To'lov, yetkazib berish va dalolatnoma — Kabinetda bosqichma-bosqich
   benefits:
     - title: Narx oldindan aniq
-      text: Omboringizgacha yakuniy qiymat, bojxonada kutilmagan xarajatlarsiz
+      text: "Omboringizgacha yakuniy qiymat: logistika, boj to'lovlari va soliqlar — tijorat taklifida"
     - title: Tekshirilgan hujjatlar
       text: O'zbekiston bozori uchun mahsulot sertifikatlari va pasportlari, shartnoma, to'lov uchun hisob, dalolatnoma va EHF (elektron hisob-faktura)
     - title: Shaffof holat
       text: Har bir bitim Kabinetda bosqichma-bosqich, hujjatlar va yozishmalar — bir joyda
   faq:
     - q: So'rovni qanday yuborish mumkin?
-      a: Saytdagi shakl, Telegram-bot yoki {email} manziliga xat orqali. Pozitsiyalar ro'yxatini Excel faylida ilova qilishingiz mumkin. Menejer ish vaqtida javob beradi.
+      a: Saytdagi shakl, Telegram-bot yoki {email} manziliga xat orqali. Pozitsiyalar ro'yxatini Excel faylida xatga ilova qiling. Menejer ish vaqtida javob beradi.
     - q: Nega saytda narxlar yo'q?
       a: Narx miqdorga, yetkazib berish shartlariga va mahsulot modifikatsiyasiga bog'liq. Logistika va boj to'lovlarini o'z ichiga olgan yakuniy qiymatni tijorat taklifida ko'rsatamiz.
     - q: Qanday hujjatlarni taqdim etasiz?
@@ -131,14 +131,14 @@ en:
       text: Payment, delivery and acceptance act, stage by stage in the Cabinet
   benefits:
     - title: A clear price up front
-      text: The final cost to your warehouse, with no surprises at customs
+      text: "The final cost to your warehouse: logistics, duties and taxes are in the quotation"
     - title: Verified documents
       text: Product certificates and passports for the Uzbek market, contract, invoice, acceptance act and electronic tax invoice (ESF)
     - title: Transparent status
       text: Every deal tracked by stage in the Cabinet, with documents and correspondence in one place
   faq:
     - q: How do I send a request?
-      a: Use the form on the website, the Telegram bot or email {email}. You can attach a list of items in Excel. A manager will reply during business hours.
+      a: Use the form on the website, the Telegram bot or email {email}. Attach a list of items in Excel to your email. A manager will reply during business hours.
     - q: Why are there no prices on the website?
       a: The price depends on the quantity, delivery terms and product version. We state the final cost, including logistics and duties, in the quotation.
     - q: What documents do you provide?
