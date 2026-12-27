@@ -54,7 +54,7 @@ src/data/cms/ui/*.json       подписи интерфейса { key, ru, uz, 
 src/data/content-stage.json  этап переводов (ruOnly, ruOnlySections; правит только владелец)
 src/data/legacy-redirects.json  старые адреса v1 → новые страницы (новые строки: src/data/cms/redirects.json)
 src/pages/[...lang]/         страницы ru (/…), uz (/uz/…), en (/en/…)
-src/components/              layout/, ui/, home/, islands/LeadForm.tsx (единственный React-остров)
+src/components/              layout/, ui/, home/, islands/LeadForm.tsx (единственный Preact-остров)
 src/styles/tokens.css        дизайн-токены (только через var(--…))
 src/utils/nav.ts             единственное меню сайта
 public/admin/config.yml      схема Sveltia CMS (/admin), должна совпадать с config.ts и JSON

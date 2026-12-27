@@ -1,9 +1,10 @@
 /**
- * Lead form → RailTech CRM (docs/ARCHITECTURE.md §5). The only React island of the site.
+ * Lead form → RailTech CRM (docs/ARCHITECTURE.md §5). The only island of the site (Preact).
  * Logic lives in src/utils/lead.ts (unit-tested); this file is the UI.
  * Without JavaScript the form is not interactive, so the alternatives (Telegram, phone, e-mail) are always rendered.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import type { TargetedEvent } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { makeT, type Lang } from '../../i18n';
 import formUi from '../../data/cms/ui/form.json';
 import { FIELD_ORDER, buildPayload, outcomeFromResponse, successView, validateLead, type FieldErrors, type FieldName, type LeadInput, type LeadRole, type ReplyChannel, type SubmitOutcome } from '../../utils/lead';
@@ -79,8 +80,8 @@ export default function LeadForm(props: Props) {
   const id = (name: string) => `${idPrefix}-${name}`;
   const setRole = (role: LeadRole) => () => setValues((v) => ({ ...v, role }));
   const setReplyTo = (replyTo: ReplyChannel) => () => setValues((v) => ({ ...v, replyTo }));
-  const set = (name: keyof LeadInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const value = name === 'consent' ? (e.target as HTMLInputElement).checked : e.target.value;
+  const set = (name: keyof LeadInput) => (e: TargetedEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const value = name === 'consent' ? (e.currentTarget as HTMLInputElement).checked : e.currentTarget.value;
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name as FieldName]) setErrors((er) => ({ ...er, [name]: undefined }));
     if (ok[name as FieldName]) setOk((o) => ({ ...o, [name]: false }));
@@ -93,7 +94,7 @@ export default function LeadForm(props: Props) {
     setOk((o) => ({ ...o, [name]: !problem }));
   };
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: SubmitEvent) {
     e.preventDefault();
     const found = validateLead(values);
     setErrors(found);
@@ -142,7 +143,7 @@ export default function LeadForm(props: Props) {
 
   const err = (name: FieldName) =>
     errors[name] ? (
-      <span className="lf__err" id={id(`${name}-err`)}>
+      <span class="lf__err" id={id(`${name}-err`)}>
         {tr(`form.error.${errors[name]}`)}
       </span>
     ) : null;
@@ -151,15 +152,15 @@ export default function LeadForm(props: Props) {
   if (status === 'success') {
     const view = successView(sent?.replyTo || 'email', sent?.telegramUrl);
     return (
-      <div className="lf lf--done" role="status" aria-live="polite">
-        <svg className="lf__check" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <div class="lf lf--done" role="status" aria-live="polite">
+        <svg class="lf__check" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
           <circle cx="22" cy="22" r="22" />
           <path d="M13 22.5l6 6 12-13" pathLength={1} />
         </svg>
-        <p className="lf__done-title">{requestNumber ? t(lang, 'form.success.titleNumber', { number: requestNumber }) : tr('form.success.title')}</p>
+        <p class="lf__done-title">{requestNumber ? t(lang, 'form.success.titleNumber', { number: requestNumber }) : tr('form.success.title')}</p>
         <p>{t(lang, view.text, { email: sent?.email || '' })}</p>
         {view.telegramUrl && (
-          <a className="btn btn--primary lf__tg" href={view.telegramUrl} target="_blank" rel="noopener noreferrer">
+          <a class="btn btn--primary lf__tg" href={view.telegramUrl} target="_blank" rel="noopener noreferrer">
             {tr('form.success.openTelegram')}
           </a>
         )}
@@ -168,7 +169,7 @@ export default function LeadForm(props: Props) {
   }
 
   const alternatives = (
-    <ul className="lf__alt">
+    <ul class="lf__alt">
       {telegramUrl && (
         <li>
           <a href={telegramUrl} rel="noopener">{tr('form.alt.telegram')}</a>
@@ -191,75 +192,75 @@ export default function LeadForm(props: Props) {
   );
 
   return (
-    <form className="lf" onSubmit={onSubmit} noValidate aria-label={tr('form.aria')}>
-      <fieldset className="lf__role">
+    <form class="lf" onSubmit={onSubmit} novalidate aria-label={tr('form.aria')}>
+      <fieldset class="lf__role">
         <legend>{tr('form.role.legend')}</legend>
-        <div className="lf__role-opts">
+        <div class="lf__role-opts">
           {(['customer', 'partner'] as const).map((r) => (
-            <label key={r} className="lf__opt" htmlFor={id(`role-${r}`)}>
+            <label key={r} class="lf__opt" for={id(`role-${r}`)}>
               <input id={id(`role-${r}`)} type="radio" name="role" value={r} checked={values.role === r} onChange={setRole(r)} />
               <span>{tr(`form.role.${r}`)}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      <div className="lf__two">
-        <label htmlFor={id('name')}>
+      <div class="lf__two">
+        <label for={id('name')}>
           {tr('form.name')}
-          <input id={id('name')} name="name" type="text" autoComplete="name" placeholder={tr('form.namePh')} value={values.name} onBlur={blur('name')} data-ok={(ok.name && !errors.name) || undefined} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby={described('name')} />
+          <input id={id('name')} name="name" type="text" autocomplete="name" placeholder={tr('form.namePh')} value={values.name} onBlur={blur('name')} data-ok={(ok.name && !errors.name) || undefined} onInput={set('name')} aria-invalid={!!errors.name} aria-describedby={described('name')} />
           {err('name')}
         </label>
-        <label htmlFor={id('company')}>
+        <label for={id('company')}>
           {tr('form.company')}
-          <input id={id('company')} name="company" type="text" autoComplete="organization" placeholder={tr('form.companyPh')} value={values.company} onChange={set('company')} />
+          <input id={id('company')} name="company" type="text" autocomplete="organization" placeholder={tr('form.companyPh')} value={values.company} onInput={set('company')} />
         </label>
       </div>
-      <div className="lf__two">
-        <label htmlFor={id('email')}>
+      <div class="lf__two">
+        <label for={id('email')}>
           {tr('form.email')}
-          <input id={id('email')} name="email" type="email" inputMode="email" autoComplete="email" spellCheck={false} placeholder={tr('form.emailPh')} value={values.email} onBlur={blur('email')} data-ok={(ok.email && !errors.email) || undefined} onChange={set('email')} aria-required="true" aria-invalid={!!errors.email} aria-describedby={described('email')} />
+          <input id={id('email')} name="email" type="email" inputmode="email" autocomplete="email" spellcheck={false} placeholder={tr('form.emailPh')} value={values.email} onBlur={blur('email')} data-ok={(ok.email && !errors.email) || undefined} onInput={set('email')} aria-required="true" aria-invalid={!!errors.email} aria-describedby={described('email')} />
           {err('email')}
         </label>
-        <label htmlFor={id('phone')}>
+        <label for={id('phone')}>
           {tr('form.phone')}
-          <input id={id('phone')} name="phone" type="tel" autoComplete="tel" placeholder={tr('form.phonePh')} value={values.phone} onBlur={blur('phone')} data-ok={(ok.phone && !errors.phone) || undefined} onChange={set('phone')} aria-invalid={!!errors.phone} aria-describedby={described('phone')} />
+          <input id={id('phone')} name="phone" type="tel" autocomplete="tel" placeholder={tr('form.phonePh')} value={values.phone} onBlur={blur('phone')} data-ok={(ok.phone && !errors.phone) || undefined} onInput={set('phone')} aria-invalid={!!errors.phone} aria-describedby={described('phone')} />
           {err('phone')}
         </label>
       </div>
-      <label htmlFor={id('text')}>
+      <label for={id('text')}>
         {tr('form.text')}
-        <textarea id={id('text')} name="text" rows={4} placeholder={tr('form.textPh')} value={values.text} onBlur={blur('text')} data-ok={(ok.text && !errors.text) || undefined} onChange={set('text')} aria-invalid={!!errors.text} aria-describedby={described('text')} />
+        <textarea id={id('text')} name="text" rows={4} placeholder={tr('form.textPh')} value={values.text} onBlur={blur('text')} data-ok={(ok.text && !errors.text) || undefined} onInput={set('text')} aria-invalid={!!errors.text} aria-describedby={described('text')} />
         {err('text')}
       </label>
-      <fieldset className="lf__role">
+      <fieldset class="lf__role">
         <legend>{tr('form.replyTo.legend')}</legend>
-        <div className="lf__role-opts">
+        <div class="lf__role-opts">
           {(['email', 'telegram'] as const).map((r) => (
-            <label key={r} className="lf__opt" htmlFor={id(`reply-${r}`)}>
+            <label key={r} class="lf__opt" for={id(`reply-${r}`)}>
               <input id={id(`reply-${r}`)} type="radio" name="replyTo" value={r} checked={values.replyTo === r} onChange={setReplyTo(r)} />
               <span>{tr(`form.replyTo.${r}`)}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      <div className="lf__trap" aria-hidden="true">
-        <label htmlFor={id('website')}>Website</label>
-        <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
+      <div class="lf__trap" aria-hidden="true">
+        <label for={id('website')}>Website</label>
+        <input id={id('website')} name="website" type="text" tabindex={-1} autocomplete="off" value={values.website} onInput={set('website')} />
       </div>
-      <label className="lf__chk" htmlFor={id('consent')}>
+      <label class="lf__chk" for={id('consent')}>
         <input id={id('consent')} name="consent" type="checkbox" checked={values.consent} onChange={set('consent')} aria-invalid={!!errors.consent} aria-describedby={described('consent')} />
         <span>
           {tr('form.consent')} <a href={privacyHref}>{tr('form.privacy')}</a>
         </span>
       </label>
       {err('consent')}
-      <button className="btn btn--primary lf__submit" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' && <span className="lf__spin" aria-hidden="true" />}
+      <button class="btn btn--primary lf__submit" type="submit" disabled={status === 'sending'}>
+        {status === 'sending' && <span class="lf__spin" aria-hidden="true" />}
         {status === 'sending' ? tr('form.sending') : tr('form.submit')}
       </button>
       <div aria-live="polite">
         {status !== 'idle' && status !== 'sending' && (
-          <div className="lf__fail" role="alert">
+          <div class="lf__fail" role="alert">
             <p>{tr(`form.error.${status}`)}</p>
             {(status === 'network' || status === 'rate') && alternatives}
           </div>

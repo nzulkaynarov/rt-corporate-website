@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
+import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 
 const isCustomDomain = Boolean(process.env.CUSTOM_DOMAIN);
@@ -48,7 +48,7 @@ export default defineConfig({
     ],
   },
   integrations: [
-    react(),
+    preact(),
     sitemap({
       filter: (page) => !isExcluded(new URL(page).pathname),
       // ru has no URL prefix; /uz/… and /en/… are linked as hreflang alternates

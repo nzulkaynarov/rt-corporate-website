@@ -135,7 +135,7 @@ src/components/ui/                  Button, Section, SectionHead, Breadcrumbs, F
                                     RelatedMaterials (рекомендации из src/utils/feed.ts), ArticleAside (боковая колонка
                                     одиночной страницы: карточка партнёра, связи, кнопка заявки), Toc («На странице»), Prose
 src/components/home/                Hero, Bridge, Directions, About, CabinetBlock, NacBand, LatestNews, Invite
-src/components/islands/LeadForm.tsx единственный React-остров: форма заявки → CRM
+src/components/islands/LeadForm.tsx единственный Preact-остров: форма заявки → CRM
 src/styles/tokens.css, global.css   дизайн-токены и базовые стили (docs/DESIGN.md)
 src/components/ui/Lightbox.astro    просмотр фото статьи на весь экран (<dialog>, стрелки, Esc, свайп)
 src/scripts/motion.ts               плавная прокрутка колесом (Lenis), тень шапки, счётчики цифр (`data-count`);

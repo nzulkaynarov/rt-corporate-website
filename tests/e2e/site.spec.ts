@@ -114,7 +114,7 @@ test('header offers «Начать работу» and «Войти в Кабин
 test('the lead form validates, sends to the CRM and confirms', async ({ page }) => {
   await mockCrm(page, { status: 202, body: { lead_id: 42 } });
   await page.goto('contacts/');
-  // The form is a React island: wait until it is hydrated (Astro removes the `ssr` attribute), then type.
+  // The form is a Preact island: wait until it is hydrated (Astro removes the `ssr` attribute), then type.
   await page.locator('#request astro-island:not([ssr])').waitFor();
   const form = page.locator('#request form');
   await form.getByRole('button').click();
@@ -163,7 +163,7 @@ test('when the CRM is unreachable the form shows other channels', async ({ page 
   await page.route(`${CRM}/token`, (route) => route.abort());
   await page.route(CRM, (route) => route.abort());
   await page.goto('contacts/');
-  // The form is a React island: wait until it is hydrated (Astro removes the `ssr` attribute), then type.
+  // The form is a Preact island: wait until it is hydrated (Astro removes the `ssr` attribute), then type.
   await page.locator('#request astro-island:not([ssr])').waitFor();
   const form = page.locator('#request form');
   await form.locator('input[name="name"]').fill('Тест');
