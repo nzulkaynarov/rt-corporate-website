@@ -57,7 +57,7 @@ const asidePartners = partnerId
     });
 const serviceEntries = await getCollection('services');
 const asideServices = servicesOf(entry).flatMap((slug) => {
-  const sv = serviceEntries.find((x) => x.slug === slug);
+  const sv = serviceEntries.find((x) => x.id === slug);
   return sv ? [{ label: tField(sv.data, 'title', lang) as string, href: localeHref(`/services/${slug}/`, lang) }] : [];
 });
 

@@ -1,7 +1,7 @@
 ---
 # Шаблон услуги. Услуг ровно четыре: supply, engineering (customers), representation, localization (partners).
 # Новая услуга — только после правки docs/ARCHITECTURE.md владельцем (тест tests/data.test.ts проверяет список).
-# Файл: src/content/services/<slug>.md. Схема: src/content/config.ts → services.
+# Файл: src/content/services/<slug>.md. Схема: src/content.config.ts → services.
 # Три языка: русские поля в корне, переводы — те же поля в блоках uz: (латиница) и en: в том же изменении (GLOSSARY.md,
 # формат — docs/content/README.md §2). Тело на UZ/EN — поле body в блоке.
 # Тексты без привязки к отрасли (правило positioning в scripts/check-content.mjs).

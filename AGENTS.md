@@ -46,7 +46,7 @@
 docs/ARCHITECTURE.md         страницы, модель данных, компоненты, Кабинет и CRM (единственная правда)
 docs/DESIGN.md               стиль «Мост»: токены, шрифты, компоненты, телефон, доступность
 docs/content/                правила контента: README, STYLE_GUIDE, GLOSSARY, SEO, CONTENT_PLAN, templates/
-src/content/config.ts        схема коллекций services и news
+src/content.config.ts        схема коллекций services и news
 src/content/services/*.md    4 услуги: supply, engineering (заказчикам), representation, localization (партнёрам)
 src/content/news/*.md        материалы: type = news | article | project | partner
 src/data/cms/*.json          company, home, pages, partners, legal, seo (тексты и настройки сайта)

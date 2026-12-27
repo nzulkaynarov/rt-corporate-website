@@ -40,7 +40,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     }
     for (const s of services) {
       paths.push({
-        params: { path: `${lang}/services/${s.slug}` },
+        params: { path: `${lang}/services/${s.id}` },
         props: { card: { eyebrow: t(lang, 'nav.services'), title: tField(s.data, 'title', lang) as string, lead: tField(s.data, 'summary', lang) as string } },
       });
     }

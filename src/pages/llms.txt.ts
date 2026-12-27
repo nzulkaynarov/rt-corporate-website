@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
     const items = (list: string[]) => list.join('\n');
     return [
       `## ${t(lang, 'nav.services')}`,
-      items(services.map((s) => line(tField(s.data, 'title', lang) as string, url(`/services/${s.slug}/`, lang), clean(tField(s.data, 'summary', lang))))),
+      items(services.map((s) => line(tField(s.data, 'title', lang) as string, url(`/services/${s.id}/`, lang), clean(tField(s.data, 'summary', lang))))),
       '',
       `## ${t(lang, 'nav.partners')}`,
       line(t(lang, 'nav.partners'), url('/partners/', lang)),

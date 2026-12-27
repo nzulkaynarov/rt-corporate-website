@@ -29,6 +29,8 @@ export default defineConfig({
   site: isCustomDomain ? 'https://railtech.uz' : 'https://nzulkaynarov.github.io',
   base,
   output: 'static',
+  // Keep the spaces between inline elements as written (the Astro 7 default 'jsx' glues neighbouring words together).
+  compressHTML: true,
   // The dev-server toolbar (black pill at the bottom) is off: owner reviews the site in dev mode.
   devToolbar: { enabled: false },
   vite: {

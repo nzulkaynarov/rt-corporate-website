@@ -39,13 +39,13 @@ const hasArticle = (data: Record<string, any>, body: string) => Boolean(body.tri
 /** Partners in tile order. */
 export async function getPartners(): Promise<Partner[]> {
   return (await getCollection('partners'))
-    .map((e) => ({ id: e.slug, data: e.data as Record<string, any>, body: e.body, articleSlug: hasArticle(e.data, e.body) ? partnerSlug(e.slug) : undefined }))
+    .map((e) => ({ id: e.id, data: e.data as Record<string, any>, body: e.body ?? '', articleSlug: hasArticle(e.data, e.body ?? '') ? partnerSlug(e.id) : undefined }))
     .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || a.id.localeCompare(b.id));
 }
 
 /** All materials of «Новости», newest first (same date → by slug, so the order is stable). */
 export async function getFeed(): Promise<FeedItem[]> {
-  const news: FeedItem[] = (await getCollection('news')).map((e) => ({ slug: e.slug, type: e.data.type, data: e.data as Record<string, any>, body: e.body }));
+  const news: FeedItem[] = (await getCollection('news')).map((e) => ({ slug: e.id, type: e.data.type, data: e.data as Record<string, any>, body: e.body ?? '' }));
   const partners: FeedItem[] = (await getPartners())
     .filter((p) => p.articleSlug)
     .map((p) => ({ slug: p.articleSlug!, type: 'partner', data: { ...p.data, type: 'partner', partners: [p.id] }, body: p.body, partnerId: p.id }));
