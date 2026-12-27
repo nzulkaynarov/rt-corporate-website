@@ -706,6 +706,11 @@ collections:
             widget: string
             hint: POST заявки и GET …/token; см. docs/ARCHITECTURE.md §5
             type: url
+          - label: Счётчик посещений (токен Cloudflare Web Analytics)
+            name: analyticsToken
+            widget: string
+            required: false
+            hint: 'Токен сайта из Cloudflare → Web Analytics. Пустое поле выключает счётчик. Счётчик без cookie; работает только на боевом домене.'
           - label: Цифры на главной
             name: metrics
             widget: list
